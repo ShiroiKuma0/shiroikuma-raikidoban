@@ -11,6 +11,30 @@ Lightning Launcher eXtreme 14.3.
 
 ---
 
+## 白い熊 雷起動盤 14.3.7+024 — 2026-11-29
+
+The app icon is an **adaptive icon on its own black background** — no white plate around it any more.
+
+**Still the release key from `14.3.7+003`**, so it installs over `+023`.
+
+### App icon
+
+- The app shipped only a plain PNG icon. A launcher that masks every icon (Samsung One UI, Pixel)
+  set it on its own white plate, so the icon showed a white border in the app list and in
+  Settings. It is now an adaptive icon with a black background that fills the mask.
+- The ring and the three-bar bolt are redrawn as a vector, so the icon is sharp at every density,
+  and they sit inside the safe zone, so no mask shape clips the ring.
+- A monochrome layer is included for launchers that offer themed icons.
+- A launcher may show the cached old icon until the app is reinstalled or the launcher restarts.
+
+### Under the hood
+
+- New `@mipmap/ic_launcher` (`mipmap-anydpi`), `ic_launcher_foreground` / `ic_launcher_monochrome`
+  vectors and the `ic_launcher_background` colour. The old `@drawable/icon` PNG stays for the
+  in-app uses — pickers, the screen manager and the shortcut icon resource.
+
+---
+
 ## 白い熊 雷起動盤 14.3.7+023 — 2026-11-27
 
 The backup-directory texts say **directory**, and two of them are no longer English-only.
