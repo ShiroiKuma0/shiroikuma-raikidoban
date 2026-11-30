@@ -23,8 +23,9 @@ import java.util.Map;
 /**
  * 白い熊: the body of the "Select an action" dialog — a chip index on top (one chip per group, a tap
  * unfolds the group and scrolls to it), the ungrouped actions, then every group as a folding section
- * (heading with its icon, › folded / ⌄ open) whose rows are plain: one icon column, one label edge,
- * each action with its own icon coloured by what it does. Fold state is remembered in "llui"
+ * (heading with its icon, › folded / ⌄ open) whose rows are plain and indented one step — a row's
+ * icon stands under the heading's label, so a group reads as heading + sub-items — each action with
+ * its own icon coloured by what it does. Fold state is remembered in "llui"
  * ({@link UiPageState}, keys {@code act_cat_<n>}); every group starts folded.
  */
 public final class ActionChooser {
@@ -62,6 +63,10 @@ public final class ActionChooser {
         final Map<String, View> wrappers = new HashMap<>();
         final Map<String, View> bodies = new HashMap<>();
         final Map<String, TextView> chevrons = new HashMap<>();
+
+        // a group's rows start where its heading's label starts: heading padding + icon + icon gap
+        final int edge = dp(context, 18);
+        final int indent = edge + dp(context, 20) + dp(context, 10);
 
         LinearLayout into = body;
         boolean first = true;
@@ -147,8 +152,9 @@ public final class ActionChooser {
                 continue;
             }
 
+            final int start = into == body ? edge : indent;
             if (!first) {
-                into.addView(line(context, dp(context, 18)));
+                into.addView(line(context, start, edge));
             }
             first = false;
 
@@ -163,7 +169,7 @@ public final class ActionChooser {
                 row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             }
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(context, 18), dp(context, 10), dp(context, 18), dp(context, 10));
+            row.setPaddingRelative(start, dp(context, 10), edge, dp(context, 10));
             row.setBackgroundResource(selectable(context));
             UiIcons.onRow(row, icon, does);
             row.setOnClickListener(v -> listener.onChosen(action));
@@ -186,13 +192,18 @@ public final class ActionChooser {
     }
 
     private static View line(Context context, int inset) {
+        return line(context, inset, inset);
+    }
+
+    private static View line(Context context, int start, int end) {
         View v = new View(context);
-        v.setBackgroundColor(inset == 0 ? UiPills.divider()
+        boolean full = start == 0 && end == 0;
+        v.setBackgroundColor(full ? UiPills.divider()
                 : UiPills.blend(UiTheme.color(UiSlot.DIALOG_BG), UiTheme.color(UiSlot.ACCENT), 0.3f));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                Math.max(1, dp(context, inset == 0 ? 1 : 0.5f)));
-        lp.setMarginStart(inset);
-        lp.setMarginEnd(inset);
+                Math.max(1, dp(context, full ? 1 : 0.5f)));
+        lp.setMarginStart(start);
+        lp.setMarginEnd(end);
         v.setLayoutParams(lp);
         return v;
     }
