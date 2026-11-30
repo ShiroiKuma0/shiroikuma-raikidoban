@@ -24,6 +24,7 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.activities;
 
+import net.pierrox.lightning_launcher.util.HomeScreen;
 import android.Manifest;
 import android.annotation.TargetApi;
 import android.app.ActivityManager;
@@ -9107,7 +9108,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
             }
             LLApp.get().saveAllData();
             finish();
-            startActivity(new Intent(Dashboard.this, Dashboard.class));
+            HomeScreen.goOrStart(Dashboard.this);
             System.exit(0);
         }
 

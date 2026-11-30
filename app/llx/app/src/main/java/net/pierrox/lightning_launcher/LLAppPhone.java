@@ -24,6 +24,7 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher;
 
+import net.pierrox.lightning_launcher.util.HomeScreen;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -142,9 +143,7 @@ public class LLAppPhone extends LLApp {
         }
         saveAllData();
         if (relaunch) {
-            Intent i = new Intent(this, Dashboard.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(i);
+            HomeScreen.goOrStart(this);
         }
         System.exit(0);
     }

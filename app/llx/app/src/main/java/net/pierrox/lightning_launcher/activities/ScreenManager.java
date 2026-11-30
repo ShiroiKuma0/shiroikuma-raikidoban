@@ -24,6 +24,7 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.activities;
 
+import net.pierrox.lightning_launcher.util.HomeScreen;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.ComponentName;
@@ -630,8 +631,13 @@ public class ScreenManager extends ResourceWrapperActivity implements OnClickLis
             default:
                 int page = (Integer) view.getTag();
                 LLApp.get().displayPagerPage(page, false);
-                finish();
-                startActivity(new Intent(this, Dashboard.class));
+                // by the HOME intent, and without leaving this task behind: see util/HomeScreen
+                if (HomeScreen.go(this)) {
+                    finishAndRemoveTask();
+                } else {
+                    finish();
+                    HomeScreen.goOrStart(this);
+                }
                 break;
         }
         if (label_res != 0) {

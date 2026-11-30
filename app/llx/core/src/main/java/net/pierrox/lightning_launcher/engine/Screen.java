@@ -4,6 +4,7 @@ import android.Manifest;
 import android.annotation.TargetApi;
 import android.app.WallpaperManager;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.LauncherApps;
@@ -1732,6 +1733,15 @@ public abstract class Screen implements ItemLayout.ItemLayoutListener, ItemView.
         if (intent.getAction() == null) intent.setAction(Intent.ACTION_MAIN);
 
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+        // Our own Backup/restore screen always opens afresh. Without this, a task still rooted at
+        // it is merely brought to the front "as it was" — and if that task no longer shows the
+        // screen, the launch silently does nothing (see BackupRestore.goHome()).
+        ComponentName target = intent.getComponent();
+        if (target != null && mContext.getPackageName().equals(target.getPackageName())
+                && target.getClassName().endsWith(".activities.BackupRestore")) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        }
 
         Rect sourceBounds = null;
         if (itemView != null) {

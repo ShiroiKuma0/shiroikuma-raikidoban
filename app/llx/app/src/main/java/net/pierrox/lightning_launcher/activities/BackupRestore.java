@@ -24,6 +24,7 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.activities;
 
+import net.pierrox.lightning_launcher.util.HomeScreen;
 import net.pierrox.lightning_launcher.util.UiIcons;
 import net.pierrox.lightning_launcher.util.UiPills;
 import net.pierrox.lightning_launcher.util.UiSectionIndex;
@@ -376,10 +377,10 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
     public void onBackPressed() {
         // Launched as a launcher action (the gesture binding carries the shortcut label): the screen
         // underneath may be the app drawer, not the desktop. Go home explicitly instead of finishing —
-        // Dashboard is singleTask, so this also pops the drawer above it.
-        if (getIntent().hasExtra(LightningIntent.INTENT_EXTRA_SHORTCUT_LABEL)) {
-            startActivity(new Intent(this, Dashboard.class));
-            finish();
+        // Dashboard is singleTask, so this also pops the drawer above it. By the HOME intent, never by
+        // class name, and this task goes with us: see util/HomeScreen.
+        if (getIntent().hasExtra(LightningIntent.INTENT_EXTRA_SHORTCUT_LABEL) && HomeScreen.go(this)) {
+            finishAndRemoveTask();
             return;
         }
         super.onBackPressed();
@@ -1179,7 +1180,7 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
                 mDialog.dismiss();
             }
             if (result == 1) {
-                startActivity(new Intent(BackupRestore.this, Dashboard.class));
+                HomeScreen.goOrStart(BackupRestore.this);
                 System.exit(0);
             } else if (result == 2) {
                 Intent intent = new Intent(BackupRestore.this, ApplyTemplate.class);

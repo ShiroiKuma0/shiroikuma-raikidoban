@@ -474,14 +474,7 @@ public class ExportImportPanel {
     }
 
     private void restartApp() {
-        Intent launch = mActivity.getPackageManager().getLaunchIntentForPackage(mActivity.getPackageName());
-        if (launch == null) {
-            launch = new Intent(Intent.ACTION_MAIN)
-                    .addCategory(Intent.CATEGORY_HOME)
-                    .setPackage(mActivity.getPackageName());
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        mActivity.startActivity(launch);
+        HomeScreen.goOrStart(mActivity);
         Runtime.getRuntime().exit(0);
     }
 

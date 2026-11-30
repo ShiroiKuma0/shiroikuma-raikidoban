@@ -349,6 +349,17 @@ public class EventActionSetup extends ResourceWrapperActivity implements Adapter
             Intent i = new Intent(this, Dashboard.class);
             i.putExtra(LightningIntent.INTENT_EXTRA_EVENT_ACTION, serializedEventAction);
             String name = mActions.getActionName(mEventActions.size() == 0 ? GlobalConfig.UNSET : mEventActions.get(0).action);
+            // One launch action: the shortcut is named after what it launches ("Backup / restore",
+            // the app, the 自由作業盤 task), not after the action type ("Launch a shortcut").
+            if (mEventActions.size() == 1) {
+                EventAction only = mEventActions.get(0);
+                if (only.action == GlobalConfig.LAUNCH_APP || only.action == GlobalConfig.LAUNCH_SHORTCUT) {
+                    String described = only.describe(mAppEngine);
+                    if (described != null && described.length() > 0) {
+                        name = described;
+                    }
+                }
+            }
             intent = Shortcuts.getShortcutForIntent(this, name, i);
         } else {
             intent = new Intent();

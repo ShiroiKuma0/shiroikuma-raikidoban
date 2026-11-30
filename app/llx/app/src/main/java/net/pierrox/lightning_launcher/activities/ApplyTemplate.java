@@ -24,6 +24,7 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.activities;
 
+import net.pierrox.lightning_launcher.util.HomeScreen;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -629,7 +630,7 @@ public class ApplyTemplate extends ResourceWrapperActivity {
                             mNewAppWidgetIds = new ParcelableSparseIntArray();
                             bindNextAppWidget();
                         } else {
-                            startActivity(new Intent(ApplyTemplate.this, Dashboard.class));
+                            HomeScreen.goOrStart(ApplyTemplate.this);
                             System.exit(0);
                         }
                         break;
@@ -937,7 +938,7 @@ public class ApplyTemplate extends ResourceWrapperActivity {
 
     private void restart() {
         Utils.deleteDirectory(FileUtils.LL_TMP_DIR, false);
-        startActivity(new Intent(this, Dashboard.class));
+        HomeScreen.goOrStart(this);
         System.exit(0);
     }
 

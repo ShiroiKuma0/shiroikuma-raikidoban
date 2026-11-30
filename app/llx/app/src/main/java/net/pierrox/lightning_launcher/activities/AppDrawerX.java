@@ -24,6 +24,7 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.activities;
 
+import net.pierrox.lightning_launcher.util.HomeScreen;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
 import android.app.AlertDialog;
@@ -207,7 +208,7 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
 
         if (mEngine.shouldDoFirstTimeInit() && !isSelectForAdd()) {
             // redirect to home
-            startActivity(new Intent(this, Dashboard.class));
+            HomeScreen.goOrStart(this);
             finish();
             return;
         }
