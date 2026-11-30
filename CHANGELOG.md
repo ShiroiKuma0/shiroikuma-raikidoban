@@ -11,6 +11,52 @@ Lightning Launcher eXtreme 14.3.
 
 ---
 
+## 白い熊 雷起動盤 14.3.7+027 — 2026-11-30
+
+Opening **Backup / restore** from a gesture or a shortcut works every time, and the action chooser
+shows a group's actions **indented under its heading**.
+
+**Still the release key from `14.3.7+003`**, so it installs over `+024`. Builds `+025` and `+026`
+were test builds and were not released.
+
+### Backup / restore from a gesture or a shortcut
+
+- A gesture or shortcut bound to Backup / restore sometimes did nothing, and kept doing nothing
+  for a while. Leaving the screen with Back had left a hidden second copy of the home screen
+  behind, inside the Backup / restore task; every later launch only brought that copy to the
+  front. Back now returns to the real home screen and leaves nothing behind.
+- Backup / restore now always opens afresh when it is launched from the desktop, which also clears
+  such a leftover from an earlier build.
+- The same hidden second home screen could be left by the desktop manager (tapping a desktop
+  there) and by every restart of the app — after a restore, after applying a template, after a
+  language change, after an import and after settings that need a restart. All of them now return
+  to the real home screen.
+
+### Shortcuts made from an action
+
+- A shortcut created from a single “Launch app” or “Launch a shortcut” action is named after what
+  it launches — “Backup / restore”, the app, the 白い熊 自由作業盤 task — and no longer “Launch a
+  shortcut”. A shortcut created before this release keeps its old name.
+
+### Action chooser
+
+- In “Select an action”, the actions of a group are indented one step: an action's icon stands
+  under the group heading's label, and the thin lines between the actions start at the same
+  indent. The actions above the first group keep the outer edge.
+
+### Under the hood
+
+- New `util/HomeScreen`: the home screen is reached by the HOME intent only (when we are the home
+  app; otherwise the desktop is started as an ordinary task, as before). A start of `Dashboard` by
+  class name cannot reach the system's home task and builds a second `Dashboard` in an ordinary
+  task. Used by `BackupRestore`, `ScreenManager`, `LLAppPhone.restart`, `Dashboard`'s restart,
+  `ApplyTemplate`, `UiSettingsActivity`, `ExportImportPanel` and `AppDrawerX`. The built-in lock
+  screen's own home-screen restart is unchanged.
+- `Screen.launchIntent` adds `FLAG_ACTIVITY_CLEAR_TASK` when the target is our own `BackupRestore`.
+- `ActionChooser`: group rows and their dividers take the heading's label edge as their start.
+
+---
+
 ## 白い熊 雷起動盤 14.3.7+024 — 2026-11-29
 
 The app icon is an **adaptive icon on its own black background** — no white plate around it any more.
