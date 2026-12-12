@@ -14,6 +14,15 @@ accumulated up to that point.
 
 ### 白い熊 雷起動盤
 
+- **“Select a folder” (the “open folder” action) is a real chooser now.** It is nearly as large as
+  the screen and groups the folders by where they are — one heading per desktop (by its name), then
+  the app drawer and the user menu. Every row shows the folder's own icon, how many items it holds
+  and its full place, through panels and parent folders.
+- The arrow at the start of a row **unfolds the folder's contents** — icons and labels, in as many
+  columns as the screen holds.
+- A **search field** narrows the list by a folder's name or by the label of an item inside it —
+  to find the folder that holds a given app.
+- **Rename** on every row renames the underlying folder itself; the change is saved at once.
 - The version code is a plain running number (`FORK_VERSION_CODE`), no longer computed from the
   version name.
 

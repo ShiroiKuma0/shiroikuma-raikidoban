@@ -2137,59 +2137,8 @@ public class Utils {
     }
 
     public static AlertDialog createFolderSelectionDialog(Context context, LightningEngine engine, final OnFolderSelectionDialogDone listener) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        final ArrayList<String> folders_name = new ArrayList<String>();
-        final ArrayList<Integer> folders_page = new ArrayList<Integer>();
-
-        for (int p : engine.getPageManager().getAllPagesIds()) {
-            Page page = engine.getOrLoadPage(p);
-            for (Item item : page.items) {
-                if (item.getClass() == Folder.class) {
-                    Folder f = (Folder) item;
-                    folders_name.add(f.getLabel());
-                    folders_page.add(f.getFolderPageId());
-                }
-            }
-        }
-
-        // Theme each row yellow-on-black: builder.setItems(...) would use the framework's default
-        // adapter whose text stays white, so build a DIALOG_TEXT-styled adapter like ThemedShortcutPicker.
-        final LayoutInflater inflater = LayoutInflater.from(context);
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(context,
-                android.R.layout.simple_list_item_1, android.R.id.text1, folders_name) {
-            @Override
-            public View getView(int position, View convertView, ViewGroup parent) {
-                View v = convertView != null ? convertView
-                        : inflater.inflate(android.R.layout.simple_list_item_1, parent, false);
-                TextView label = v.findViewById(android.R.id.text1);
-                label.setText(folders_name.get(position));
-                UiTheme.applyTo(label, UiSlot.DIALOG_TEXT);
-                net.pierrox.lightning_launcher.util.UiIcons.onRow(label,
-                        net.pierrox.lightning_launcher.util.UiIcons.Icon.DIRECTORY,
-                        net.pierrox.lightning_launcher.util.UiIcons.Does.CONTACT);
-                return v;
-            }
-        };
-        builder.setAdapter(adapter, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
-                listener.onFolderSelected(folders_name.get(i), folders_page.get(i));
-            }
-        });
-        builder.setTitle(R.string.sf);
-        builder.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
-                listener.onNoFolderSelected();
-            }
-        });
-        builder.setOnCancelListener(new DialogInterface.OnCancelListener() {
-            @Override
-            public void onCancel(DialogInterface dialogInterface) {
-                listener.onNoFolderSelected();
-            }
-        });
-        return UiDialogStyler.styleOnShow(builder.create());
+        // Where each folder is, what it holds, and renaming it: see FolderPicker.
+        return net.pierrox.lightning_launcher.util.FolderPicker.create(context, engine, listener);
     }
 
     public static void getItemViewBoundsInItemLayout(ItemView itemView, RectF outRect) {

@@ -1430,4 +1430,22 @@ Oprávnění:
     <string name="backup_directory_select">Vybrat adresář pro zálohy</string>
     <string name="backup_directory_none">Není vybrán adresář pro zálohy.\nZvolte nahoře „Vybrat adresář pro zálohy“ a určete, kam se zálohy ukládají.</string>
     <string name="backup_directory_lost">Adresář pro zálohy už není přístupný. Vyberte jej prosím znovu.</string>
+    <string name="fp_desktop">Plocha „%1$s“</string>
+    <string name="fp_app_drawer">Seznam aplikací</string>
+    <string name="fp_user_menu">Uživatelská nabídka</string>
+    <string name="fp_elsewhere">Na žádné ploše</string>
+    <string name="fp_in_panel">Panel</string>
+    <string name="fp_in_folder">Složka „%1$s“</string>
+    <string name="fp_none">Zatím nejsou žádné složky.</string>
+    <string name="fp_empty">Tato složka je prázdná.</string>
+    <string name="fp_unnamed">(bez názvu)</string>
+    <string name="fp_contents">Zobrazit nebo skrýt obsah</string>
+    <plurals name="fp_items">
+        <item quantity="one">%1$d položka</item>
+        <item quantity="few">%1$d položky</item>
+        <item quantity="many">%1$d položky</item>
+        <item quantity="other">%1$d položek</item>
+    </plurals>
+    <string name="fp_search">Hledat ve složkách a jejich obsahu</string>
+    <string name="fp_no_match">Žádná složka neodpovídá.</string>
 </resources>

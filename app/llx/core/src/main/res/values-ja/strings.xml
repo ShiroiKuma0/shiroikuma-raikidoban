@@ -1221,4 +1221,19 @@ Mar. 23, 2015 : add translations"</string>
     <string name="backup_directory_select">バックアップ先を選択</string>
     <string name="backup_directory_none">バックアップ先が選択されていません。\n上の「バックアップ先を選択」で保存場所を選んでください。</string>
     <string name="backup_directory_lost">バックアップ先にアクセスできなくなりました。選び直してください。</string>
+    <string name="fp_desktop">デスクトップ「%1$s」</string>
+    <string name="fp_app_drawer">ドロワー</string>
+    <string name="fp_user_menu">ユーザーメニュー</string>
+    <string name="fp_elsewhere">どのデスクトップにもありません</string>
+    <string name="fp_in_panel">パネル</string>
+    <string name="fp_in_folder">フォルダ「%1$s」</string>
+    <string name="fp_none">フォルダはまだありません。</string>
+    <string name="fp_empty">このフォルダは空です。</string>
+    <string name="fp_unnamed">（名前なし）</string>
+    <string name="fp_contents">中身を表示または非表示</string>
+    <plurals name="fp_items">
+        <item quantity="other">%1$d 個</item>
+    </plurals>
+    <string name="fp_search">フォルダと中身を検索</string>
+    <string name="fp_no_match">一致するフォルダはありません。</string>
 </resources>

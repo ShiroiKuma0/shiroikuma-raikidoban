@@ -1571,4 +1571,20 @@
     <string name="br_newest">newest</string>
     <string name="br_close">Close</string>
     <string name="br_dir_label">Backup directory: %1$s</string>
+    <string name="fp_desktop">Desktop “%1$s”</string>
+    <string name="fp_app_drawer">App drawer</string>
+    <string name="fp_user_menu">User menu</string>
+    <string name="fp_elsewhere">Not on any desktop</string>
+    <string name="fp_in_panel">Panel</string>
+    <string name="fp_in_folder">Folder “%1$s”</string>
+    <string name="fp_none">There are no folders yet.</string>
+    <string name="fp_empty">This folder is empty.</string>
+    <string name="fp_unnamed">(no name)</string>
+    <string name="fp_contents">Show or hide the contents</string>
+    <plurals name="fp_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="fp_search">Search folders and their contents</string>
+    <string name="fp_no_match">No folder matches.</string>
 </resources>

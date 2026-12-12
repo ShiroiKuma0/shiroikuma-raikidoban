@@ -1418,4 +1418,22 @@ Support the developer and help making 白い熊 雷起動盤 the best launcher e
     <string name="backup_directory_select">Выбрать каталог резервных копий</string>
     <string name="backup_directory_none">Каталог резервных копий не выбран.\nНажмите «Выбрать каталог резервных копий» выше, чтобы указать, где хранить копии.</string>
     <string name="backup_directory_lost">Каталог резервных копий больше недоступен. Выберите его заново.</string>
+    <string name="fp_desktop">Рабочий стол «%1$s»</string>
+    <string name="fp_app_drawer">Меню приложений</string>
+    <string name="fp_user_menu">Меню пользователя</string>
+    <string name="fp_elsewhere">Ни на одном рабочем столе</string>
+    <string name="fp_in_panel">Панель</string>
+    <string name="fp_in_folder">Папка «%1$s»</string>
+    <string name="fp_none">Папок пока нет.</string>
+    <string name="fp_empty">Эта папка пуста.</string>
+    <string name="fp_unnamed">(без названия)</string>
+    <string name="fp_contents">Показать или скрыть содержимое</string>
+    <plurals name="fp_items">
+        <item quantity="one">%1$d элемент</item>
+        <item quantity="few">%1$d элемента</item>
+        <item quantity="many">%1$d элементов</item>
+        <item quantity="other">%1$d элементов</item>
+    </plurals>
+    <string name="fp_search">Поиск по папкам и их содержимому</string>
+    <string name="fp_no_match">Подходящих папок нет.</string>
 </resources>
