@@ -14,6 +14,17 @@ accumulated up to that point.
 
 ### 白い熊 雷起動盤
 
+---
+
+## 14.3.7+032 — 2026-12-12
+
+### 白い熊 雷起動盤
+
+Choosing the folder for an **“open folder”** action shows where every folder is and what it holds.
+
+**Still the release key from `14.3.7+003`**, so it installs over `+027`. Builds `+028` to `+031`
+were test builds and were not released.
+
 - **“Select a folder” (the “open folder” action) is a real chooser now.** It is nearly as large as
   the screen and groups the folders by where they are — one heading per desktop (by its name), then
   the app drawer and the user menu. Every row shows the folder's own icon, how many items it holds
