@@ -1,19 +1,20 @@
 # 白い熊 雷起動盤 (shiroikuma-raikidoban)
 
-白い熊's personal fork of LightningLauncher (TrianguloY → pierrehebert), re-branded to install **side-by-side** with the original. Address the user as **白い熊**, never "user".
+白い熊's own continuation of LightningLauncher (TrianguloY → pierrehebert), re-branded to install **side-by-side** with the original. Address 白い熊 as **白い熊**.
 
+- **No upstream and no mirror branch, on purpose** (白い熊, 2026-12-08): the old upstream line ends at `71d62aa` (TrianguloY's `developer`, 2024-04-29). `main` is the only branch and the default branch on GitHub.
 - **Language/UI stack:** legacy **Java + Android Views** (NOT Compose/Kotlin-first). Some newer files are Kotlin.
 - **Modules:** `app/llx/app` (the app) and `app/llx/core` (shared). Build root is `app/llx/`.
 - **R classes:** core code uses `net.pierrox.lightning_launcher.R`; app code uses `net.pierrox.lightning_launcher_extreme.R`. The `namespace` stays `net.pierrox.lightning_launcher_extreme` (never rename — code imports it). `applicationId` is `shiroikuma.raikidoban`.
 - **App label:** 「白い熊 雷起動盤」.
 
-## Build & ship
+## Build, commit, release
 
-Use the **`build-apk` skill** — it has the full procedure. In short: `cd app/llx && JAVA_HOME=~/android-build/jdk17 ANDROID_HOME=~/Android/Sdk ./gradlew buildApk < /dev/null`. The task bumps `BUILD_NUMBER` in `app/llx/gradle.properties` and writes `~/tmp/shiroikuma-raikidoban_<versionName>_arm64-v8a.apk` (extreme/debug, arm64-v8a only).
+Sync, commit and release are the global skills "up", "c", "p", with the sheet `~/.claude/skills/up/repos/shiroikuma-raikidoban.md` (build command, signing, delivery, version facts) and the rules `~/.claude/skills/up/RULES.md`. There are no local skills.
 
-**Never build a version twice.** The `+N` counter is **always** in the version name and **always** zero-padded to three digits (`14.3.7+001`), for releases as much as for throwaway builds — publishing tags `<VERSION_NAME>+<NNN>`, never a bare `14.3.7`, and the counter keeps running across version bumps instead of resetting. `app/build.gradle` floors it at 1, so a stray `BUILD_NUMBER=0` means "next build is `+001`". *(2026-08-11: the old "`0` = published, no suffix" rule made a build re-emit the released `14.3.7` APK name and its versionCode `3370000`.)*
+The build is `cd app/llx && JAVA_HOME=~/android-build/jdk17 ANDROID_HOME=~/Android/Sdk ./gradlew buildApk < /dev/null`. It writes `~/tmp/shiroikuma-raikidoban_<versionName>_arm64-v8a.apk` (extreme/debug, arm64-v8a only, release key) and raises `BUILD_NUMBER` and `FORK_VERSION_CODE` in `app/llx/gradle.properties`.
 
-**Hard gate (every build):** after a successful build, the only device action ever offered is an `adb push` to `/sdcard/tmp`, and only after asking. Never `adb install`/deploy/launch. After pushing, **wait** — 白い熊 installs and tests. Commit + `git push origin main` **only** when 白い熊 replies with the literal word **`Push.`** (anything else = keep fixing). Branch: work on `main`; PRs target `developer`.
+**Never build a version twice.** The `+N` counter is **always** in the version name, **always** zero-padded to three digits (`14.3.7+001`), and keeps running across `VERSION_NAME` bumps instead of resetting. The version code is the plain running `FORK_VERSION_CODE`. Our changelog is `CHANGELOG-shiroikuma.md` (top section `## Unreleased`, written before the build).
 
 ## Conventions
 

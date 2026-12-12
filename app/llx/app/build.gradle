@@ -3,7 +3,8 @@ plugins {
     alias(libs.plugins.kotlin)
 }
 
-// Versioning — see .claude/skills/build-apk/SKILL.md.
+// Versioning — the rules are ~/.claude/skills/up/RULES.md (3) and the sheet
+// ~/.claude/skills/up/repos/shiroikuma-raikidoban.md (4).
 // VERSION_NAME is the semver triplet (e.g. "14.3.0"); BUILD_NUMBER is the per-build "+N" counter,
 // i.e. the number THIS build takes. The buildApk task bumps it after each successful build.
 def versionTriplet = project.property("VERSION_NAME").toString()
@@ -12,11 +13,11 @@ def versionTriplet = project.property("VERSION_NAME").toString()
 // count starts at 1, so a 0 left behind by a publish means "the next build is +001".
 def buildNumber = Math.max(1, project.property("BUILD_NUMBER").toString().toInteger())
 def forkVersionName = "${versionTriplet}+${String.format('%03d', buildNumber)}"
-// versionCode for the 14.3 line: base 3300000 (LightningLauncher's legacy code 330 for 14.3, *10000)
-// + patch*10000 + the build counter. e.g. 14.3.0+001 -> 3300001, 14.3.1+001 -> 3310001. The bare
-// patch code (3310000) belongs to no build, which is what keeps every APK's code unique.
-// If major.minor ever moves off 14.3, update the 3300000 base.
-def forkVersionCode = 3300000 + (versionTriplet.tokenize('.')[2].toInteger() * 10000) + buildNumber
+// versionCode: a plain number, FORK_VERSION_CODE in gradle.properties — the code THIS build takes.
+// It is one higher with every build, never reset and not computed from anything; buildApk raises it
+// together with BUILD_NUMBER. (Until 14.3.7+027 it was 3300000 + patch*10000 + BUILD_NUMBER; the
+// plain number started at 3370028, one above the last computed code.)
+def forkVersionCode = project.property("FORK_VERSION_CODE").toString().toInteger()
 
 def renameApkOutput(variant, forkVersionName) {
     variant.outputs.all { output ->
@@ -160,10 +161,10 @@ dependencies {
     implementation libs.androidx.documentfile
 }
 
-// Build the release-signed APK, copy it to ~/tmp under the release filename, and bump BUILD_NUMBER.
-// See .claude/skills/build-apk/SKILL.md.
+// Build the release-signed APK, copy it to ~/tmp under the release filename, and bump BUILD_NUMBER
+// and FORK_VERSION_CODE.
 tasks.register("buildApk") {
-    description = "Assemble the APK, verify its signer, copy it to ~/tmp, and auto-increment BUILD_NUMBER"
+    description = "Assemble the APK, verify its signer, copy it to ~/tmp, and raise BUILD_NUMBER and FORK_VERSION_CODE"
     dependsOn("assembleExtremeDebug")
     doLast {
         def apkName = "shiroikuma-raikidoban_${forkVersionName}_arm64-v8a.apk"
@@ -208,7 +209,10 @@ tasks.register("buildApk") {
         def propsFile = rootProject.file("gradle.properties")
         def current = project.property("BUILD_NUMBER").toString().toInteger()
         def next = buildNumber + 1
-        propsFile.text = propsFile.text.replace("BUILD_NUMBER=${current}", "BUILD_NUMBER=${next}")
-        println("[1;36m>>> BUILD_NUMBER bumped to ${next}[0m")
+        def nextCode = forkVersionCode + 1
+        propsFile.text = propsFile.text
+                .replace("BUILD_NUMBER=${current}", "BUILD_NUMBER=${next}")
+                .replace("FORK_VERSION_CODE=${forkVersionCode}", "FORK_VERSION_CODE=${nextCode}")
+        println("[1;36m>>> BUILD_NUMBER bumped to ${next}, FORK_VERSION_CODE to ${nextCode}[0m")
     }
 }

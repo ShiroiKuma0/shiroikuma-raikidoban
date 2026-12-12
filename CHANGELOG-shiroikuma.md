@@ -1,17 +1,27 @@
 # Changelog
 
-Release history of **白い熊 雷起動盤**, 白い熊's fork of
-[Lightning Launcher](https://github.com/pierrehebert/LightningLauncher). Upstream keeps no changelog
-file, so this one carries the fork's history alone; should upstream ever add theirs, it goes **below**
-this block and is never edited or reordered.
+Release history of **白い熊 雷起動盤**, 白い熊's own continuation of
+[Lightning Launcher](https://github.com/pierrehebert/LightningLauncher). There is no upstream to
+follow: the project started from the TrianguloY `developer` line of Lightning Launcher eXtreme 14.3
+(commit `71d62aa`, 2024-04-29), which has stood still since.
 
 Entries are per-release deltas — only the first release, `14.3.1`, lists everything the fork had
-accumulated up to that point. Every release is built on the TrianguloY `developer` line of upstream
-Lightning Launcher eXtreme 14.3.
+accumulated up to that point.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+027 — 2026-11-30
+## Unreleased
+
+### 白い熊 雷起動盤
+
+- The version code is a plain running number (`FORK_VERSION_CODE`), no longer computed from the
+  version name.
+
+---
+
+## 14.3.7+027 — 2026-11-30
+
+### 白い熊 雷起動盤
 
 Opening **Backup / restore** from a gesture or a shortcut works every time, and the action chooser
 shows a group's actions **indented under its heading**.
@@ -19,7 +29,7 @@ shows a group's actions **indented under its heading**.
 **Still the release key from `14.3.7+003`**, so it installs over `+024`. Builds `+025` and `+026`
 were test builds and were not released.
 
-### Backup / restore from a gesture or a shortcut
+#### Backup / restore from a gesture or a shortcut
 
 - A gesture or shortcut bound to Backup / restore sometimes did nothing, and kept doing nothing
   for a while. Leaving the screen with Back had left a hidden second copy of the home screen
@@ -32,19 +42,19 @@ were test builds and were not released.
   language change, after an import and after settings that need a restart. All of them now return
   to the real home screen.
 
-### Shortcuts made from an action
+#### Shortcuts made from an action
 
 - A shortcut created from a single “Launch app” or “Launch a shortcut” action is named after what
   it launches — “Backup / restore”, the app, the 白い熊 自由作業盤 task — and no longer “Launch a
   shortcut”. A shortcut created before this release keeps its old name.
 
-### Action chooser
+#### Action chooser
 
 - In “Select an action”, the actions of a group are indented one step: an action's icon stands
   under the group heading's label, and the thin lines between the actions start at the same
   indent. The actions above the first group keep the outer edge.
 
-### Under the hood
+#### Under the hood
 
 - New `util/HomeScreen`: the home screen is reached by the HOME intent only (when we are the home
   app; otherwise the desktop is started as an ordinary task, as before). A start of `Dashboard` by
@@ -57,13 +67,15 @@ were test builds and were not released.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+024 — 2026-11-29
+## 14.3.7+024 — 2026-11-29
+
+### 白い熊 雷起動盤
 
 The app icon is an **adaptive icon on its own black background** — no white plate around it any more.
 
 **Still the release key from `14.3.7+003`**, so it installs over `+023`.
 
-### App icon
+#### App icon
 
 - The app shipped only a plain PNG icon. A launcher that masks every icon (Samsung One UI, Pixel)
   set it on its own white plate, so the icon showed a white border in the app list and in
@@ -73,7 +85,7 @@ The app icon is an **adaptive icon on its own black background** — no white pl
 - A monochrome layer is included for launchers that offer themed icons.
 - A launcher may show the cached old icon until the app is reinstalled or the launcher restarts.
 
-### Under the hood
+#### Under the hood
 
 - New `@mipmap/ic_launcher` (`mipmap-anydpi`), `ic_launcher_foreground` / `ic_launcher_monochrome`
   vectors and the `ic_launcher_background` colour. The old `@drawable/icon` PNG stays for the
@@ -81,14 +93,16 @@ The app icon is an **adaptive icon on its own black background** — no white pl
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+023 — 2026-11-27
+## 14.3.7+023 — 2026-11-27
+
+### 白い熊 雷起動盤
 
 The backup-directory texts say **directory**, and two of them are no longer English-only.
 
 **Still the release key from `14.3.7+003`**, so it installs over `+021`. Build `+022` was a test
 build and was not released.
 
-### Backup screen and Export / Import
+#### Backup screen and Export / Import
 
 - The texts about the backup directory say “directory” in English — none selected, no longer
   accessible, “choose one first”, “Not set — tap to choose a directory”, and the re-grant text —
@@ -98,7 +112,7 @@ build and was not released.
   “Select backup directory” pill on the screen.
 - The “none selected” and “no longer accessible” texts now have Japanese, Czech and Russian.
 
-### Under the hood
+#### Under the hood
 
 - `BackupFolder` and `SafFolder` are renamed `BackupDirectory` and `SafDirectory`, together with
   their methods, constants and string names. The stored preference key keeps its value, so the
@@ -106,13 +120,15 @@ build and was not released.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+021 — 2026-11-27
+## 14.3.7+021 — 2026-11-27
+
+### 白い熊 雷起動盤
 
 The backup dialog gets a pill to **choose the backup directory**, and names the directory in use.
 
 **Still the release key from `14.3.7+003`**, so it installs over `+020`.
 
-### Backup screen
+#### Backup screen
 
 - A fifth regular pill in the top row, **“Select backup directory”** (「バックアップ先を選択」),
   opens the directory picker. Until now that entry existed only in the screen's options menu, and
@@ -124,7 +140,9 @@ The backup dialog gets a pill to **choose the backup directory**, and names the 
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+020 — 2026-11-27
+## 14.3.7+020 — 2026-11-27
+
+### 白い熊 雷起動盤
 
 The **“Select an action”** chooser becomes a folding list with a chip index, and the **backup
 screen** becomes a framed dialog with its list in a box of its own.
@@ -132,7 +150,7 @@ screen** becomes a framed dialog with its list in a box of its own.
 **Still the release key from `14.3.7+003`**, so it installs over `+016`. Builds `+017` to `+019` were
 test builds and were not released.
 
-### Select an action (「動作を選択」)
+#### Select an action (「動作を選択」)
 
 - The one long flat list is now **folding groups under a chip index**: a wrapping row of small
   chips on top, one per group, each with the group's icon; a tap on a chip unfolds its group and
@@ -149,7 +167,7 @@ test builds and were not released.
 - The group names now have Japanese and Russian, and “Show app shortcuts” has Japanese, Russian and
   Czech.
 
-### Backup screen
+#### Backup screen
 
 - The screen is an **almost-screen-size dialog**: a panel in the configurable dialog frame, with
   the dimmed launcher around it. A tap outside the panel, the Back key and a new **Close** pill
@@ -167,7 +185,7 @@ test builds and were not released.
   in bold and its date beneath.
 - “Load an external file” now has Japanese, Czech and Russian.
 
-### Colours
+#### Colours
 
 - The defaults of four menu-icon roles move to the values the black-yellow look settled on
   2026-11-23: connect **heavy green** `#00A550` (was pure green), message **heavy blue** `#0066FF`,
@@ -176,13 +194,15 @@ test builds and were not released.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+016 — 2026-11-20
+## 14.3.7+016 — 2026-11-20
+
+### 白い熊 雷起動盤
 
 The settings bubble gains a row that opens the **「白い熊 雷起動盤 UI」** page directly.
 
 **Still the release key from `14.3.7+003`**, so it installs over `+015`.
 
-### Menus
+#### Menus
 
 - The settings bubble — the one behind the sliders glyph, with the desktop's (or folder's, or app
   drawer's) settings, 「白い熊 雷起動盤」 and Android's settings — has a fourth row,
@@ -193,14 +213,16 @@ The settings bubble gains a row that opens the **「白い熊 雷起動盤 UI」
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+015 — 2026-11-20
+## 14.3.7+015 — 2026-11-20
+
+### 白い熊 雷起動盤
 
 The whole app now wears the settled black-yellow shapes — **pills, outlined switches and icons
 coloured by what a row does** — and the backup screen can **prune** old backups.
 
 **Still the release key from `14.3.7+003`**, so it installs over `+014`. Not yet checked on the device.
 
-### Prune old backups
+#### Prune old backups
 
 - A fourth button on the backup screen, **“Prune old backups”** (「古いバックアップを削除」), deletes
   every backup in the backup directory **except the newest one**.
@@ -209,7 +231,7 @@ coloured by what a row does** — and the backup screen can **prune** old backup
 - Nothing is deleted before a confirmation that gives the number to delete and names the backup that
   is kept; a flash then reports how many were deleted.
 
-### Buttons
+#### Buttons
 
 - Every button with a text label is an **outlined pill, never filled**: 3 dp and bold for the main
   action of its block (Backup, OK in the colour picker and the cropper, Export, Restart now),
@@ -222,7 +244,7 @@ coloured by what a row does** — and the backup screen can **prune** old backup
 - Left as they are, on purpose: icon-glyph tool buttons, the translucent yellow edit bars, the
   bubble's glyph strip and the geometry box.
 
-### Dialogs
+#### Dialogs
 
 - The button bar of **every** dialog is pills — the positive button thick and bold, the others
   regular.
@@ -234,7 +256,7 @@ coloured by what a row does** — and the backup screen can **prune** old backup
   the 自由作業盤 paste chooser. Lists of pure choices (language, weight, fonts) stay plain.
 - The colour picker has the bordered panel every other dialog already had.
 
-### Switches
+#### Switches
 
 - An on/off setting is the **outlined switch**: a 2 dp round outline with a solid dot, right and
   accent when on, left and an opaque dim yellow when off — never filled, never a white ring.
@@ -243,7 +265,7 @@ coloured by what a row does** — and the backup screen can **prune** old backup
 - Selection marks stay checkboxes: the export categories, the desktop selection and the “custom”
   mark on Customize rows.
 
-### Menus
+#### Menus
 
 - Every row of every bubble menu — the Lightning menu, item menus in and out of edit mode, the
   drawer menus, script and plugin rows — is a **full-width pill with its icon inside**, a › when it
@@ -256,14 +278,14 @@ coloured by what a row does** — and the backup screen can **prune** old backup
   slides up by what is missing instead.
 - The rules under the menu title and the glyph strip are the clear 1 dp darker-accent divider.
 
-### Lists
+#### Lists
 
 - Row icons, coloured by role, on: the “Select action” chooser (by category), the Gestures overview
   (its ✕ is red), the Lightning Settings root, every Customize and item-editor row (by kind: colour,
   number, choice, switch, text, gesture, binding, or a row that opens something), the backup
   archives, the style and shortcut lists and the move-to picker.
 
-### 「白い熊 雷起動盤 UI」 page
+#### 「白い熊 雷起動盤 UI」 page
 
 - A thick **Lightning settings ›** pill at the top opens the launcher's own settings.
 - A **chip index** under it: one small chip per section. A tap unfolds the section and scrolls to
@@ -280,14 +302,16 @@ coloured by what a row does** — and the backup screen can **prune** old backup
   destructive**; in a new **Icon colours** section the five icon roles. The red of a missing backup
   directory now follows the delete colour instead of a fixed value.
 
-### Packaging
+#### Packaging
 
 - `shiroikuma-raikidoban_14.3.7+015_arm64-v8a.apk`, versionCode `3370015`, arm64-v8a, signed with the
   fork's release key.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+014 — 2026-10-31
+## 14.3.7+014 — 2026-10-31
+
+### 白い熊 雷起動盤
 
 Two things: the launcher tasks that 白い熊 自由作業盤 creates can now be **pasted** instead of picked,
 and the **desktop manager** shows the real wallpaper and lets every desktop's navigation be seen and
@@ -295,7 +319,7 @@ set in one place.
 
 **Still the release key from `14.3.7+003`**, so it installs over `+008`.
 
-### 「貼り付け」 — paste 自由作業盤 launcher tasks
+#### 「貼り付け」 — paste 自由作業盤 launcher tasks
 
 - 自由作業盤's 「起動作業を作る」 (from its build `+111`) puts the tasks it just created on the
   clipboard. **「貼り付け」**, the new first item of the add dialog (BUILT-INS → Icon & Text, clipboard
@@ -312,14 +336,14 @@ set in one place.
   「クリップボードに自由作業盤のタスクがありません」. Only a clip labelled as 自由作業盤's task list is
   ever read, and the clipboard is never cleared.
 
-### Desktop manager: the live wallpaper shows through
+#### Desktop manager: the live wallpaper shows through
 
 - The screen used to paint `WallpaperManager.getDrawable()` as its background — a static image, never
   the **live wallpaper**. It now uses the same transparent window as the home screen, so whatever
   wallpaper is set, live included, moves underneath. The desktop pickers that use the same screen
   benefit too.
 
-### Desktop manager: per-desktop and global navigation
+#### Desktop manager: per-desktop and global navigation
 
 - In edit mode, under every desktop: its **swipe left, swipe right, back and home** action. A desktop's
   own setting is bright (a target desktop is shown by name); one that falls back to the global action
@@ -337,7 +361,9 @@ set in one place.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+008 — 2026-10-11
+## 14.3.7+008 — 2026-10-11
+
+### 白い熊 雷起動盤
 
 Pulling the **Huawei Multi-Window dock** out from the screen edge and dragging an app into a split
 crashed the launcher every time — 「白い熊 雷起動盤」が繰り返し停止しています — while the split itself
@@ -346,7 +372,7 @@ went through. With Huawei Home as launcher there was no crash.
 **Still the release key from `14.3.7+003`**, so it installs over `+006`; from `14.3.7+002` or earlier
 the crossing is the same one-time uninstall as before.
 
-### Other apps' drags are ignored
+#### Other apps' drags are ignored
 
 - The dock's drag is **global**: the system delivers its start to every visible window, the
   launcher's desktop included. The desktop then tried to rewrite the drag's coordinates through two
@@ -360,7 +386,7 @@ the crossing is the same one-time uninstall as before.
   moved a desktop using leftover state. Its own drags are now marked, and anything unmarked is
   ignored.
 
-### Dragging an app shortcut onto the desktop works again
+#### Dragging an app shortcut onto the desktop works again
 
 - On this phone the same blocked lookup meant that dragging an app shortcut out of a bubble onto
   the desktop was **already crashing the same way** — the feature was broken, not merely imprecise.
@@ -370,7 +396,9 @@ the crossing is the same one-time uninstall as before.
 
 ---
 
-## 白い熊 雷起動盤 14.3.7+006 — 2026-09-07
+## 14.3.7+006 — 2026-09-07
+
+### 白い熊 雷起動盤
 
 Restoring onto a new phone landed on **"No backup folder selected"**, however complete the rest of
 the restore had been. The cause was not subtle: the `settings` category shipped `config`, `system`,
@@ -381,7 +409,7 @@ folder is kept — were in no backup at all, and neither was the Export / Import
 one-time uninstall — export through Export / Import, uninstall, install, import — and coming from
 `+002` this is a single uninstall, not one per release.
 
-### The app's own preferences now travel
+#### The app's own preferences now travel
 
 - `settings` carries a top-level **`prefs.json`**: the app's default preferences and the
   export-directory preferences, written as the same type-tagged dump `ui.json` already used and keyed
@@ -392,7 +420,7 @@ one-time uninstall — export through Export / Import, uninstall, install, impor
 - The automation token stays out of every backup, deliberately: a backup travels, and a secret
   should not.
 
-### A folder is a Uri **plus** a grant, and only the Uri can travel
+#### A folder is a Uri **plus** a grant, and only the Uri can travel
 
 - A folder picked through the system file picker is two things: the Uri, which is ordinary app data,
   and the **persisted grant** behind it, which the platform issues to one install on one device and
@@ -405,7 +433,7 @@ one-time uninstall — export through Export / Import, uninstall, install, impor
   A pointer carried from another device can never evict a folder that currently works — landing on a
   phone that already has one, the archive's dead folder would otherwise break the very next export.
 
-### Remembered folders, instead of "not set"
+#### Remembered folders, instead of "not set"
 
 - A folder restored without its grant is now **named on screen** with a short line saying access was
   lost with the install, rather than reported as though it had never been chosen — on the
@@ -415,7 +443,9 @@ one-time uninstall — export through Export / Import, uninstall, install, impor
   folder already on screen instead of a walk back down the tree.
 - New strings in English, Japanese, Czech and Russian.
 
-## 白い熊 雷起動盤 14.3.7+005 — 2026-09-05
+## 14.3.7+005 — 2026-09-05
+
+### 白い熊 雷起動盤
 
 Closes the one item `14.3.7+004` left open: a restore driven through the data door could only send a
 single line and then beat, because `importZip` had no callback to report through. However long it
@@ -425,7 +455,7 @@ ran, no progress row on the caller's side moved.
 one-time uninstall — export through Export / Import, uninstall, install, import — and coming from
 `+002` this is a single uninstall, not one per release.
 
-### Per-category progress while restoring
+#### Per-category progress while restoring
 
 - **Real boundaries, not sampling.** The archive is written category by category, so the entry walk
   crosses each category exactly once; every crossing is a genuine boundary. Each reports the
@@ -444,7 +474,9 @@ one-time uninstall — export through Export / Import, uninstall, install, impor
 The Export / Import window's own import path is untouched: the three-argument `importZip` remains and
 passes no progress.
 
-## 白い熊 雷起動盤 14.3.7+004 — 2026-09-05
+## 14.3.7+004 — 2026-09-05
+
+### 白い熊 雷起動盤
 
 The three hardening items named under **Known gaps** in `14.3.7+002`, from the revision of the
 sister-app contract that landed after that build was made. All three sit in the data door — the
@@ -455,7 +487,7 @@ sister-app contract that landed after that build was made. All three sit in the 
 first, uninstall, install, import. Coming from `+002` you can skip `+003` entirely — it is one
 uninstall, not two.
 
-### One progress sender, not two
+#### One progress sender, not two
 
 There were two implementations of the same §3 watchdog: one in `StateExportReceiver` for the
 broadcast door, one inside `AutomationDataService` for the provider. The contract is explicit that an
@@ -476,7 +508,7 @@ terminal reply carries both names for the same reason.
 - The broadcast door also now sends `item` — the id of the category the count refers to — so the
   caller highlights the right row instead of guessing from a bare number.
 
-### The descriptor has an owner from the moment it leaves the map
+#### The descriptor has an owner from the moment it leaves the map
 
 Taking the caller's descriptor out of the hand-over map and calling `startForeground` now happen
 inside **one** `try`/`finally`. That call can be refused: a service started from a binder call is a
@@ -485,7 +517,7 @@ optimisation — which, on a phone where this app is not exempt, makes that the 
 rather than an exotic one. Before, the throw left the caller's file open with no reply ever sent, so
 the caller could neither checksum nor encrypt it and was told nothing about why.
 
-### A large import is spooled to disk, not into memory
+#### A large import is spooled to disk, not into memory
 
 `RkbExport` gains file-based paths — `categoriesIn(File)` and `importZip(Context, File, Set)` —
 behind a small internal source abstraction, so the Export / Import window's existing `byte[]` path is
@@ -497,13 +529,15 @@ failed half way would import half an archive, and a half-restored launcher is wo
 refused. Only the bound moves, from RAM to disk — and this app's backup carries every item icon and
 every desktop wallpaper, so it is precisely the archive that gets big enough for that to matter.
 
-### Not covered
+#### Not covered
 
 The import still has no per-category progress, because `importZip` has no callback to report
 through. It sends one line and then heartbeats, which keeps the caller from giving up but moves no
 progress bar.
 
-## 白い熊 雷起動盤 14.3.7+003 — 2026-09-04
+## 14.3.7+003 — 2026-09-04
+
+### 白い熊 雷起動盤
 
 **This release changes the app's signing identity, so it cannot install over any earlier build.**
 Every APK this repo had ever produced — `14.3.7+002` included — was signed with the Android **debug**
@@ -516,7 +550,7 @@ key. From here it is signed with its own release key.
 > startup that rebinds them and re-pushes their names and pull-templates; any other app's widgets
 > have to be re-added by hand.
 
-### Why it was debug-signed, and why that is the interesting part
+#### Why it was debug-signed, and why that is the interesting part
 
 The signing block in `app/llx/app/build.gradle` was guarded on a `signing.properties` **project
 property** — which is set nowhere in this repo, and never has been. Both arms of the guard were
@@ -528,7 +562,7 @@ That shape is worse than an obviously wrong line, because the guard *reads* as d
 it checks that the property exists **and** that the file exists, so it looks like someone thought
 about it. A guard that degrades silently buys the reviewer's confidence and spends it on nothing.
 
-### What replaces it
+#### What replaces it
 
 - **The key data lives in a gitignored `app/llx/signing.properties`** (`sp.storeFile` / `sp.keyAlias` /
   `sp.storePassword` / `sp.keyPassword`); `-Psigning.properties=<path>` is still honoured as an
@@ -542,7 +576,7 @@ about it. A guard that degrades silently buys the reviewer's confidence and spen
   type, so signing only `release` would have left the one artefact actually installed as the one still
   signed with the debug certificate.
 
-### The key
+#### The key
 
 RSA 4096, valid 10 000 days, `CN=shiroikuma raikidoban, O=shiroikuma, C=JP`, alias `raikidoban` —
 the same pattern as every sister app's. Its SHA-256 is
@@ -551,7 +585,9 @@ the same pattern as every sister app's. Its SHA-256 is
 
 *(No functional change to the launcher itself: the code is `14.3.7+002` plus the build change.)*
 
-## 白い熊 雷起動盤 14.3.7+002 — 2026-09-04
+## 14.3.7+002 — 2026-09-04
+
+### 白い熊 雷起動盤
 
 The sister-app automation contract moves to **v2**, and the reason is the clean phone: 白い熊 応用管理
 restores apps *and their data* onto a wiped device, where nothing has been configured and nobody has
@@ -559,7 +595,7 @@ pasted anything. A gate that only works once the phone is already set up is no g
 up. So the switch now ships on, the token becomes opt-in, and a second, identified door is opened for
 the data itself.
 
-### The gate — a switch that is ON, and a token that is OFF
+#### The gate — a switch that is ON, and a token that is OFF
 
 - **`automation_enabled` now defaults to on**, and a new **`automation_require_token` defaults to
   off**. The master switch stays rather than being removed, because it is the only way to close this
@@ -578,7 +614,7 @@ the data itself.
   Export / Import section rather than becoming a section of their own, because this is a backup
   feature. New strings in English, Japanese, Czech and Russian.
 
-### The data door — a provider, a verified caller, and a file descriptor
+#### The data door — a provider, a verified caller, and a file descriptor
 
 A new `net.pierrox.lightning_launcher.automation` package, sitting **alongside** the existing
 broadcast receiver rather than replacing it.
@@ -613,7 +649,7 @@ broadcast receiver rather than replacing it.
 - **`AutomationJobs`** — process-local cancellation flags, never persisted. A persisted "running"
   flag survives the crash that stranded it and wedges the app for good.
 
-### Manifest and discovery
+#### Manifest and discovery
 
 - **The `<queries>` element existed but named neither caller.** That is worse than it sounds: as well
   as `setPackage` on a reply broadcast failing **silently** on Android 11+, `getPackageInfo` and
@@ -627,14 +663,16 @@ broadcast receiver rather than replacing it.
   against SDK 33 and `specialUse` is an API 34 literal that `aapt2` rejects outright.
 - **`WAKE_LOCK`** added for the data service.
 
-### Unchanged on purpose
+#### Unchanged on purpose
 
 The launcher's **outgoing** automation calls to 自由作業盤 (`SET_WIDGET_NAME`, `GET_WIDGET_BINDING`,
 `GET_TASK_TARGET_PACKAGE`, `QUERY_STATUS`) are untouched. They carry no token at all — they are gated
 the other way, by the `com.opentasker.permission.AUTOMATION` this app holds — so there was nothing to
 strip, and an app whose owner switches the token requirement back on stays reachable.
 
-## 白い熊 雷起動盤 14.3.7+001 — 2026-08-11
+## 14.3.7+001 — 2026-08-11
+
+### 白い熊 雷起動盤
 
 Every text the app never painted by hand was white — starting with the radio labels of the desktop's
 **Screen orientation** picker, yellow ring around a white word.
@@ -664,7 +702,9 @@ Every text the app never painted by hand was white — starting with the radio l
   (`14.3.7+001`), and floors at 1 — a stray `0` means "the next build is `+001`" — and publishing tags
   the padded counter instead of a bare version.
 
-## 白い熊 雷起動盤 14.3.7 — 2026-08-10
+## 14.3.7 — 2026-08-10
+
+### 白い熊 雷起動盤
 
 A fresh install had almost none of the fork's look — white bubble menus, a white hint box, grey body
 text, an orange status bar and an orange all-apps action bar.
@@ -690,7 +730,9 @@ text, an orange status bar and an orange all-apps action bar.
   `-PdebuggableApk` when `adb shell run-as` is needed), and `libll.so` links with
   `-Wl,-z,max-page-size=16384` so its `LOAD` segments are 16 KB aligned.
 
-## 白い熊 雷起動盤 14.3.6 — 2026-08-01
+## 14.3.6 — 2026-08-01
+
+### 白い熊 雷起動盤
 
 - **Every dialog wears the yellow frame.** `UiDialogStyler` moved into the core module and became the
   only way the app shows a dialog: `styleOnShow` / `show` / `stylePanel` replaced hand-rolled
@@ -701,7 +743,9 @@ text, an orange status bar and an orange all-apps action bar.
   `setMessage()`.
 - The build counter is zero-padded to three digits, so builds sort in order.
 
-## 白い熊 雷起動盤 14.3.5 — 2026-07-31
+## 14.3.5 — 2026-07-31
+
+### 白い熊 雷起動盤
 
 - **A stopped 自由作業盤 is visible, not silent.** `JiyuTaskTarget.isJiyuStopped` probes the sister app's
   ordered `QUERY_STATUS` broadcast; while it is stopped, task shortcuts are drawn faded (35 % of the
@@ -711,7 +755,9 @@ text, an orange status bar and an orange all-apps action bar.
   archive and leaves the backup folder as it found it — and **announces its own defaults**, so the
   caller no longer has to guess which categories start ticked.
 
-## 白い熊 雷起動盤 14.3.4 — 2026-07-25
+## 14.3.4 — 2026-07-25
+
+### 白い熊 雷起動盤
 
 - **Export / Import — one zip, ticked by category.** A window at the top of the 「白い熊 雷起動盤 UI」 page
   backs up everything settable in the launcher into a single timestamped
@@ -725,7 +771,9 @@ text, an orange status bar and an orange all-apps action bar.
 - The same export runs **headlessly** on a token-gated intent, so 自由作業盤 can back the launcher up
   alongside every sister app. Neither the folder nor the token ever travels inside a backup.
 
-## 白い熊 雷起動盤 14.3.3 — 2026-07-06
+## 14.3.3 — 2026-07-06
+
+### 白い熊 雷起動盤
 
 - **Gesture-binding repair.** A gesture bound to a dead `LAUNCH_APP` / `LAUNCH_SHORTCUT` intent used to
   open the generic "app not installed" dialog, which rewrote the *swiped icon's own tap intent* and
@@ -738,7 +786,9 @@ text, an orange status bar and an orange all-apps action bar.
 - **自由作業盤 pull-widget recovery**: the pull-source template is stored on the item tag
   `rkb.jiyuWidgetTemplate`, so it rides along inside `.lla` backups.
 
-## 白い熊 雷起動盤 14.3.2 — 2026-06-26
+## 14.3.2 — 2026-06-26
+
+### 白い熊 雷起動盤
 
 - **In-app rebrand.** Every user-visible *Lightning* / *Lightning Launcher* / *Lightning Launcher
   eXtreme* / 「ライトニング(ランチャー)」 mention, and the *LL* / *LLX* abbreviations, became
@@ -748,7 +798,9 @@ text, an orange status bar and an orange all-apps action bar.
   backup/template filename strings, the third-party "LL Direct Call" plugin name, and the historical
   translator changelog.
 
-## 白い熊 雷起動盤 14.3.1 — 2026-06-25
+## 14.3.1 — 2026-06-25
+
+### 白い熊 雷起動盤
 
 First public release — everything built on top of stock Lightning Launcher up to that point.
 
