@@ -252,6 +252,10 @@ public class ActionsOverviewDialog {
         }
         String d = ea.describe(mEngine);
         if (d != null) {
+            // A folder's name alone would read like an app: say that the action opens it.
+            if (a == GlobalConfig.OPEN_FOLDER) {
+                return mActions.getActionName(a) + ": " + d;
+            }
             return d;
         }
         return mActions.getActionName(a);

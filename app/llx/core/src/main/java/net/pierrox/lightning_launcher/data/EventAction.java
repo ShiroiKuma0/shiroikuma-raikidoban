@@ -137,6 +137,13 @@ public class EventAction {
                 case GlobalConfig.OPEN_FOLDER:
                     try {
                         int folderPage = Integer.parseInt(data);
+                        // The folder's name and where it sits, as the folder chooser shows it — not
+                        // the bare "Folder (#0000b5)", which says nothing about which folder is meant.
+                        String where = net.pierrox.lightning_launcher.util.FolderPicker.describe(
+                                engine.getContext(), engine, folderPage);
+                        if (where != null) {
+                            return where;
+                        }
                         Page page = engine.getOrLoadPage(folderPage);
                         return Utils.formatPageName(page, page.findFirstOpener());
                     } catch (NumberFormatException e) {

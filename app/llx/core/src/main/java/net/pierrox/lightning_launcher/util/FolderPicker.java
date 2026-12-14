@@ -107,7 +107,7 @@ public final class FolderPicker {
             }
         }
         for (Entry e : entries) {
-            locate(e);
+            locate(mContext, mEngine, e);
         }
         Collections.sort(entries, new Comparator<Entry>() {
             @Override
@@ -121,7 +121,7 @@ public final class FolderPicker {
     }
 
     /** Walk from the folder's page up through its openers until a desktop (or another root) is reached. */
-    private void locate(Entry e) {
+    private static void locate(Context mContext, LightningEngine mEngine, Entry e) {
         ArrayList<String> parts = new ArrayList<>();
         HashSet<Integer> seen = new HashSet<>();
         int p = e.folder.getPage().id;
@@ -163,6 +163,34 @@ public final class FolderPicker {
             p = opener.getPage().id;
         }
         e.path = TextUtils.join(" › ", parts);
+    }
+
+    /**
+     * One line saying which folder a folder page belongs to: its name, then the desktop it is on and
+     * the path through panels and parent folders — what the chooser shows, for every place that names
+     * a folder an action opens. Null when no folder opens that page.
+     */
+    public static String describe(Context context, LightningEngine engine, int folderPage) {
+        Entry e = null;
+        for (int pass = 0; pass < 2; pass++) {
+            if (pass == 1) {
+                // The opener lookup only searches loaded pages, so load them all and look again.
+                for (int p : engine.getPageManager().getAllPagesIds()) {
+                    engine.getOrLoadPage(p);
+                }
+            }
+            Folder opener = engine.findFirstFolderPageOpener(folderPage);
+            if (opener == null) continue;
+            e = new Entry();
+            e.folder = opener;
+            locate(context, engine, e);
+            if (e.group != GROUP_ELSEWHERE) break;
+        }
+        if (e == null) return null;
+        String name = e.folder instanceof EmbeddedFolder
+                ? context.getString(R.string.fp_in_panel) : plainLabel(e.folder);
+        if (name.length() == 0) name = context.getString(R.string.fp_unnamed);
+        return name + "  ·  " + e.groupLabel + (e.path.length() > 0 ? " › " + e.path : "");
     }
 
     private static String plainLabel(Shortcut s) {
