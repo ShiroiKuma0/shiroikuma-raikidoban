@@ -14,11 +14,26 @@ accumulated up to that point.
 
 ### 白い熊 雷起動盤
 
-- **An “open folder” action names its folder.** Wherever an action is listed — the list of actions
-  of a gesture, the gestures overview, the desktop list — the line under “Open folder” read only
-  “Folder (#0000b5)”. It now shows the folder's name, the desktop it is on and the path through
-  panels and parent folders, exactly as the folder chooser does: “Tools  ·  Desktop “Main” ›
-  Folder “Work””.
+---
+
+## 14.3.8+000 — 2026-12-14
+
+### 白い熊 雷起動盤
+
+The first release under the new numbering rule: the third number moves to `14.3.8`, so the build
+counter starts again at `+000`.
+
+**Still the release key from `14.3.7+003`**, so it installs over `+032`. The version code is one
+higher than `+032`'s, as always.
+
+- **An “open folder” action names its folder.** The line under the action in the list of actions
+  read only “Folder (#0000b5)”. It now shows the folder's name, the desktop it is on and the path
+  through panels and parent folders, as the folder chooser does: “Tools  ·  Desktop “Main” › Folder
+  “Work””.
+- **The gestures overview names the action in front of the folder.** Its line reads “フォルダを開く:
+  …”, so a folder's name is not taken for an app.
+- **The same description shows in the desktop manager**, wherever an action is described there.
+- **The two-line description may wrap** in the list of actions, instead of being cut off at one line.
 
 ---
 
