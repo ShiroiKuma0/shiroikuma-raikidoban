@@ -14,6 +14,12 @@ accumulated up to that point.
 
 ### 白い熊 雷起動盤
 
+- **An “open folder” action names its folder.** Wherever an action is listed — the list of actions
+  of a gesture, the gestures overview, the desktop list — the line under “Open folder” read only
+  “Folder (#0000b5)”. It now shows the folder's name, the desktop it is on and the path through
+  panels and parent folders, exactly as the folder chooser does: “Tools  ·  Desktop “Main” ›
+  Folder “Work””.
+
 ---
 
 ## 14.3.7+032 — 2026-12-12

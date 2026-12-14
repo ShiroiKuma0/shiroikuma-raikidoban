@@ -10,8 +10,8 @@ plugins {
 def versionTriplet = project.property("VERSION_NAME").toString()
 // The counter is ALWAYS present and ALWAYS zero-padded to three digits (+001, +014): no build may
 // ever carry a bare version name, or it would re-emit a published APK's name and versionCode. The
-// count starts at 1, so a 0 left behind by a publish means "the next build is +001".
-def buildNumber = Math.max(1, project.property("BUILD_NUMBER").toString().toInteger())
+// counter restarts at +000 whenever VERSION_NAME moves (白い熊, 2026-12-14); the versionCode does not.
+def buildNumber = Math.max(0, project.property("BUILD_NUMBER").toString().toInteger())
 def forkVersionName = "${versionTriplet}+${String.format('%03d', buildNumber)}"
 // versionCode: a plain number, FORK_VERSION_CODE in gradle.properties — the code THIS build takes.
 // It is one higher with every build, never reset and not computed from anything; buildApk raises it

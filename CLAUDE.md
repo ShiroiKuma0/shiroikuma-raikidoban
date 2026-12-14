@@ -14,7 +14,7 @@ Sync, commit and release are the global skills "up", "c", "p", with the sheet `~
 
 The build is `cd app/llx && JAVA_HOME=~/android-build/jdk17 ANDROID_HOME=~/Android/Sdk ./gradlew buildApk < /dev/null`. It writes `~/tmp/shiroikuma-raikidoban_<versionName>_arm64-v8a.apk` (extreme/debug, arm64-v8a only, release key) and raises `BUILD_NUMBER` and `FORK_VERSION_CODE` in `app/llx/gradle.properties`.
 
-**Never build a version twice.** The `+N` counter is **always** in the version name, **always** zero-padded to three digits (`14.3.7+001`), and keeps running across `VERSION_NAME` bumps instead of resetting. The version code is the plain running `FORK_VERSION_CODE`. Our changelog is `CHANGELOG-shiroikuma.md` (top section `## Unreleased`, written before the build).
+**Never build a version twice.** The `+N` counter is **always** in the version name, **always** zero-padded to three digits (`14.3.7+001`), and **restarts at `+000` whenever `VERSION_NAME` moves** (白い熊, 2026-12-14: `14.3.7+033` → `14.3.8+000`, `14.4.0+000`, `15.0.0+000`); without a bump it goes up by one. The version code is the plain `FORK_VERSION_CODE`, which keeps running and never restarts. Our changelog is `CHANGELOG-shiroikuma.md` (top section `## Unreleased`, written before the build).
 
 ## Conventions
 
