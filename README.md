@@ -10,7 +10,7 @@ A fork of [Lightning Launcher](https://github.com/pierrehebert/LightningLauncher
 
 Installs **side-by-side** with the original Lightning Launcher (package `shiroikuma.raikidoban`).
 
-**📥 Latest release: [`14.3.8+000`](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases) · [changelog »](CHANGELOG-shiroikuma.md)
+**📥 Latest release: [`14.5.0+000`](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases) · [changelog »](CHANGELOG-shiroikuma.md)
 
 *(雷起動盤 — “raikidōban”, the “lightning launch board”.)*
 
@@ -30,6 +30,10 @@ Every visible element follows the theme — including toasts and progress dialog
 
 Nothing is ever filled. Every button is an **outlined pill** — thick and bold for the one thing a block is for, thin for the rest, red when it deletes. Every on/off setting is an **outlined switch** with a solid dot. Every menu row is a full-width pill with its icon, and the icon's **colour says what the row does**: green runs, blue edits, orange moves and exports, magenta locks and hides, red deletes. A menu slides to fit the screen before it ever scrolls. The appearance page itself is a folding accordion with a draggable chip index.
 
+## 🔎 An app drawer that is narrowed at a glance
+
+The drawer opens with its **search field already there** — type, and the list narrows as you go, with the count “found / total” beside it. Under it a thin **share bar** shows how many apps are shown and how many hidden: tap a part to see only those, tap it again for all. **族** narrows the list to 白い熊's sister apps in one tap. Everything else — the states with their counts, the sort orders — folds out in place under the row, and any chip can be **dragged**: into another place in its group, or up into the row to pin it. What is on stands in the row as a token with a ✕, and one ✕ in the search field clears it all.
+
 ## 📐 Fold-aware desktop matrix (for the tri-fold)
 
 Built for the Huawei Mate XT and other foldables: a native **fold → desktop** selector that switches to the right desktop for the current fold width — replacing the fragile external scripting it used to need. Lay it out visually in a **drag-and-drop grid of desktop miniatures**.
@@ -45,6 +49,8 @@ The desktop manager shows, under every desktop, what its **swipe left, swipe rig
 ## 🤖 白い熊 自由作業盤 integration
 
 Tight, headless integration with 白い熊's own automation app, **[自由作業盤 (jiyusagyoban)](https://github.com/ShiroiKuma0/shiroikuma-jiyusagyoban)** — the in-house successor to Tasker. Drop a **自由作業盤 task shortcut** straight from the item / action pickers, and have widget names survive crashes and restores through a cross-app re-init handshake (no accessibility hacks needed). Such shortcuts are labelled 「白い熊 自由作業盤: …」 throughout, and their “App info” / “App store” / “Uninstall” entries resolve the app the *task* opens rather than 自由作業盤 itself.
+
+**The notification count on the desktop.** Add 「通知の件数」 and the desktop carries the picture 自由作業盤 draws for its notification history — an Ensō while it is empty, the number in kanji otherwise — kept up to date as notifications come and go; a tap opens the history.
 
 **「貼り付け」 — paste instead of pick.** After 自由作業盤's 「起動作業を作る」 creates launcher tasks, they are already on the clipboard: 「貼り付け」, first in the add dialog and right under 何もしない in the action chooser, turns them into shortcuts — several at once, laid out side by side — with no digging through 自由作業盤's project tree.
 
