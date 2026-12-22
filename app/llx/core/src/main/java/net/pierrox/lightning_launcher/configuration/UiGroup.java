@@ -11,6 +11,7 @@ public enum UiGroup {
     SETTINGS(R.string.llui_group_settings),
     TOOLBARS(R.string.llui_group_toolbars),
     BUTTONS(R.string.llui_group_buttons),
+    FILTERS(R.string.llui_group_filters),
     GEOMETRY(R.string.llui_group_geometry);
 
     public final int labelRes;

@@ -55,7 +55,11 @@ public final class UiTheme {
     /** Effective border width (dp) for a border slot: the user's value, or {@link #DEFAULT_BORDER_DP}. */
     public static int borderWidthDp(UiSlot slot) {
         int v = UiConfig.get().getBorderWidth(slot.key);
-        return v < 0 ? DEFAULT_BORDER_DP : v;
+        if (v < 0) {
+            // the fold-under's frame is the thin one of the filter look
+            return slot == UiSlot.FILTER_PANEL_BORDER ? 1 : DEFAULT_BORDER_DP;
+        }
+        return v;
     }
 
     /** Effective corner radius (dp): the user's value, or the slot's default (see {@link #defaultCornerDp}). */
@@ -68,6 +72,9 @@ public final class UiTheme {
     public static int defaultCornerDp(UiSlot slot) {
         if (slot == UiSlot.MENU_BORDER) {
             return DEFAULT_MENU_CORNER_DP;
+        }
+        if (slot == UiSlot.FILTER_PANEL_BORDER) {
+            return 14;
         }
         boolean panel = slot == UiSlot.DIALOG_BORDER || slot == UiSlot.GEOM_PANEL_BORDER;
         return panel ? DEFAULT_DIALOG_CORNER_DP : DEFAULT_BUTTON_CORNER_DP;

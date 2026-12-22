@@ -70,6 +70,7 @@ public final class MenuPills {
         put(R.id.mi_android_settings, Icon.DEVICE, Does.VIEW, true);
         put(R.id.mi_es_refresh, Icon.RESET, Does.CONNECT, false);
         put(R.id.mi_v, Icon.EYE, Does.VIEW, true);
+        put(R.id.drawer_zoom, Icon.SIZE, Does.VIEW, false);
         // item menu
         put(R.id.mi_edit, Icon.EDIT, Does.MESSAGE, true);
         put(R.id.mi_position, Icon.MOVE, Does.SHARE, true);

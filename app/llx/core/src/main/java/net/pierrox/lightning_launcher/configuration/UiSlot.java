@@ -77,6 +77,19 @@ public enum UiSlot {
     BUTTON_TEXT("llui_button_text", UiGroup.BUTTONS, R.string.llui_button_text, false, true, "llui_text", 0),
     BUTTON_BORDER("llui_button_border", UiGroup.BUTTONS, R.string.llui_button_border, false, false, "llui_text", 0),
 
+    // --- Filters (the one filter look: the app drawer's search field, share bar, filter row and
+    // fold-under). FILTER_BASE frames what has no meaning of its own (the field, 族, "All", a sort
+    // order); the two states keep their own colours. FILTER_PANEL_BORDER carries the fold-under's frame
+    // WIDTH and corner RADIUS. The other measures (frame of a filter that is on, glow, bar height and
+    // dimming) are dp sizes in UiConfig. ---
+    FILTER_TEXT("llui_filter_text", UiGroup.FILTERS, R.string.llui_filter_text, false, true, "llui_text", 0),
+    FILTER_BG("llui_filter_bg", UiGroup.FILTERS, R.string.llui_filter_bg, false, false, "llui_background", 0),
+    FILTER_BASE("llui_filter_base", UiGroup.FILTERS, R.string.llui_filter_base, false, false, "llui_accent", 0),
+    FILTER_VISIBLE("llui_filter_visible", UiGroup.FILTERS, R.string.llui_filter_visible, false, false, null, 0xFF00C060),
+    FILTER_HIDDEN("llui_filter_hidden", UiGroup.FILTERS, R.string.llui_filter_hidden, false, false, null, 0xFF2979FF),
+    FILTER_BADGE("llui_filter_badge", UiGroup.FILTERS, R.string.llui_filter_badge, false, false, "llui_accent", 0),
+    FILTER_PANEL_BORDER("llui_filter_panel_border", UiGroup.FILTERS, R.string.llui_filter_panel_border, false, false, "llui_accent", 0),
+
     // --- Geometry box (the in-editor resize / reposition / re-layer panel). Split per region:
     // the panel, the top value tiles, the +/- cross, and the bottom layer-ordering buttons. Each
     // *_BORDER slot carries the border WIDTH + corner RADIUS; *_GLYPH / *_ICON tint the +/- text

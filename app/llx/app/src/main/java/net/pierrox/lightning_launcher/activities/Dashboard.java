@@ -61,11 +61,13 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Parcelable;
 import android.os.Process;
 import android.os.SystemClock;
@@ -168,6 +170,7 @@ import net.pierrox.lightning_launcher.script.ScriptManager;
 import net.pierrox.lightning_launcher.script.api.ImageBitmap;
 import net.pierrox.lightning_launcher.util.AddItemDialog;
 import net.pierrox.lightning_launcher.util.FilesHolder;
+import net.pierrox.lightning_launcher.util.NotificationCountIcon;
 import net.pierrox.lightning_launcher.util.PhoneUtils;
 import net.pierrox.lightning_launcher.util.Setup;
 import net.pierrox.lightning_launcher.views.BubbleLayout;
@@ -808,6 +811,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
     @Override
     protected void onStop() {
         super.onStop();
+        getContentResolver().unregisterContentObserver(mNotificationCountObserver);
         LLApp app = LLApp.get();
 //        app.appWidgetHostStopListening();
         app.saveSystemConfig();
@@ -818,6 +822,17 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
         super.onResume();
 
         mFoldGrid = null; // re-read the fold matrix; it may have been edited in FoldMatrixActivity
+
+        // notification-count icons follow 白い熊 自由作業盤's provider while the desktop is shown
+        // (registering throws when the provider's app is not installed; resume can come twice without a stop)
+        getContentResolver().unregisterContentObserver(mNotificationCountObserver);
+        try {
+            getContentResolver().registerContentObserver(NotificationCountIcon.COUNT_URI, false, mNotificationCountObserver);
+            getContentResolver().registerContentObserver(NotificationCountIcon.ICON_URI, false, mNotificationCountObserver);
+        } catch (Exception e) {
+            // 白い熊 自由作業盤 is not installed: the icon keeps its last picture
+        }
+        NotificationCountIcon.refreshAll(this, mEngine);
 
         if (mPausedBecauseOfLaunch || mNewIntent) {
             ItemConfig.LaunchAnimation launchAnimation;
@@ -2924,6 +2939,9 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
                             case AddItemDialog.AI_SHORTCUT:
                                 selectShortcutForAddOrPick(null);
                                 break;
+                            case AddItemDialog.AI_NOTIFICATION_COUNT:
+                                addNotificationCountItem();
+                                break;
                             case AddItemDialog.AI_TEXT:
                                 addItemText();
                                 break;
@@ -3537,7 +3555,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
         configureSystemBarsPadding(c);
     }
 
-    private void configureSystemBarsPadding(PageConfig c) {
+    protected void configureSystemBarsPadding(PageConfig c) {
         {
             SystemBarTintManager.SystemBarConfig config = mScreen.getSystemBarTintManager().getConfig();
             int sbh = c.statusBarHide ? 0 : config.getStatusBarHeight();
@@ -3681,6 +3699,34 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
     // From the "add item" picker: add a new 「白い熊 自由作業盤」 shortcut item by jumping straight into
     // jiyusagyoban's creator, then reuse the normal add-shortcut result path. Falls back to the generic
     // shortcut-app picker when jiyusagyoban is not installed.
+    private final ContentObserver mNotificationCountObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
+        @Override
+        public void onChange(boolean selfChange) {
+            // one change is announced on both addresses: redraw once
+            mHandler.removeCallbacks(mNotificationCountRefresh);
+            mHandler.postDelayed(mNotificationCountRefresh, 150);
+        }
+    };
+
+    private final Runnable mNotificationCountRefresh = new Runnable() {
+        @Override
+        public void run() {
+            NotificationCountIcon.refreshAll(Dashboard.this, mEngine);
+        }
+    };
+
+    // The notification-count item: a shortcut whose picture 白い熊 自由作業盤 draws; placed where the touch was.
+    private void addNotificationCountItem() {
+        ItemLayout il = mScreen.getTargetOrTopmostItemLayout();
+        Page page = il.getPage();
+        float scale = il.getCurrentScale();
+        Shortcut item = Utils.addShortcut("", null, NotificationCountIcon.createTapIntent(), page,
+                mScreen.getLastTouchedAddX(), mScreen.getLastTouchedAddY(), scale, true);
+        NotificationCountIcon.showPictureOnly(this, page, item);
+        mUndoStack.storePageAddItem(item);
+        NotificationCountIcon.refresh(this, page, item);
+    }
+
     private void selectJiyuShortcutForAdd() {
         mTmpItem = null;
         PackageManager pm = getPackageManager();

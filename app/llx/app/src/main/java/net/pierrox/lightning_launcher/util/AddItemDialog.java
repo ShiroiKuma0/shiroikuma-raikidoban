@@ -78,6 +78,8 @@ public class AddItemDialog extends AlertDialog implements View.OnClickListener, 
     public static final int AI_JIYU_SHORTCUT = 19;
     // Fork-only: add the 自由作業盤 task(s) whose names 「起動作業を作る」 put on the clipboard.
     public static final int AI_JIYU_PASTE = 20;
+    // 通知履歴: the desktop icon that shows 白い熊 自由作業盤's notification count.
+    public static final int AI_NOTIFICATION_COUNT = 21;
     private final AddItemDialogInterface mAddItemDialogInterface;
     private final LayoutInflater mInflater;
 
@@ -164,6 +166,7 @@ public class AddItemDialog extends AlertDialog implements View.OnClickListener, 
         addDialogAddItem(cat, context.getString(R.string.ai_jiyu_paste), "$", AI_JIYU_PASTE);
         addDialogAddItem(cat, labels[0], "h", AI_APP);
         addDialogAddItem(cat, context.getString(R.string.an_ls_jiyu), "e", AI_JIYU_SHORTCUT);
+        addDialogAddItem(cat, context.getString(R.string.ai_notification_count), "e", AI_NOTIFICATION_COUNT);
         addDialogAddItem(cat, labels[1], "e", AI_SHORTCUT);
         addDialogAddItem(cat, context.getString(R.string.ai_t), "k", AI_TEXT);
         addDialogAddItem(cat, context.getString(R.string.ai_i), "X", AI_ICON);

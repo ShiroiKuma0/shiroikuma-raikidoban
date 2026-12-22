@@ -44,16 +44,24 @@
     <ViewAnimator
         android:id="@+id/ab"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/ab_height"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:inAnimation="@android:anim/fade_in"
         android:outAnimation="@android:anim/fade_out"
         style="@style/ab_bg">
 
+        <!-- The filter head (views/DrawerFilterHead) is added here in code. The old row of the bar
+             stays in the tree, gone: its views are still coloured and written to by AppDrawerX. -->
+        <FrameLayout
+            android:id="@+id/drawer_head_host"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
         <LinearLayout
             android:id="@+id/drawer_actions"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="@dimen/ab_height"
+            android:visibility="gone">
 
             <LinearLayout
                 android:id="@+id/drawer_mode_grp"
@@ -97,11 +105,12 @@
                 android:text="H"/>
 
         </LinearLayout>
+        </FrameLayout>
 
         <net.pierrox.lightning_launcher.views.EditTextIme
             android:id="@+id/drawer_search_field"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="@dimen/ab_height"
             android:imeOptions="actionGo"
             android:singleLine="true"
             android:padding="7dp"
@@ -110,7 +119,7 @@
         <LinearLayout
             android:id="@+id/batch"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="@dimen/ab_height"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

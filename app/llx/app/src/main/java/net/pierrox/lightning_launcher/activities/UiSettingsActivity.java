@@ -70,6 +70,7 @@ import net.pierrox.lightning_launcher.util.UiIcons;
 import net.pierrox.lightning_launcher.util.UiPageState;
 import net.pierrox.lightning_launcher.util.UiPills;
 import net.pierrox.lightning_launcher.util.UiSectionIndex;
+import net.pierrox.lightning_launcher.views.DrawerFilterHead;
 import net.pierrox.lightning_launcher_extreme.R;
 
 import java.util.ArrayList;
@@ -297,6 +298,13 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
                 addColorRow(slot, mStepPx);
             }
         }
+        if (group == UiGroup.FILTERS) {
+            // The measures of the filter look that are not a colour: dp, and one percentage.
+            addSizeRow(getString(R.string.llui_filter_on_frame), DrawerFilterHead.SIZE_ON_FRAME, DrawerFilterHead.DEFAULT_ON_FRAME, 8, mStepPx, false);
+            addSizeRow(getString(R.string.llui_filter_glow), DrawerFilterHead.SIZE_GLOW, DrawerFilterHead.DEFAULT_GLOW, 12, mStepPx, false);
+            addSizeRow(getString(R.string.llui_filter_bar_height), DrawerFilterHead.SIZE_BAR, DrawerFilterHead.DEFAULT_BAR, 12, mStepPx, false);
+            addSizeRow(getString(R.string.llui_filter_bar_dim), DrawerFilterHead.SIZE_DIM, DrawerFilterHead.DEFAULT_DIM, 100, mStepPx, false);
+        }
     }
 
     /** Maintenance: put the sections back in their original order; how to reset a single value. */
@@ -306,6 +314,11 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
                     UiPageState.resetOrder();
                     buildRows();
                     Flash.show(this, R.string.llui_reset_order_done);
+                });
+        addPillRow(getString(R.string.llui_reset_filters), getString(R.string.llui_reset_filters_desc),
+                UiIcons.Icon.RESET, UiIcons.Does.VIEW, false, false, false, mStepPx, v -> {
+                    DrawerFilterHead.resetOrder();
+                    Flash.show(this, R.string.llui_reset_filters_done);
                 });
         addNote(getString(R.string.llui_reset_hint), mStepPx);
     }

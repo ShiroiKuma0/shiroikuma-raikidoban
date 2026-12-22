@@ -10,9 +10,79 @@ accumulated up to that point.
 
 ---
 
-## Unreleased
+## 14.5.0+000 — 2026-12-21
 
 ### 白い熊 雷起動盤
+
+#### The app drawer has the family's filter look
+
+- **The search field is always there.** It stands at the top of the drawer instead of behind a
+  magnifier; typing narrows the list at once, and emptying the field brings the previous order back.
+  Inside it: the count “found / total”, a ✕ that clears every filter (shown only while something is
+  on) and the ⋮ with the drawer's other actions — “Zoom” has moved there.
+- **A share bar** under the field shows how many apps are shown (green) and hidden (blue). A tap on a
+  segment chooses that state, a tap on the chosen one goes back to “All”; held, a segment names
+  itself with its count. This replaces the menu row 「表示するアイテム」.
+- **The filter row**: 族 at the left narrows the list to the 白い熊 sister apps; in the middle stands
+  what is on, as tokens with a ✕ — or, while nothing is on, the pinned filters as thin chips; at the
+  right the fold button with the number of things that are on.
+- **The fold-under** opens in place, with one line per group — “State” with counts and “Sort by” with
+  the drawer's orders (which replaces the title that used to open the list of orders). It has two
+  sizes (“All” / “Less”), stays open until it is folded, and remembers both.
+- **Chips can be carried**: held and dragged, a chip moves within its group or is pinned up into the
+  row; held and let go, it says what it does. “All” stays the first state.
+- **The drawer starts in “All”** — hidden apps are listed too until “Shown” is chosen (it used to
+  start with the shown apps only). The chosen state and 族 are remembered across restarts (they used
+  to be forgotten).
+- **A new section “Filters” on the UI page** holds every colour and measure of the look, and
+  “Maintenance” has “Reset filter order”.
+- All of it is translated into Japanese, Czech and Russian.
+
+---
+
+## 14.4.0+002 — 2026-12-21
+
+### 白い熊 雷起動盤
+
+- **The notification-count icon no longer turns into the blue puzzle piece.** On a new notification
+  the icon showed the launcher's placeholder for some seconds before the number appeared. 白い熊
+  自由作業盤 announces one change on two addresses, the two fetches of the picture ran at once into
+  the same temporary file, and the loser deleted the icon's picture. Now one fetch runs at a time,
+  into a file of its own; the new picture is checked to be whole and then swapped in, the old one is
+  never deleted, and one change redraws the icon once.
+- **A new notification-count icon is visible at once.** On a desktop whose icons are text only
+  (pictures hidden, labels shown) the icon was added invisible. It now gets settings of its own —
+  picture shown, label hidden, as large as one character of the neighbouring labels. An icon that is
+  already on the desktop keeps its settings, unless its picture is still hidden.
+
+---
+
+## 14.4.0+001 — 2026-12-21
+
+### 白い熊 雷起動盤
+
+- **The tap on the notification-count icon opens the history.** In `+000` the tap did nothing: the
+  intent carried the count address as data, and 白い熊 自由作業盤's history window accepts only an
+  intent without data. The intent now carries none, and an icon made with `+000` is repaired by
+  itself when the desktop is next shown.
+- **No crash without 白い熊 自由作業盤.** On a phone where it is not installed, `+000` would have
+  crashed the desktop on every return to it, because the watch on the count could not be set up.
+  The icon now simply keeps its last picture there.
+
+---
+
+## 14.4.0+000 — 2026-12-21
+
+### 白い熊 雷起動盤
+
+The third number is a new feature, so the second number moves to `14.4.0`, and the build counter
+starts again at `+000`.
+
+- **A notification-count icon.** Add it from the add-item dialog (「通知の件数（白い熊 自由作業盤）」).
+  It shows the number of new notifications in 白い熊 自由作業盤: the bright Ensō at zero, the kanji
+  number over the dimmed Ensō otherwise. The picture comes from 白い熊 自由作業盤's provider, and the
+  icon redraws when the count changes. A tap opens 白い熊 自由作業盤's notification history. Without
+  the provider the icon keeps its last picture. The app asks for no permission.
 
 ---
 

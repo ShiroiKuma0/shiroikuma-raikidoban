@@ -88,6 +88,7 @@ import net.pierrox.lightning_launcher.engine.Screen;
 import net.pierrox.lightning_launcher.util.AddItemDialog;
 import net.pierrox.lightning_launcher.util.Flash;
 import net.pierrox.lightning_launcher.util.PhoneUtils;
+import net.pierrox.lightning_launcher.views.DrawerFilterHead;
 import net.pierrox.lightning_launcher.views.EditTextIme;
 import net.pierrox.lightning_launcher.views.FolderView;
 import net.pierrox.lightning_launcher.views.ItemLayout;
@@ -170,6 +171,8 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
     private ComponentName mThisCn;
     private ComponentName mDashboardCn;
     private Animation mLayoutModeSwitchAnimation;
+    // the filter look: search field, share bar, filter row and fold-under (views/DrawerFilterHead)
+    private DrawerFilterHead mHead;
 
     /*private void checkIfRefreshIsNeeded() {
         final ArrayList<Item> items = new ArrayList<Item>();
@@ -246,7 +249,10 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         mModeIcon = findViewById(R.id.drawer_mode_icon);
         mModeIcon.setTypeface(typeface);
 
-        mSearchField = findViewById(R.id.drawer_search_field);
+        mHead = new DrawerFilterHead(this, mFilterHost);
+        ((ViewGroup) findViewById(R.id.drawer_head_host)).addView(mHead,
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        mSearchField = mHead.getSearchField();
         mSearchField.setHint(getString(R.string.an_sa));
         mSearchField.setOnEditTextImeListener(this);
         mSearchField.addTextChangedListener(this);
@@ -278,6 +284,22 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         btn.setTypeface(typeface);
 
         mActionBar = findViewById(R.id.ab);
+        // only the shown child counts: the head is taller than the batch bar, and grows with its fold-under
+        mActionBar.setMeasureAllChildren(false);
+        mActionBar.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                if (bottom - top != oldBottom - oldTop && mDrawerPage != null) {
+                    // the list starts under the head, whatever its height
+                    mActionBar.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            configureSystemBarsPadding(mDrawerPage.config);
+                        }
+                    });
+                }
+            }
+        });
 
         loadState();
 
@@ -418,8 +440,6 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         for (int id : text_ids) {
             ((TextView) mActionBar.findViewById(id)).setTextColor(ab_text_color);
         }
-        int hint_color = Color.argb(Color.alpha(ab_text_color) / 2, Color.red(ab_text_color), Color.green(ab_text_color), Color.blue(ab_text_color));
-        mSearchField.setHintTextColor(hint_color);
 
         if (mActionBarBackground instanceof SharedAsyncGraphicsDrawable) {
             ((SharedAsyncGraphicsDrawable) mActionBarBackground).unregisterListener(mActionBarSharedDrawableListener);
@@ -449,7 +469,12 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
 
     @Override
     protected int getActionBarHeight() {
-        return mDrawerPage.config.adHideActionBar || mIsAndroidActionBarDisplayed ? 0 : getResources().getDimensionPixelSize(R.dimen.ab_height);
+        if (mDrawerPage.config.adHideActionBar || mIsAndroidActionBarDisplayed) {
+            return 0;
+        }
+        // the filter head is as tall as its content (the fold-under included)
+        int h = mActionBar == null ? 0 : mActionBar.getHeight();
+        return h > 0 ? h : getResources().getDimensionPixelSize(R.dimen.ab_height);
     }
 
     @Override
@@ -663,6 +688,9 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         }
         mItemLayout.setAllowMergeViews(!refresh);
         mItemLayout.setPage(p);
+        if (mItemLayout.getAppDrawerHiddenHandling() != mState.hiddenHandling) {
+            mItemLayout.setAppDrawerHiddenHandling(mState.hiddenHandling); // the chosen state is remembered
+        }
         mItemLayout.setHonourPinnedItems(honour_pinned_items);
         for (Item i : items) {
             mItemLayout.getItemView(i).setAlwaysPinnedAndVisible(!(i instanceof Shortcut));
@@ -721,6 +749,8 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
 
         mLayoutMode = mode;
         mState.layoutMode = mode;
+
+        applyFilters();
     }
 
     private boolean hasMode(int mode) {
@@ -886,114 +916,256 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         } else {
             il.reLayoutItems();
         }
+        updateHead();
     }
 
+    /** 族: an app of the family — its package is one of ours. */
+    private static boolean isSisterApp(Item item) {
+        String pkg = Utils.getPackageNameForItem(item);
+        return pkg != null && pkg.startsWith("shiroikuma.");
+    }
+
+    /**
+     * Applies the search text and 族 to the list, live. The state (shown / hidden) is not applied here:
+     * it is the item layout's own "hidden handling", which the item views read.
+     */
     @SuppressLint("DefaultLocale")
-    private void filterApps(String filter) {
+    private void applyFilters() {
+        if (mItemLayout == null || mItemLayout.getPage() == null || mState == null) {
+            return;
+        }
         ArrayList<Item> items = mItemLayout.getPage().items;
-        if (filter != null) {
-            final String filter_l = filter.toLowerCase();
-            boolean empty = filter.equals("");
-            for (Item i : items) {
-                if (i instanceof Shortcut) {
-                    Shortcut s = (Shortcut) i;
-                    boolean match = !empty && s.getLabel().toLowerCase().contains(filter_l);
-                    s.setVisible(match);
-                    ShortcutView shortcutView = (ShortcutView) mItemLayout.getItemView(s);
-                    shortcutView.highlightText(match ? filter_l : null);
-                } else {
-                    i.setVisible(false);
+        final String query = mSearchMode ? mSearchField.getText().toString().toLowerCase() : null;
+        final boolean sister = mState.sisterOnly;
+        for (Item i : items) {
+            if (i instanceof Shortcut) {
+                Shortcut s = (Shortcut) i;
+                String label = s.getLabel() == null ? "" : s.getLabel().toLowerCase();
+                boolean match = (query == null || label.contains(query)) && (!sister || isSisterApp(s));
+                s.setVisible(match);
+                ItemView itemView = mItemLayout.getItemView(s);
+                if (itemView instanceof ShortcutView) {
+                    ((ShortcutView) itemView).highlightText(match && query != null ? query : null);
                 }
+            } else {
+                // a folder or page indicator has no place in a narrowed list
+                i.setVisible(query == null && !sister);
             }
-            if (mActionBar.getDisplayedChild() == ACTION_BAR_CHILD_SEARCH) {
-                Collections.sort(items, new Comparator<Item>() {
-                    @Override
-                    public int compare(Item item1, Item item2) {
-                        String s1 = item1 instanceof Shortcut ? ((Shortcut) item1).getLabel().toLowerCase() : "";
-                        String s2 = item2 instanceof Shortcut ? ((Shortcut) item2).getLabel().toLowerCase() : "";
-                        boolean s1_start = s1.startsWith(filter_l);
-                        boolean s2_start = s2.startsWith(filter_l);
-                        if (s1_start && !s2_start) {
-                            return -1;
-                        } else if (!s1_start && s2_start) {
-                            return 1;
-                        } else {
-                            return Utils.sItemNameCollator.compare(s1, s2);
-                        }
+        }
+        if (query != null) {
+            Collections.sort(items, new Comparator<Item>() {
+                @Override
+                public int compare(Item item1, Item item2) {
+                    String s1 = item1 instanceof Shortcut ? ((Shortcut) item1).getLabel().toLowerCase() : "";
+                    String s2 = item2 instanceof Shortcut ? ((Shortcut) item2).getLabel().toLowerCase() : "";
+                    boolean s1_start = s1.startsWith(query);
+                    boolean s2_start = s2.startsWith(query);
+                    if (s1_start && !s2_start) {
+                        return -1;
+                    } else if (!s1_start && s2_start) {
+                        return 1;
+                    } else {
+                        return Utils.sItemNameCollator.compare(s1, s2);
                     }
-                });
-            }
-        } else {
-            for (Item i : items) {
-                i.setVisible(true);
-                if (i instanceof Shortcut) {
-                    ShortcutView shortcutView = (ShortcutView) mItemLayout.getItemView(i);
-                    shortcutView.highlightText(null);
                 }
-            }
-            Collections.sort(items, Utils.sItemComparatorByNameAsc);
+            });
         }
         if (mLayoutMode == Utils.LAYOUT_MODE_CUSTOM) {
-            mItemLayout.computeBoundingBox(mItemLayout.getWidth(), mItemLayout.getHeight());
-            mItemLayout.animateZoomTo(ItemLayout.POSITION_FULL_SCALE, 1);
+            mItemLayout.requestLayout();
+            updateHead();
         } else {
             layoutItemsInTable(true);
-            mItemLayout.animateZoomTo(ItemLayout.POSITION_ORIGIN, 1);
+            if (query != null) {
+                mItemLayout.animateZoomTo(ItemLayout.POSITION_ORIGIN, 1);
+            }
         }
     }
 
-    private void setSearchMode(boolean on) {
-        final int displayedChild = mActionBar.getDisplayedChild();
-        if (on && displayedChild == ACTION_BAR_CHILD_SEARCH) return;
-        if (!on && displayedChild != ACTION_BAR_CHILD_SEARCH) return;
+    /** Hands the head what it shows: the counts, the chosen state, 族 and the sort order. */
+    private void updateHead() {
+        if (mHead == null || mItemLayout == null || mItemLayout.getPage() == null || mState == null) {
+            return;
+        }
+        DrawerFilterHead.Model m = new DrawerFilterHead.Model();
+        for (Item i : mItemLayout.getPage().items) {
+            if (!(i instanceof Shortcut)) continue;
+            m.total++;
+            if (i.isAppDrawerHidden()) {
+                m.hidden++;
+            } else {
+                m.visible++;
+            }
+            ItemView itemView = mItemLayout.getItemView(i);
+            if (itemView != null && itemView.isViewVisible()) {
+                m.found++;
+            }
+        }
+        m.handling = mItemLayout.getAppDrawerHiddenHandling();
+        m.sister = mState.sisterOnly;
+        m.sort = mSearchMode ? mLayoutModeBeforeSearch : mLayoutMode;
+        m.defaultSort = defaultSort();
+        ArrayList<Integer> sorts = new ArrayList<>();
+        for (int mode = 0; mode <= Utils.LAYOUT_MODE_LAST; mode++) {
+            if (hasMode(mode)) sorts.add(mode);
+        }
+        m.sorts = new int[sorts.size()];
+        for (int n = 0; n < m.sorts.length; n++) {
+            m.sorts[n] = sorts.get(n);
+        }
+        mHead.update(m);
+    }
 
-        mActionBar.setDisplayedChild(on ? ACTION_BAR_CHILD_SEARCH : ACTION_BAR_CHILD_DRAWER_ACTIONS);
-        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+    /** The sort order that counts as "nothing chosen": by name, where the drawer offers it. */
+    private int defaultSort() {
+        return hasMode(Utils.LAYOUT_MODE_BY_NAME) ? Utils.LAYOUT_MODE_BY_NAME : findNextAvailableMode(Utils.LAYOUT_MODE_BY_NAME);
+    }
+
+    /** Chooses the state: all, only shown, only hidden. Remembered across restarts. */
+    private void setHiddenHandling(int vis) {
+        mState.hiddenHandling = vis;
+        ItemLayout il = mScreen.getTargetOrTopmostItemLayout();
+        il.setAppDrawerHiddenHandling(vis);
+        if (il != mItemLayout) {
+            mItemLayout.setAppDrawerHiddenHandling(vis);
+        }
+        if (mLayoutMode != Utils.LAYOUT_MODE_CUSTOM) {
+            layoutItemsInTable(true);
+
+            il.getHitRect(mTempRect);
+            mTempRectF.set(mTempRect);
+            il.getLocalInverseTransform().mapRect(mTempRectF);
+            mTempRectF.round(mTempRect);
+            il.computeBoundingBox(il.getWidth(), il.getHeight());
+            if (!il.getItemsBoundingBox().contains(mTempRect)) {
+                il.animateZoomTo(ItemLayout.POSITION_ORIGIN, 1);
+            }
+        } else {
+            il.requestLayout();
+        }
+        if (mEditMode) {
+            for (Item item : mEditItemLayout.getPage().items) {
+                ItemView itemView = mEditItemLayout.getItemView(item);
+                if (itemView.isSelected() && !itemView.isViewVisible()) {
+                    itemView.setSelected(false);
+                }
+            }
+        }
+        updateHead();
+    }
+
+    private void setSortMode(int mode) {
+        if (mSearchMode) {
+            // the search lists by name; the chosen order comes back when the text is emptied
+            mLayoutModeBeforeSearch = mode;
+            updateHead();
+            return;
+        }
+        if (mode == Utils.LAYOUT_MODE_CUSTOM) {
+            if ((mSystemConfig.hints & SystemConfig.HINT_MY_DRAWER) == 0) {
+                showDialog(DIALOG_MY_DRAWER);
+                mSystemConfig.hints |= SystemConfig.HINT_MY_DRAWER;
+            }
+        } else if (mEditMode) {
+            leaveEditMode();
+        }
+        setLayoutModeAnimated(mode);
+    }
+
+    private final DrawerFilterHead.Host mFilterHost = new DrawerFilterHead.Host() {
+        @Override
+        public void onFilterState(int handling) {
+            closeBubble();
+            setHiddenHandling(handling);
+        }
+
+        @Override
+        public void onFilterSister(boolean on) {
+            mState.sisterOnly = on;
+            applyFilters();
+        }
+
+        @Override
+        public void onFilterSort(int mode) {
+            closeBubble();
+            setSortMode(mode);
+        }
+
+        @Override
+        public void onFilterClear() {
+            closeBubble();
+            mState.sisterOnly = false;
+            setHiddenHandling(Item.APP_DRAWER_HIDDEN_ALL);
+            applyFilters();
+            if ((mSearchMode ? mLayoutModeBeforeSearch : mLayoutMode) != defaultSort()) {
+                setSortMode(defaultSort());
+            }
+        }
+
+        @Override
+        public void onFilterMore(View anchor) {
+            mScreen.setLastTouchEventForMenuBottom(false);
+            moreRect(anchor);
+            if (!closeBubble() || mBubbleMode != BUBBLE_MODE_DRAWER_MENU) {
+                openBubble(BUBBLE_MODE_DRAWER_MENU, mScreen.getTopmostItemLayout(), mTempRect);
+            }
+        }
+    };
+
+    /** The ⋮ of the search field, as the rectangle the bubble's arrow points at. */
+    private void moreRect(View anchor) {
+        mTempRect.set(0, 0, anchor.getWidth(), anchor.getHeight());
+        ((ViewGroup) mActionBar.getParent()).offsetDescendantRectToMyCoords(anchor, mTempRect);
+        mTempRect.top = mTempRect.bottom; // the arrow sits at the exact height
+    }
+
+    /** The search begins with the first character: the list is by name while a text narrows it. */
+    private void beginSearch() {
+        if (mSearchMode) return;
+        if (mEditMode) leaveEditMode();
+        closeBubble();
+        mLayoutModeBeforeSearch = mLayoutMode;
+        mSearchMode = true;
+        if (mLayoutMode != Utils.LAYOUT_MODE_BY_NAME) {
+            setLayoutMode(Utils.LAYOUT_MODE_BY_NAME, false, true);
+        }
+        showCustomActionBar(false);
+    }
+
+    /** The text is empty again: the list goes back to the order it had. */
+    private void endSearch() {
+        if (!mSearchMode) return;
+        mSearchMode = false;
         if (mSearchFocusedItemView != null) {
             mSearchFocusedItemView.setFocused(false);
+            mSearchFocusedItemView = null;
         }
-        filterApps(null);
-        final ItemLayout il = mItemLayout;
-        if (on) {
-            if (mEditMode) leaveEditMode();
-            closeBubble();
-            mLayoutModeBeforeSearch = mLayoutMode;
-            if (mLayoutMode != Utils.LAYOUT_MODE_BY_NAME) {
-                setLayoutMode(Utils.LAYOUT_MODE_BY_NAME, false, true);
-            }
-            mSearchField.setText("");
-            mSearchField.requestFocus();
-            int w = il.getWidth();
-            int h = il.getHeight();
-            if (w != 0 && h != 0) {
-                il.setLayoutParams(new FrameLayout.LayoutParams(w, h));
-            }
-            imm.showSoftInput(mSearchField, 0);
-            showCustomActionBar(false);
-            mHandler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    mScreen.hideStatusBarIfNeeded();
-                }
-            }, 1000);
-            mSearchMode = true;
+        Collections.sort(mItemLayout.getPage().items, Utils.sItemComparatorByNameAsc);
+        if (mLayoutModeBeforeSearch != mLayoutMode) {
+            setLayoutMode(mLayoutModeBeforeSearch, false);
         } else {
+            applyFilters();
+        }
+        mItemLayout.animateZoomTo(ItemLayout.POSITION_ORIGIN, 1);
+        if (mDrawerPage.config.adHideActionBar) {
+            hideCustomActionBar();
+        }
+        mScreen.hideStatusBarIfNeeded();
+    }
+
+    /** on: the cursor goes into the search field and the keyboard comes up; off: the text is emptied. */
+    private void setSearchMode(boolean on) {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (on) {
+            showCustomActionBar(false);
+            mSearchField.requestFocus();
+            imm.showSoftInput(mSearchField, 0);
+        } else {
+            if (mSearchField.length() > 0) {
+                mSearchField.setText(""); // ends the search through the text watcher
+            }
+            endSearch();
             imm.hideSoftInputFromWindow(mSearchField.getWindowToken(), 0);
-            if (mLayoutModeBeforeSearch != mLayoutMode) {
-                setLayoutMode(mLayoutModeBeforeSearch, false);
-            }
-            il.animateZoomTo(ItemLayout.POSITION_ORIGIN, 1);
-            il.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    il.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                }
-            }, 1000);
-            if (mDrawerPage.config.adHideActionBar) {
-                hideCustomActionBar();
-            }
-            mScreen.hideStatusBarIfNeeded();
-            mSearchMode = false;
+            mSearchField.clearFocus();
         }
     }
 
@@ -1101,7 +1273,7 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         if (mode == BUBBLE_MODE_DRAWER_MENU) {
             boolean is_layout_custom = (mLayoutMode == Utils.LAYOUT_MODE_CUSTOM);
             addBubbleItem(R.id.mi_es_refresh, R.string.mi_es_refresh);
-            addBubbleItem(R.id.mi_v, R.string.v_m);
+            addBubbleItem(R.id.drawer_zoom, R.string.menu_zoom);
             if (is_layout_custom) {
                 addBubbleItem(R.id.mi_i, R.string.mi_i);
             }
@@ -1228,45 +1400,15 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
                 break;
 
             case R.id.mi_va:
+                setHiddenHandling(Item.APP_DRAWER_HIDDEN_ALL);
+                break;
+
             case R.id.mi_vov:
+                setHiddenHandling(Item.APP_DRAWER_HIDDEN_ONLY_VISIBLE);
+                break;
+
             case R.id.mi_voh:
-                int vis = 0;
-                switch (id) {
-                    case R.id.mi_va:
-                        vis = Item.APP_DRAWER_HIDDEN_ALL;
-                        break;
-                    case R.id.mi_voh:
-                        vis = Item.APP_DRAWER_HIDDEN_ONLY_HIDDEN;
-                        break;
-                    case R.id.mi_vov:
-                        vis = Item.APP_DRAWER_HIDDEN_ONLY_VISIBLE;
-                        break;
-                }
-
-                il = mScreen.getTargetOrTopmostItemLayout();
-                il.setAppDrawerHiddenHandling(vis);
-                if (mLayoutMode != Utils.LAYOUT_MODE_CUSTOM) {
-                    layoutItemsInTable(true);
-
-                    il.getHitRect(mTempRect);
-                    mTempRectF.set(mTempRect);
-                    il.getLocalInverseTransform().mapRect(mTempRectF);
-                    mTempRectF.round(mTempRect);
-                    il.computeBoundingBox(il.getWidth(), il.getHeight());
-                    if (!il.getItemsBoundingBox().contains(mTempRect)) {
-                        il.animateZoomTo(ItemLayout.POSITION_ORIGIN, 1);
-                    }
-                } else {
-                    il.requestLayout();
-                }
-                if (mEditMode) {
-                    for (Item item : mEditItemLayout.getPage().items) {
-                        ItemView itemView = mEditItemLayout.getItemView(item);
-                        if (itemView.isSelected() && !itemView.isViewVisible()) {
-                            itemView.setSelected(false);
-                        }
-                    }
-                }
+                setHiddenHandling(Item.APP_DRAWER_HIDDEN_ONLY_HIDDEN);
                 break;
 
             case R.id.mi_es_refresh:
@@ -1331,6 +1473,7 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
                 if (mLayoutMode != Utils.LAYOUT_MODE_CUSTOM) {
                     layoutItemsInTable(true);
                 }
+                updateHead();
 
                 break;
 
@@ -1346,7 +1489,7 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
 
             case R.id.mi_i:
                 if (mScreen.getTargetItemLayout() == null) {
-                    findViewById(R.id.drawer_more).getHitRect(mTempRect);
+                    moreRect(mHead);
                     openBubble(BUBBLE_MODE_ITEMS, mBubbleItemLayout, mTempRect);
                 } else {
                     super.onClick(v);
@@ -1519,10 +1662,18 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
 
     @Override
     public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        filterApps(charSequence.toString());
         if (mSearchFocusedItemView != null) {
             mSearchFocusedItemView.setFocused(false);
+            mSearchFocusedItemView = null;
         }
+        if (charSequence.length() == 0) {
+            endSearch();
+            return;
+        }
+        if (!mSearchMode) {
+            beginSearch();
+        }
+        applyFilters();
         ItemView itemView = getFirstVisibleItemView();
         if (itemView != null) {
             mSearchFocusedItemView = itemView;
@@ -1557,7 +1708,7 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         }
 
         mHandler.removeCallbacks(mHideCustomActionBarRunnable);
-        if (hide_later && mActionBar.getDisplayedChild() == ACTION_BAR_CHILD_DRAWER_ACTIONS) {
+        if (hide_later && mActionBar.getDisplayedChild() == ACTION_BAR_CHILD_DRAWER_ACTIONS && !mSearchMode && !mSearchField.hasFocus()) {
             mHandler.postDelayed(mHideCustomActionBarRunnable, ACTION_BAR_HIDE_DELAY);
         }
     }
@@ -1768,7 +1919,7 @@ public class AppDrawerX extends Dashboard implements EditTextIme.OnEditTextImeLi
         @Override
         public void onItemLayoutPositionChanged(ItemLayout il, float mCurrentDx, float mCurrentDy, float mCurrentScale) {
             if (mDrawerPage != null && mDrawerPage.config.adHideActionBar && mDrawerPage.config.adDisplayABOnScroll) {
-                if (mActionBar.getDisplayedChild() != ACTION_BAR_CHILD_SEARCH && !mIsAndroidActionBarDisplayed) {
+                if (!mSearchMode && !mIsAndroidActionBarDisplayed) {
                     showCustomActionBar(true);
                 }
             }

@@ -29,6 +29,9 @@ public class State extends JsonLoader {
 	public int layoutMode= Utils.LAYOUT_MODE_BY_NAME;
 	public String layoutTransformCustomS=null;
 	public String layoutTransformByNameS=null;
+	// the drawer's filters: the chosen state (Item.APP_DRAWER_HIDDEN_*) and 族 (sister apps only)
+	public int hiddenHandling= net.pierrox.lightning_launcher.data.Item.APP_DRAWER_HIDDEN_ALL; // "All" is the start (白い熊, 2026-12-21)
+	public boolean sisterOnly=false;
 	
 //	public Matrix layoutTransformCustom=new Matrix();
 //	public Matrix layoutTransformByName=new Matrix();
