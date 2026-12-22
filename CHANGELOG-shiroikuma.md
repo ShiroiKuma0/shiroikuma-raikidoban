@@ -10,6 +10,16 @@ accumulated up to that point.
 
 ---
 
+## Unreleased
+
+### 白い熊 雷起動盤
+
+- **A filter chip ticks when its drag starts.** The app drawer's filter head now gives the long-press
+  tick itself, once, at the moment a held chip is lifted; until now it relied on the platform's own
+  long-click feedback.
+
+---
+
 ## 14.5.0+000 — 2026-12-21
 
 ### 白い熊 雷起動盤

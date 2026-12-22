@@ -24,6 +24,7 @@ import android.text.style.StyleSpan;
 import android.view.DragEvent;
 import android.view.GestureDetector;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -784,6 +785,10 @@ public class DrawerFilterHead extends LinearLayout {
         mPendingPin = null;
         mPendingUnpin = null;
         v.setAlpha(0.3f);
+        // the tick of a drag that starts: given once, by the head — the chip's own long-click feedback,
+        // which the framework would add after this listener returns, is switched off
+        v.setHapticFeedbackEnabled(false);
+        performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         v.startDragAndDrop(ClipData.newPlainText("flt", ((ChipTag) tag).key), new DragShadowBuilder(v), v, 0);
         return true;
     };
