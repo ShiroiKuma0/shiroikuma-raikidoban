@@ -352,16 +352,8 @@
                   android:theme="@style/AppDialog">
         </activity>
 
-        <receiver
-            android:exported="true"
-            android:name="net.pierrox.lightning_launcher.util.MPReceiver">
-			<intent-filter>
-				<action android:name="android.intent.action.PACKAGE_REMOVED" />
-				<action android:name="android.intent.action.PACKAGE_REPLACED"/>
-                <action android:name="android.intent.action.PACKAGE_ADDED"/>
-				<data android:scheme="package" />
-			</intent-filter>
-		</receiver>
+        <!-- MPReceiver (package added / replaced / removed) is registered at run time only, in
+             LLAppPhone. A second registration here delivered every event twice. -->
 
 		<receiver
             android:exported="true"

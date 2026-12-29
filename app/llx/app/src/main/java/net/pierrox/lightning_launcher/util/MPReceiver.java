@@ -106,16 +106,21 @@ public class MPReceiver extends BroadcastReceiver {
         List<ResolveInfo> ris=pm.queryIntentActivities(intent_filter, 0);
         for(ResolveInfo ri : ris) {
             ComponentName component_name=new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name);
+            // A repeated "package added" must not add a second icon: the drawer holds one shortcut
+            // per activity.
+            if(hasShortcutFor(app_drawer_page, component_name)) {
+                continue;
+            }
             Resources rsrc;
             try {
                 rsrc = pm.getResourcesForActivity(component_name);
-                
+
                 String label=ri.loadLabel(pm).toString();
-                
+
                 Intent intent=new Intent();
                 intent.setComponent(component_name);
                 intent.setAction(Intent.ACTION_MAIN);
-//                intent.addCategory(Intent.CATEGORY_LAUNCHER);
+//              intent.addCategory(Intent.CATEGORY_LAUNCHER);
                 
                 int id=app_drawer_page.findFreeItemId();
                 Shortcut s=new Shortcut(app_drawer_page);
@@ -145,6 +150,19 @@ public class MPReceiver extends BroadcastReceiver {
         }
     }
     
+    private static boolean hasShortcutFor(Page page, ComponentName component_name) {
+        for(Item i : page.items) {
+            if(i instanceof Shortcut) {
+                Intent intent=((Shortcut)i).getIntent();
+                ComponentName cn=intent==null ? null : intent.getComponent();
+                if(cn!=null && cn.equals(component_name)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void updatePackage(Context context, String package_name) {
         LightningEngine engine = LLApp.get().getAppEngine();
         int[] allPagesIds = engine.getPageManager().getAllPagesIds();

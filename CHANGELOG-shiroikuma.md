@@ -17,6 +17,10 @@ accumulated up to that point.
 - **A filter chip ticks when its drag starts.** The app drawer's filter head now gives the long-press
   tick itself, once, at the moment a held chip is lifted; until now it relied on the platform's own
   long-click feedback.
+- **A newly installed app has one icon in the app drawer, not two.** The launcher listened for
+  “package added” twice — once from the manifest and once at run time — and each delivery added a
+  shortcut; only “Refresh” removed the double. It now listens once, and never adds a shortcut for an
+  activity the drawer already holds.
 
 ---
 

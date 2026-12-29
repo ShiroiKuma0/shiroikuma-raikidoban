@@ -65,8 +65,7 @@ public class LLAppPhone extends LLApp {
         // however it is still possible to register them at runtime.
         // the consequence is that these events will not be received if the app is not running,
         // and a systematic check has to be made at startup.
-        // TODO when the check is implemented, also delete the broadcast receiver entry in the manifest
-        // and register the receiver here for all platform versions.
+        // The manifest entry is gone: a running home app received both, and every event came twice.
         mMPReceiver = new MPReceiver();
 
         IntentFilter intent_filter = new IntentFilter();
