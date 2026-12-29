@@ -10,7 +10,7 @@ accumulated up to that point.
 
 ---
 
-## Unreleased
+## 14.5.0+001 — 2026-12-29
 
 ### 白い熊 雷起動盤
 
