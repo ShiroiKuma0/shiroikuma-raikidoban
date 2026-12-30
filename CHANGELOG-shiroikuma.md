@@ -10,6 +10,33 @@ accumulated up to that point.
 
 ---
 
+## 14.5.1+001 — 2026-12-30
+
+### 白い熊 雷起動盤
+
+- **The Japanese and Czech translations are complete.** 220 strings that still appeared in English
+  under Japanese, and 31 under Czech, are translated: among them the edit bars, the desktop manager,
+  variables and bindings, the floating desktop, permissions, app shortcuts and the script editor's search.
+
+---
+
+## 14.5.1+000 — 2026-12-30
+
+### 白い熊 雷起動盤
+
+- **An item's icon can be saved to disk.** The long-press menu of a shortcut or folder has a new row
+  「アイコンを保存…」 (“Save icon…”), as has the edit mode's customise menu. It opens 白い熊 書類管理, where
+  the directory is chosen and the file name — the item's label — can be changed; the system's document
+  picker is not involved. The icon is written unchanged, in the format the launcher holds it (PNG, or
+  the format a custom icon was picked in), and the next save starts in the same directory. Translated
+  into Japanese, Czech and Russian.
+- **A long menu is no longer cut off at the bottom of the unfolded screen.** After the phone had been
+  folded and unfolded, the launcher went on subtracting the folded screen's camera cutout and took the
+  screen for 105 px taller than it is; a menu that ended in that strip neither moved up nor scrolled.
+  The computed height of the navigation bar can no longer fall below zero.
+
+---
+
 ## 14.5.0+001 — 2026-12-29
 
 ### 白い熊 雷起動盤

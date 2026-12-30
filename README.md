@@ -10,7 +10,7 @@ A fork of [Lightning Launcher](https://github.com/pierrehebert/LightningLauncher
 
 Installs **side-by-side** with the original Lightning Launcher (package `shiroikuma.raikidoban`).
 
-**📥 Latest release: [`14.5.0+001`](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases) · [changelog »](CHANGELOG-shiroikuma.md)
+**📥 Latest release: [`14.5.1+001`](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases) · [changelog »](CHANGELOG-shiroikuma.md)
 
 *(雷起動盤 — “raikidōban”, the “lightning launch board”.)*
 
@@ -56,9 +56,13 @@ Tight, headless integration with 白い熊's own automation app, **[自由作業
 
 When you shut 自由作業盤 down from its own menu, the launcher **notices and says so**: every task shortcut is drawn faded, and tapping one explains 「白い熊 自由作業盤 は停止中」 and opens 自由作業盤 instead of firing into the void — a dead tap that used to be indistinguishable from a working one.
 
+## 🖼️ Save any icon to disk
+
+Long-press a shortcut or folder, choose **「アイコンを保存…」** (“Save icon…”), and its icon becomes a file — written unchanged, named after the item. The directory is picked in 白い熊's own file manager, **書類管理**, not in the system's document picker, and the next save starts where the last one ended.
+
 ## 🌐 Self-contained, in-app languages
 
-English, **Japanese, Czech and Russian** are bundled right into the app — no external language pack required. Switch language from inside the app (it restarts cleanly to apply), the fork's own custom strings included.
+English, **Japanese, Czech and Russian** are bundled right into the app — no external language pack required, and the Japanese and Czech translations are complete. Switch language from inside the app (it restarts cleanly to apply), the fork's own custom strings included.
 
 ## 💾 Backups that work on modern Android
 
@@ -91,6 +95,6 @@ cd app/llx
 JAVA_HOME=<jdk17> ANDROID_HOME=<android-sdk> ./gradlew assembleExtremeDebug
 ```
 
-This produces an arm64-v8a APK under `app/llx/app/build/outputs/apk/extreme/debug/` — the `debug` build *type*, but signed with the release key like every other artefact here. Day-to-day builds use the in-repo `build-apk` skill / `buildApk` Gradle task, which versions the APK, verifies its signer and archives it.
+This produces an arm64-v8a APK under `app/llx/app/build/outputs/apk/extreme/debug/` — the `debug` build *type*, but signed with the release key like every other artefact here. Day-to-day builds use the `buildApk` Gradle task, which versions the APK, verifies its signer and archives it.
 
 Signing needs a gitignored `app/llx/signing.properties` (`sp.storeFile` / `sp.keyAlias` / `sp.storePassword` / `sp.keyPassword`). Without it the build **fails** rather than quietly falling back to the Android debug key.
