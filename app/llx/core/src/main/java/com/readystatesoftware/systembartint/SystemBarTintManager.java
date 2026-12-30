@@ -390,10 +390,14 @@ private static int sSafeInsetWidth = 0;
                 }
             }
             mIsNavigationAtBottom = realDm.widthPixels == dm.widthPixels;
+            // Never below zero. The safe insets are remembered, and on a foldable they go stale: the
+            // folded panel of the Mate XT has a 105 px cutout, the unfolded one none. Subtracting the
+            // remembered 105 gave a bar of -105 px — a negative padding, which laid the menu bubble out
+            // 105 px past the bottom of the screen, where it neither slid up nor scrolled.
             if (mIsInPortrait || mIsNavigationAtBottom) {
-                mNavigationBarHeight = realDm.heightPixels - dm.heightPixels - sSafeInsetHeight;
+                mNavigationBarHeight = Math.max(0, realDm.heightPixels - dm.heightPixels - sSafeInsetHeight);
             } else {
-                mNavigationBarHeight = realDm.widthPixels - dm.widthPixels - sSafeInsetWidth;
+                mNavigationBarHeight = Math.max(0, realDm.widthPixels - dm.widthPixels - sSafeInsetWidth);
             }
             mHasNavigationBar = (mNavigationBarHeight > 0);
         }
