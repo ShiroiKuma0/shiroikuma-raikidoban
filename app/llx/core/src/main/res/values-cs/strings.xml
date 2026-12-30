@@ -1481,4 +1481,9 @@ Oprávnění:
     </plurals>
     <string name="fp_search">Hledat ve složkách a jejich obsahu</string>
     <string name="fp_no_match">Žádná složka neodpovídá.</string>
+    <string name="mi_save_icon">Uložit ikonu…</string>
+    <string name="icon_save_done">Ikona uložena: %1$s</string>
+    <string name="icon_save_failed">Ikonu se nepodařilo uložit.</string>
+    <string name="icon_save_none">Tato položka nemá ikonu, kterou by šlo uložit.</string>
+    <string name="icon_save_no_picker">Aplikace 白い熊 書類管理 není nainstalována.</string>
 </resources>

@@ -80,6 +80,7 @@ public final class MenuPills {
         put(R.id.mi_reinit_jiyu_widgets, Icon.RESET, Does.CONNECT, true);
         put(R.id.mi_capture_jiyu_binding, Icon.IMPORT, Does.SHARE, false);
         put(R.id.mi_edit_icon, Icon.IMAGE, Does.MESSAGE, true);
+        put(R.id.mi_save_icon, Icon.IMAGE, Does.SHARE, true);
         put(R.id.mi_edit_label, Icon.TEXT, Does.MESSAGE, true);
         put(R.id.mi_edit_launch_action, Icon.PLAY, Does.MESSAGE, true);
         put(R.id.mi_pick_widget, Icon.WIDGET, Does.CONTACT, true);

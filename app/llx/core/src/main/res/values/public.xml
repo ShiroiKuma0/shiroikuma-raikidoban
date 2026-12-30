@@ -2,6 +2,7 @@
 <resources>
 
     <item type="id" name="mi_edit_icon" />
+    <item type="id" name="mi_save_icon" />
 	<item type="id" name="mi_edit_label" />
 	<item type="id" name="mi_style_copy" />
 	<item type="id" name="mi_style_paste" />

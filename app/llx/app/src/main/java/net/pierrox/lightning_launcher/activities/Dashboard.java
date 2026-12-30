@@ -282,6 +282,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
     private static final int REQUEST_REPAIR_EA_PICK_SHORTCUT = 9106;
     // 「貼り付け」 in the add dialog: one jiyusagyoban CREATE_SHORTCUT round-trip per pasted task name.
     private static final int REQUEST_JIYU_PASTE = 9107;
+    private static final int REQUEST_SAVE_ICON = 9108;
     private static final String BROADCAST_ACTION_DISPLAY_PAGE = LLApp.LL_PKG_NAME + ".ACTION_DISPLAY_PAGE";
     private static final String BROADCAST_ACTION_RELOAD = LLApp.LLX_PKG_NAME + ".ACTION_RELOAD";
     private static final int BUBBLE_MODE_NONE = 0;
@@ -1117,6 +1118,10 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
             }
             return;
         }
+        if (requestCode == REQUEST_SAVE_ICON) {
+            net.pierrox.lightning_launcher.util.IconSaver.onPicked(this, resultCode, data);
+            return;
+        }
         if (requestCode == REQUEST_JIYU_PASTE) {
             onJiyuPasteResult(resultCode, data);
             return;
@@ -1887,6 +1892,10 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
 
             case R.id.mi_edit_icon:
                 menuActionPickCustomIcon(targetItemLayout, (Shortcut) targetItem);
+                break;
+
+            case R.id.mi_save_icon:
+                net.pierrox.lightning_launcher.util.IconSaver.pick(this, (Shortcut) targetItem, REQUEST_SAVE_ICON);
                 break;
 
             case R.id.mi_edit_label:
@@ -5607,6 +5616,9 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
             boolean is_folder_page = page.isFolder();
             boolean is_in_embedded_folder = itemView.getParentItemLayout().getOpenerItemView() instanceof EmbeddedFolderView;
             addBubbleItem(R.id.mi_gesture_actions, R.string.acd_actions);
+            if (net.pierrox.lightning_launcher.util.IconSaver.canSave(item)) {
+                addBubbleItem(R.id.mi_save_icon, R.string.mi_save_icon);
+            }
             if (is_folder_page && page.id != Page.USER_MENU_PAGE && canMoveOutOfFolder())
                 addBubbleItem(R.id.mi_move_out_of_folder, is_in_embedded_folder ? R.string.mi_mop : R.string.mi_move_out_of_folder);
 
@@ -5653,6 +5665,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
 
             if (is_shortcut) {
                 addBubbleItem(R.id.mi_edit_icon, R.string.mi_edit_icon);
+                addBubbleItem(R.id.mi_save_icon, R.string.mi_save_icon);
                 addBubbleItem(R.id.mi_edit_label, R.string.mi_edit_label);
             }
             if ((item_class == Shortcut.class || item_class == DynamicText.class) && this.getClass() != AppDrawerX.class) {

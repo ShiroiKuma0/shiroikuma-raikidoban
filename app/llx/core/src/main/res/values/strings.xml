@@ -1620,4 +1620,9 @@
     </plurals>
     <string name="fp_search">Search folders and their contents</string>
     <string name="fp_no_match">No folder matches.</string>
+    <string name="mi_save_icon">Save icon…</string>
+    <string name="icon_save_done">Icon saved: %1$s</string>
+    <string name="icon_save_failed">The icon could not be saved.</string>
+    <string name="icon_save_none">This item has no icon to save.</string>
+    <string name="icon_save_no_picker">白い熊 書類管理 is not installed.</string>
 </resources>

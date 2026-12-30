@@ -1269,4 +1269,9 @@ Mar. 23, 2015 : add translations"</string>
     </plurals>
     <string name="fp_search">フォルダと中身を検索</string>
     <string name="fp_no_match">一致するフォルダはありません。</string>
+    <string name="mi_save_icon">アイコンを保存…</string>
+    <string name="icon_save_done">アイコンを保存しました: %1$s</string>
+    <string name="icon_save_failed">アイコンを保存できませんでした。</string>
+    <string name="icon_save_none">この項目には保存できるアイコンがありません。</string>
+    <string name="icon_save_no_picker">白い熊 書類管理 がインストールされていません。</string>
 </resources>

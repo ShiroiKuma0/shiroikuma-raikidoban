@@ -1469,4 +1469,9 @@ Support the developer and help making 白い熊 雷起動盤 the best launcher e
     </plurals>
     <string name="fp_search">Поиск по папкам и их содержимому</string>
     <string name="fp_no_match">Подходящих папок нет.</string>
+    <string name="mi_save_icon">Сохранить значок…</string>
+    <string name="icon_save_done">Значок сохранён: %1$s</string>
+    <string name="icon_save_failed">Не удалось сохранить значок.</string>
+    <string name="icon_save_none">У этого элемента нет значка для сохранения.</string>
+    <string name="icon_save_no_picker">Приложение 白い熊 書類管理 не установлено.</string>
 </resources>
