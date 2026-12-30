@@ -1274,4 +1274,253 @@ Mar. 23, 2015 : add translations"</string>
     <string name="icon_save_failed">アイコンを保存できませんでした。</string>
     <string name="icon_save_none">この項目には保存できるアイコンがありません。</string>
     <string name="icon_save_no_picker">白い熊 書類管理 がインストールされていません。</string>
+    <string name="import_e">インポートに失敗しました。</string>
+    <string name="importing">インポート中</string>
+    <string name="otc_t">外側をタップして閉じる</string>
+    <string name="sbl_t">明るいステータスバー</string>
+    <string name="nbl_t">明るいナビゲーションバー</string>
+    <string name="eb_u">元に戻す</string>
+    <string name="eb_r">やり直す</string>
+    <string name="eb_bh">編集バーを隠す</string>
+    <string name="eb_bs">編集バーを表示</string>
+    <string name="eb_pr">複製</string>
+    <string name="eb_ms">複数選択</string>
+    <string name="eb_snap">吸着</string>
+    <string name="eb_prop">プロパティ</string>
+    <string name="ds">デスクトップの設定</string>
+    <string name="ads">ドロワーの設定</string>
+    <string name="cdi">ウィジェットが1つ以上削除されます。ウィジェットの削除は完全には元に戻せず、内容を作り直す必要が生じることがあります。続けますか？</string>
+    <string name="st_c">スタイルをコピー</string>
+    <string name="st_p">スタイルを貼り付け</string>
+    <string name="st_d">スタイルをコピーしました。「スタイルを貼り付け」で適用できます。</string>
+    <string name="mi_actions">操作…</string>
+    <string name="nois">選択肢がありません</string>
+    <string name="folder">フォルダ</string>
+    <string name="tg">実行する場所:</string>
+    <string name="tg_d">デスクトップ</string>
+    <string name="tg_ad">ドロワー</string>
+    <string name="tg_ls">ロック画面</string>
+    <string name="tg_bg">バックグラウンド</string>
+    <string name="tss">白い熊 雷起動盤 スクリプト</string>
+    <string name="mi_nos">スクリプトなし</string>
+    <string name="mi_nos1">スクリプトはないと、もうお伝えしたはずです ;-)</string>
+    <string name="mi_nos2">何度押しても、ここにスクリプトはありません。</string>
+    <string name="mi_nos3">あの、読んでいますか？</string>
+    <string name="mi_nos4">もう十分です、やめてください。でないとスクリプトを作るしかなくなります。</string>
+    <string name="mi_nos5">わかりました。静かに過ごすにはこれしかないようなので、今からスクリプトを作ります…</string>
+    <string name="mi_nost">回転させて</string>
+    <string name="sm_f">先頭へ移動</string>
+    <string name="sm_p">前へ移動</string>
+    <string name="sm_d">削除</string>
+    <string name="sm_h">ホームデスクトップに設定</string>
+    <string name="sm_a">新規</string>
+    <string name="sm_c">複製</string>
+    <string name="sm_n">次へ移動</string>
+    <string name="sm_l">末尾へ移動</string>
+    <string name="sm_cn">コピー:</string>
+    <string name="sm_an">新しいデスクトップ</string>
+    <string name="ip_e">表示できるアイコンがありません</string>
+    <string name="cv_dfl">カスタムビューがありません。\nタップしてやり直してください。</string>
+    <string name="ad_mdh">カスタマイズのため「マイドロワー」表示に切り替えます</string>
+    <string name="tab_bind">連動</string>
+    <string name="bd_a">連動を追加…</string>
+    <string name="bd_p">プロパティ</string>
+    <string name="bd_v">値</string>
+    <string name="pg">グリッド上の位置</string>
+    <string name="pf">グリッドから切り離した位置</string>
+    <string name="pd">ダミー</string>
+    <string name="pv">表示状態</string>
+    <string name="pe">有効</string>
+    <string name="pl">ラベル</string>
+    <string name="pit">アイテムのプロパティ</string>
+    <string name="bd_s">選択…</string>
+    <string name="bvc_dt">日付と時刻</string>
+    <string name="bv_pick">既存の変数を選択</string>
+    <string name="bv_sec">秒</string>
+    <string name="bv_min">分</string>
+    <string name="bv_h24">時（24時間制）</string>
+    <string name="bv_h12">時（12時間制）</string>
+    <string name="bv_ampm">午前／午後</string>
+    <string name="bv_day">日</string>
+    <string name="bv_mon">月</string>
+    <string name="bv_week">週</string>
+    <string name="bv_year">年</string>
+    <string name="bv_dayn">曜日名</string>
+    <string name="bv_monn">月の名前</string>
+    <string name="bvc_bat">電池</string>
+    <string name="bv_batl">残量</string>
+    <string name="bv_batst">状態</string>
+    <string name="bv_batv">電圧</string>
+    <string name="bv_batp">電源接続</string>
+    <string name="bvc_stor">ストレージ</string>
+    <string name="bv_ith">内部 合計</string>
+    <string name="bv_ifh">内部 空き</string>
+    <string name="bv_eth">外部 合計</string>
+    <string name="bv_efh">外部 空き</string>
+    <string name="bv_it">内部 合計（数値）</string>
+    <string name="bv_if">内部 空き（数値）</string>
+    <string name="bv_et">外部 合計（数値）</string>
+    <string name="bv_ef">外部 空き（数値）</string>
+    <string name="bvc_cpu">CPU</string>
+    <string name="bv_cu">使用率</string>
+    <string name="bv_cr">ユーザー</string>
+    <string name="bv_cn">低優先度（nice）</string>
+    <string name="bv_cs">システム</string>
+    <string name="bv_ci">アイドル</string>
+    <string name="bv_co">入出力</string>
+    <string name="bv_cq">割り込み（IRQ）</string>
+    <string name="bv_cf">ソフト割り込み（softirq）</string>
+    <string name="bvc_screen">画面</string>
+    <string name="bv_o">向き</string>
+    <string name="v_o">その他</string>
+    <string name="an_sv">変数を設定</string>
+    <string name="sv_n">変数名（$ は不要）</string>
+    <string name="tsv">白い熊 雷起動盤 変数</string>
+    <string name="bv_ts">タイムスタンプ</string>
+    <string name="eb_sh">非表示のアイテムを表示</string>
+    <string name="pz">重なり順</string>
+    <string name="pb">ボックス</string>
+    <string name="ov_t">フローティングデスクトップ</string>
+    <string name="ov_s">他のアプリの上にデスクトップを表示します</string>
+    <string name="ov_st">フローティングデスクトップの選択・無効化</string>
+    <string name="ov_ss">デスクトップを選択します。タップしてキャンセルすると無効になります</string>
+    <string name="ov_dht">ハンドルを表示</string>
+    <string name="ov_dhs">動作確認用です（緑: 表示、赤: 非表示）</string>
+    <string name="ov_lht">起動時に隠す</string>
+    <string name="ov_lhs">アプリの起動時にフローティングデスクトップを隠します</string>
+    <string name="ov_d">フローティングデスクトップを無効にしました</string>
+    <string name="an_so">フローティングデスクトップを表示</string>
+    <string name="an_ho">フローティングデスクトップを隠す</string>
+    <string name="ov_shp">開くスワイプの位置</string>
+    <string name="ov_shs">開くスワイプの長さ</string>
+    <string name="ov_hhp">閉じるスワイプの位置</string>
+    <string name="ov_hhs">閉じるスワイプの長さ</string>
+    <string-array name="ov_hp_e">
+        <item>左端・上</item>
+        <item>左端・中央</item>
+        <item>左端・下</item>
+        <item>右端・上</item>
+        <item>右端・中央</item>
+        <item>右端・下</item>
+        <item>上端・左</item>
+        <item>上端・中央</item>
+        <item>上端・右</item>
+        <item>下端・左</item>
+        <item>下端・中央</item>
+        <item>下端・右</item>
+    </string-array>
+    <string name="f_afo">フォルダの原点を自動で検出</string>
+    <string name="f_afos">変更は次回の読み込み時に反映されます</string>
+    <string name="ov_hhw">閉じるスワイプの幅</string>
+    <string name="ov_shw">開くスワイプの幅</string>
+    <string name="ha_t">ハードウェアアクセラレーションを使用</string>
+    <string name="ev_cia">アイテムの追加時</string>
+    <string name="ev_cir">アイテムの削除時</string>
+    <string name="pc">クリック可能</string>
+    <string name="nip">（アイコンパックなし）</string>
+    <string name="m_la_t">起動時のアニメーション</string>
+    <string-array name="m_la_e">
+        <item>なし</item>
+        <item>フェード</item>
+        <item>システム</item>
+        <item>上へスライド</item>
+        <item>下へスライド</item>
+        <item>左へスライド</item>
+        <item>右へスライド</item>
+        <item>中央から拡大</item>
+    </string-array>
+    <string name="lh">ラベルを設定\n（基本的なHTMLを使用できます）</string>
+    <string name="hs_ed">編集…</string>
+    <string name="an_ohs">階層画面を開く</string>
+    <string name="ov_pt">設定</string>
+    <string name="ov_ps">フローティングデスクトップには、他のアプリの上に重ねて表示する権限が必要です</string>
+    <string name="ov_r">フローティングデスクトップは有効です</string>
+    <string name="ism_t">サイズモード</string>
+    <string-array name="ism_e">
+        <item>標準</item>
+        <item>実寸</item>
+        <item>全体に拡大（縦横比を維持）</item>
+        <item>全体に引き伸ばす</item>
+        <item>正規化</item>
+    </string-array>
+    <string name="mi_cfp">パネルに変換</string>
+    <string name="mi_cpf">フォルダに変換</string>
+    <string name="ldo_t">フローティングデスクトップなし</string>
+    <string name="ldo_s">ロック中はフローティングデスクトップを無効にし、ロック解除時に再び有効にします。</string>
+    <string name="pr_t">権限について</string>
+    <string name="pr_s">この操作を行うには、白い熊 雷起動盤 に次の権限が必要です:</string>
+    <string name="pr_r1">外部ストレージにあるバックアップとテンプレートの検索</string>
+    <string name="pr_r2">外部ストレージへのバックアップとテンプレートの書き込み</string>
+    <string name="pr_r3">外部ストレージにあるフォントファイルの読み取り</string>
+    <string name="pr_r4">外部ストレージにある画像の読み取り</string>
+    <string name="pr_r5">外部ストレージへの抽出した画像の保存</string>
+    <string name="pr_r6">テンプレートデータの読み取り</string>
+    <string name="pr_r7">一時領域へのテンプレートファイルの展開</string>
+    <string name="pr_r8">別のエディタで読めるように、スクリプトを外部ストレージに置くこと</string>
+    <string name="pr_r9">アプリの強制終了</string>
+    <string name="pr_r10">利用できるGoogleアカウントの一覧の取得</string>
+    <string name="pr_r11">不在着信を調べるための通話履歴の参照</string>
+    <string name="pr_r12">未読SMSの件数の読み取り</string>
+    <string name="pr_r13">ホーム画面からの電話の直接発信</string>
+    <string name="pr_f">不足している権限:</string>
+    <string name="pr_f1">バックアップとテンプレートを読み書きできません</string>
+    <string name="pr_f2">フォントを選択できません</string>
+    <string name="pr_f3">画像を選択できません</string>
+    <string name="pr_f4">テンプレートを処理できません</string>
+    <string name="pr_f5">アプリを強制終了できません</string>
+    <string name="pr_rcl_rms">Googleのポリシー変更により、2019年1月9日以降、ランチャーは未読SMSと不在着信の件数を表示できなくなりました。\n\n白い熊 雷起動盤 には、この機能を再び有効にする方法があります。有効にするには「OK」を押してください。</string>
+    <string name="pr_inst">権限パッケージをインストールしますか？</string>
+    <string name="mi_sel">選択…</string>
+    <string name="mi_sa">すべて</string>
+    <string name="mi_sn">選択解除</string>
+    <string name="mi_ss">画面内</string>
+    <string name="mi_si">選択を反転</string>
+    <string name="mi_sr">範囲</string>
+    <string name="ms_m">、ほか%d件</string>
+    <string name="h_cl">この場所はロックされ、変更できなくなりました。編集を再開するには、何もない場所をロングタップして「ロック解除」を選んでください。</string>
+    <string name="no_um_ad">ドロワーではユーザーメニューを使用できません。</string>
+    <string name="ds_0">標準のデスクトップ</string>
+    <string name="ds_1">ロック画面の見本</string>
+    <string name="sc_all">サブディレクトリを含める</string>
+    <string name="nfh">表示するものがありません</string>
+    <string name="sc_path">現在のパス</string>
+    <string name="lwp">白い熊 雷起動盤 ライブ壁紙</string>
+    <string name="sd">ライブ壁紙に使う\nデスクトップを選択してください</string>
+    <string name="ad_b">内蔵</string>
+    <string name="ad_p">プラグイン</string>
+    <string name="ev_m">メニュー</string>
+    <string name="lwp_ev_t">標準のタッチイベントを使用</string>
+    <string name="lwp_ev_s">通常のアプリと同じようにタッチに反応し、壁紙のスワイプとスクロールを可能にします</string>
+    <string name="iab_no">いいえ、結構です</string>
+    <string name="iab_y_key">はい（キー）</string>
+    <string name="iab_y_app">はい（アプリ内購入）</string>
+    <string name="iab_ul_lwp_t">まだ有効になっていません</string>
+    <string name="iab_ul_lwp_m">白い熊 雷起動盤 ライブ壁紙はまだ有効になっていません\n\n開発者を支援して、白い熊 雷起動盤 を最高のランチャーにするためにご協力ください。</string>
+    <string name="as_no_s">このアイテムにはアプリのショートカットがありません</string>
+    <string name="as_no_hp_t">アプリのショートカットを使う権限がありません</string>
+    <string name="as_no_hp_m">アプリのショートカットを使うには、白い熊 雷起動盤 を標準のランチャーにする必要があります。標準でない場合、その権限が与えられません。\n\n注意: ランチャーの選択画面で「常時」を選べるようになるまで、このメッセージが2回表示されることがあります。</string>
+    <string name="as_nf">ショートカットは無効です</string>
+    <string name="widget_count">（ウィジェット%d個）</string>
+    <string name="eas_done">完了</string>
+    <string name="eas_add">動作を追加</string>
+    <string name="eas_ttl">動作の一覧</string>
+    <string name="ev_st">アプリの起動時</string>
+    <string name="mi_eda">起動時の動作を編集</string>
+    <string name="uv_e">ユーザー変数はありません</string>
+    <string name="svg_icon">SVG（アイコン）</string>
+    <string name="svg_bgn">SVG（通常時の背景）</string>
+    <string name="svg_bgs">SVG（選択時の背景）</string>
+    <string name="svg_bgf">SVG（フォーカス時の背景）</string>
+    <string name="svgp_transform">#%s の変形</string>
+    <string name="svgp_style">#%s のスタイル</string>
+    <string name="svgp_path">#%s のパス</string>
+    <string name="permission_label">スクリプトサービスの使用</string>
+    <string name="permission_description">白い熊 雷起動盤 のスクリプトの表示、作成、編集、削除、実行</string>
+    <string name="sc_disable_toast">スクリプトを無効にしました。再び有効にするには、エディタで開いてください</string>
+    <string name="srch_ttl">文字列を検索</string>
+    <string name="srch_back">後方へ検索</string>
+    <string name="srch_regexp">正規表現</string>
+    <string name="srch_case">大文字と小文字を区別</string>
+    <string name="sc_ind">自動字下げ</string>
+    <string name="lightning">白い熊 雷起動盤</string>
 </resources>

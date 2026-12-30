@@ -1141,8 +1141,8 @@
     <string name="acd_actions_title">Gesture actions</string>
     <string name="acd_none">(none)</string>
     <string name="acd_inherited_format">inherited ⇨ %1$s</string>
-    <string name="acd_tasker_prefix">Tasker: %1$s</string>
-    <string name="acd_jiyu_prefix">白い熊 自由作業盤: %1$s</string>
+    <string name="acd_tasker_prefix" translatable="false">Tasker: %1$s</string>
+    <string name="acd_jiyu_prefix" translatable="false">白い熊 自由作業盤: %1$s</string>
     <string name="acd_cat_keys">Keys</string>
     <string name="acd_cat_touch">Touch &amp; swipe</string>
     <string name="acd_cat_screen">Screen &amp; orientation</string>
