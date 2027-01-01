@@ -29,6 +29,8 @@ accumulated up to that point.
   pill with its icon; held and moved it changes its place, held and let go it opens a menu. Direct
   targets inside sister apps can be added as pills of their own. An editor changes a pill's name, icon
   (a glyph, any app's icon, any picture) and colour. Order and edits travel in the export.
+- **A mail with a fixed receiver shows the direct targets too**, when it carries a file or a text. The
+  target gets that alone, never the address, and a file goes under its own type, not the mail's.
 - **The colour picker of the UI page has sliders** for red, green, blue and opacity, a preview and the
   last colours; every movement shows on the row behind it, and Cancel puts the old colour back.
 - **New colour roles** on the UI page: sections “File dialog” and “Share dialog”, each colour with a

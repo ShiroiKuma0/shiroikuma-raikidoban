@@ -68,8 +68,38 @@ public final class ShareTargets {
         return out;
     }
 
+    /**
+     * Whether there is something for a direct target. A mail with a fixed receiver counts when it carries a
+     * file or a text: the target gets that alone, never the address. Only an empty mail has nothing.
+     */
+    static boolean hasContent(@NonNull Intent send) {
+        if (!isAddressed(send) || !files(send).isEmpty()) return true;
+        CharSequence text = send.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        return text != null && !text.toString().trim().isEmpty();
+    }
+
+    /**
+     * The type the files go under. That of a mail is the letter's, so its files are asked for their own:
+     * the one they share, else the one kind (“image/*”), else any.
+     */
+    @NonNull
+    static String typeOf(@NonNull Context c, @NonNull Intent send, @NonNull List<Uri> files) {
+        String said = send.getType();
+        if (!isAddressed(send) && !"message/rfc822".equals(said)) return TextUtils.isEmpty(said) ? "*/*" : said;
+        String type = null;
+        for (Uri file : files) {
+            String own = c.getContentResolver().getType(file);
+            if (own == null || own.indexOf('/') < 0) return "*/*";
+            if (type == null || type.equals(own)) type = own;
+            else if (type.startsWith(own.substring(0, own.indexOf('/') + 1))) type = own.substring(0, own.indexOf('/')) + "/*";
+            else return "*/*";
+        }
+        return type == null ? "*/*" : type;
+    }
+
     /** A mail that is already addressed to someone; an empty address is none. */
-    static boolean isAddressed(@NonNull Intent send) {
+    private static boolean isAddressed(@NonNull Intent send) {
+        if (Intent.ACTION_SENDTO.equals(send.getAction())) return true;
         String[] to = send.getStringArrayExtra(Intent.EXTRA_EMAIL);
         if (to != null) for (String each : to) if (!TextUtils.isEmpty(each)) return true;
         return false;

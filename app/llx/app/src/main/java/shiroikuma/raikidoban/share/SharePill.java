@@ -50,7 +50,7 @@ final class SharePill {
 
     /** The colours the editor offers: a choice of 白い熊's own, the same in every app. */
     static final int[] COLORS = {0xFF3399FF, 0xFFFFFF00, 0xFF8C8C00, 0xFFFF2222, 0xFFFF8800, 0xFF33DD33, 0xFF00DDEE,
-            0xFFAA66FF, 0xFFFFFFFF};
+            0xFFFFFFFF};
 
     /** Under which its place in the order, its edits and whether it is hidden are kept. */
     final String key;

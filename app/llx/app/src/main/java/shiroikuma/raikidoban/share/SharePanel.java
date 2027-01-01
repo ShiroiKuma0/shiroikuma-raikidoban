@@ -121,7 +121,7 @@ public final class SharePanel {
         Collator collator = Collator.getInstance();
         Collections.sort(apps, (x, y) -> collator.compare(x.pill.name, y.pill.name));
         List<Target> all = new ArrayList<>();
-        if (!ShareTargets.isAddressed(send)) {
+        if (ShareTargets.hasContent(send)) {
             for (ShareStore.Link l : ShareStore.links(c)) all.add(new Target(null, new SharePill(l.key(), l.name, iconOf(pm, l.app), l)));
         }
         all.addAll(apps);
@@ -264,7 +264,7 @@ public final class SharePanel {
     private void sendTo(ShareStore.Link link) {
         ArrayList<Uri> files = ShareTargets.files(send);
         if (!files.isEmpty()) {
-            deliver(link, files, send.getType());
+            deliver(link, files, ShareTargets.typeOf(a, send, files));
             return;
         }
         CharSequence said = send.getCharSequenceExtra(Intent.EXTRA_TEXT);
