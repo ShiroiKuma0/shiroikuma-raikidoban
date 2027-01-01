@@ -191,10 +191,11 @@ public final class RkColorPicker {
         LinearLayout row = new LinearLayout(a);
         LinkedHashSet<Integer> offered = new LinkedHashSet<>();
         for (int c : RkUi.recentColors()) offered.add(opacity ? c : c | 0xFF000000);
+        int n = 0;
         for (final int c : offered) {
             View v = new View(a);
             v.setBackground(box(c, 4));
-            v.setContentDescription(code(c));
+            v.setContentDescription(a.getString(R.string.rkd_colour_n, ++n));
             v.setOnClickListener(x -> follow(c, false));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(a, 32), dp(a, 32));
             lp.setMarginEnd(dp(a, 6));

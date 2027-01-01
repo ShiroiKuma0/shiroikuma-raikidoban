@@ -263,7 +263,10 @@ final class ShareEditor {
     private void rebuildIcons() {
         icons.removeAllViews();
         iconTile(null, pill.ownIcon(a), word(R.string.rkd_sh_own_icon));
-        for (Object[] g : SharePill.GLYPHS) iconTile((String) g[0], SharePill.glyph(a, (Integer) g[1], color), (String) g[0]);
+        int n = 0;
+        for (Object[] g : SharePill.GLYPHS) {
+            iconTile((String) g[0], SharePill.glyph(a, (Integer) g[1], color), a.getString(R.string.rkd_icon_n, ++n));
+        }
         otherIcons.removeAllViews();
         otherIconPill(R.string.rkd_sh_app_icon, R.drawable.rkd_sh_android, appIcon,
                 v -> new AppPicker(a, i -> takePicture(SharePicture.ofIcon(i), true)).show());
@@ -378,12 +381,14 @@ final class ShareEditor {
         fp.setMarginEnd(dp(8));
         colors.addView(first, fp);
         boolean offered = false;
+        int n = 0;
         for (int each : SharePill.COLORS) {
             boolean chosen = color != null && color == each;
             offered |= chosen;
             View v = new View(a);
             v.setBackground(swatch(disc(each), chosen));
-            v.setContentDescription(String.format(java.util.Locale.ROOT, "#%06X", each & 0xFFFFFF));
+            v.setContentDescription(a.getString(R.string.rkd_colour_n, ++n));
+            v.setSelected(chosen);
             v.setOnClickListener(x -> pickColor(each));
             colors.addView(v, swatchPlace());
         }
