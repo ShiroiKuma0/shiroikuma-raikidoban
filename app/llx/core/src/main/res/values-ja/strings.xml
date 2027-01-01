@@ -437,7 +437,7 @@
     <string name="wp_w_t">幅</string>
     <string name="wp_h_t">高さ</string>
     <string name="wp_auto">自動的に調整する場合は値を0にしてください。</string>
-    <string name="ld_t">白い熊 雷起動盤 Drawer</string>
+    <string name="ld_t">白い熊 雷起動盤 ドロワー</string>
     <string name="ld_s">拡張された高機能ドロワー</string>
     <string name="mi_pick_widget">別のウィジェットを選択</string>
     <string name="backup_t">バックアップ</string>
@@ -471,7 +471,7 @@
     <string name="style_s5">リスト（大きなテキスト/アイコン無し）</string>
     <string name="style_s6">リスト（大きなテキストとアイコン）</string>
     <string name="style_s7">タイル（テキスト無し）</string>
-    <string name="style_s8">Flashy colors</string>
+    <string name="style_s8">派手な色</string>
     <string name="style_s9">Zune風</string>
     <string name="dialog_help_hint_t">ヒント</string>
     <string name="dialog_help_hint_m">設定項目をロングタップすることでヘルプ（英語）が表示されます。</string>
@@ -504,7 +504,7 @@
 %s"</string>
     <string name="backup_error">バックアップに失敗しました。SDカードに十分な空き容量があるか確認してください。</string>
     <string name="restore_error">復元に失敗しました。バックアップデータが有効で読み込み可能か確認してください。</string>
-    <string name="dtext">Dynamic Text</string>
+    <string name="dtext">動的テキスト</string>
     <string name="tab_dt_data">データ</string>
     <string name="dt_source_t">表示する内容</string>
     <string name="dt_date_ef_t">表示形式</string>
@@ -584,14 +584,14 @@
     <string name="auto_exit_t">自動で閉じる</string>
     <string name="auto_exit_s">アプリ起動時にドロワーを閉じます</string>
     <string name="mi_mode_by_name">全てのアプリ（名前順）</string>
-    <string name="mi_mode_custom">My Drawer</string>
+    <string name="mi_mode_custom">自分のドロワー</string>
     <string name="mi_mode_recent_apps">最近起動したアプリ</string>
     <string name="mi_mode_recently_updated">最近更新したアプリ</string>
     <string name="mi_mode_frequently_used">よく使うアプリ</string>
     <string name="mi_es_refresh">更新</string>
     <string name="mi_es_settings">白い熊 雷起動盤をカスタマイズ</string>
     <string name="mi_uninstall">アンインストール</string>
-    <string name="my_drawer_title">My Drawer</string>
+    <string name="my_drawer_title">自分のドロワー</string>
     <string name="my_drawer_message">"My Drawer（マイドロワー）モードでは、アプリの配置を自由にカスタマイズできます。 
  
 アイテム（アプリ）はデスクトップ（ホーム画面）と同様に大きなキャンバス上を自由に移動可能で、フォルダを配置してアイテムを整理することも可能です。 
@@ -779,7 +779,7 @@
     <string name="tmpl_r">置き換え: 現在の設定を完全に置き換える</string>
     <string name="tmpl_m">統合: 現在の設定を維持した上で新しいデスクトップとしてインポート</string>
     <string name="tmpl_u">アップデート: keep desktops and items, apply style from desktops in the template only</string>
-    <string name="s_ls_lu_t">Launch unlock</string>
+    <string name="s_ls_lu_t">起動してロック解除</string>
     <string name="s_ls_lu_s">アプリをロック画面から起動した場合、同時にロックを解除する</string>
     <string name="tmpl_w">壁紙を読み込み</string>
     <string name="no_lim_t">無限スクロール</string>
@@ -789,7 +789,7 @@
     <string name="in_s">ラベルによってこのアイテムを区別する</string>
     <string name="mi_b">戻る</string>
     <string name="mi_im">アイテムメニュー</string>
-    <string name="em_t">Expert mode</string>
+    <string name="em_t">上級者モード</string>
     <string name="em_s">Unleash the power of 白い熊 雷起動盤 by displaying advanced options (take effect upon reload)</string>
     <string name="bm_c">色</string>
     <string name="bm_bg">背景画像</string>
@@ -829,14 +829,14 @@ Tap to learn more on 白い熊 雷起動盤 concepts."</string>
     <string name="hw_t">Ok Google</string>
     <string name="hw_s">お話しください</string>
     <string name="ad_ab_ss">スクロールでアクションバーを表示</string>
-    <string name="ip">Image Picker</string>
+    <string name="ip">画像の選択</string>
     <string name="ip_none">画像なし</string>
     <string name="ip_camera">カメラ</string>
     <string name="ip_ext_file">外部ファイラー</string>
     <string name="ip_bgcolor">背景色</string>
     <string name="delete_file">このファイルを消去しますか？</string>
     <string name="ev_touch">タッチ</string>
-    <string name="sc_data">Pass these data to the script (leave blank if not used):</string>
+    <string name="sc_data">スクリプトに渡すデータ（使わない場合は空欄）:</string>
     <string name="sc_send">送信</string>
     <string name="mi_ls">スクリプトを読み込む</string>
     <string name="ls_ok">スクリプトが正常に読み込まれました</string>
@@ -844,96 +844,95 @@ Tap to learn more on 白い熊 雷起動盤 concepts."</string>
     <string name="ls_b">Play Storeで探す</string>
     <string name="ur">回復不能なエラー</string>
     <string name="in_t">名称を設定</string>
-    <string name="wrap_s">Experimental: when reaching a side, items from the other side are displayed as if the desktop were a sphere</string>
-    <string name="i_cf_t">Colorize</string>
-    <string name="i_cf_s">Use alpha to adjust the saturation</string>
-    <string name="sbo_t">Status bar and content overlap</string>
-    <string name="nbo_t">Navigation bar and content overlap</string>
+    <string name="wrap_s">端に達すると、デスクトップが球であるかのように、反対側のアイテムが続けて表示されます</string>
+    <string name="i_cf_t">着色</string>
+    <string name="i_cf_s">彩度は不透明度で調整します</string>
+    <string name="sbo_t">ステータスバーと内容を重ねる</string>
+    <string name="nbo_t">ナビゲーションバーと内容を重ねる</string>
     <string name="sb_t">システムバー</string>
-    <string name="sb_s">Set status and navigation bars visibility, transparency, etc.</string>
+    <string name="sb_s">ステータスバーとナビゲーションバーの表示、透明度などを設定します。</string>
     <string name="sbc_t">ステータスバーの色</string>
     <string name="nbc_t">ナビゲーションバーの色</string>
     <string name="sb_c">ステータスバー</string>
     <string name="nb_c">ナビゲーションバー</string>
     <string name="mi_app_store">Play Store</string>
-    <string name="an_um">User menu</string>
-    <string name="gc_as_t">Settings screen style</string>
-    <string name="i_rm_t">Material effect mask</string>
-    <string name="i_rm_s">"Constraint the ripples inside the item's boundaries"</string>
-    <string name="icon_font">Icon font</string>
+    <string name="an_um">ユーザーメニュー</string>
+    <string name="gc_as_t">設定画面のスタイル</string>
+    <string name="i_rm_t">マテリアル効果のマスク</string>
+    <string name="i_rm_s">波紋をアイテムの境界の内側に収めます</string>
+    <string name="icon_font">アイコンフォント</string>
     <string name="tmpl_b">先にバックアップを作成する</string>
-    <string name="um_t">Themes</string>
-    <string name="pi">Page indicator</string>
-    <string name="tab_page_indicator">Ind.</string>
-    <string name="pi_style">Style</string>
-    <string name="pi_rf_t">Text format</string>
-    <string name="pi_dmx_t">Horizontal spacing</string>
-    <string name="pi_dmy_t">Vertical spacing</string>
-    <string name="pi_dmor">Outer radius</string>
-    <string name="pi_dmoc">Outer color</string>
-    <string name="pi_dmow">Outer width</string>
-    <string name="pi_dmir">Inner radius</string>
-    <string name="pi_dmic">Inner color</string>
-    <string name="pi_mosc">Map border color</string>
-    <string name="pi_mosw">Map border width</string>
-    <string name="pi_mofc">Map background color</string>
-    <string name="pi_misc">Screen border color</string>
-    <string name="pi_misw">Screen border width</string>
-    <string name="pi_mifc">Screen background color</string>
-    <string name="pi_lbc">Background color</string>
-    <string name="pi_lbw">Background width</string>
-    <string name="pi_lfc">Cursor color</string>
-    <string name="pi_lfw">Cursor width</string>
-    <string name="pi_lg">Gravity</string>
-    <string name="ac_s">Icon &amp; Text</string>
-    <string name="ac_c">Container</string>
-    <string name="ac_d">Dynamic content</string>
-    <string name="ac_m">More</string>
-    <string name="ai_t">Text</string>
-    <string name="ai_i">Icon</string>
-    <string name="ai_sb">Side bar</string>
-    <string name="ai_b">Badge</string>
-    <string name="ac_n">Navigation</string>
-    <string name="ai_bo">Bookmark</string>
-    <string name="ai_d">Blank item</string>
-    <string name="h_sb">A side bar is a customized folder. Drop items here to move them into the side bar. Tap on the icon to toggle the side bar, or assign it to a gesture or any other event. Change the window alignment values to dock it on other sides.</string>
+    <string name="um_t">テーマ</string>
+    <string name="pi">ページの位置表示</string>
+    <string name="tab_page_indicator">ページ</string>
+    <string name="pi_style">スタイル</string>
+    <string name="pi_rf_t">テキストの書式</string>
+    <string name="pi_dmx_t">横の間隔</string>
+    <string name="pi_dmy_t">縦の間隔</string>
+    <string name="pi_dmor">外側の半径</string>
+    <string name="pi_dmoc">外側の色</string>
+    <string name="pi_dmow">外側の太さ</string>
+    <string name="pi_dmir">内側の半径</string>
+    <string name="pi_dmic">内側の色</string>
+    <string name="pi_mosc">地図の枠の色</string>
+    <string name="pi_mosw">地図の枠の太さ</string>
+    <string name="pi_mofc">地図の背景色</string>
+    <string name="pi_misc">画面の枠の色</string>
+    <string name="pi_misw">画面の枠の太さ</string>
+    <string name="pi_mifc">画面の背景色</string>
+    <string name="pi_lbc">背景色</string>
+    <string name="pi_lbw">背景の太さ</string>
+    <string name="pi_lfc">カーソルの色</string>
+    <string name="pi_lfw">カーソルの太さ</string>
+    <string name="pi_lg">位置</string>
+    <string name="ac_s">アイコンとテキスト</string>
+    <string name="ac_c">入れ物</string>
+    <string name="ac_d">動的な内容</string>
+    <string name="ac_m">その他</string>
+    <string name="ai_t">テキスト</string>
+    <string name="ai_i">アイコン</string>
+    <string name="ai_sb">サイドバー</string>
+    <string name="ai_b">バッジ</string>
+    <string name="ac_n">ナビゲーション</string>
+    <string name="ai_bo">しおり</string>
+    <string name="ai_d">空白のアイテム</string>
+    <string name="h_sb">サイドバーは、専用に調整されたフォルダです。ここにアイテムをドロップすると、サイドバーに移ります。アイコンをタップすると開閉します。ジェスチャーなどのイベントにも割り当てられます。ウィンドウの配置を変えると、ほかの端にも置けます。</string>
     <string name="mi_exel">編集モードを終了</string>
-    <string name="h_pi">A page indicator displays the current page position in the desktop. By default this is item pinned and not clickable. Enter the edit layout mode first to change its style, color, etc.</string>
-    <string name="h_sp">A stop point is a tool to create custom scrolling scheme: the desktop will stop scrolling at stop points. Long tap on a stop point to edit its properties. Stop points are only visible in edit mode.</string>
-    <string name="h_b">A bookmark saves the current position and scale of your desktop. Once the bookmark has been created you can move it anywhere else, tapping on it will automatically bring you back to the memorized desktop position. It works inside panels and folders too!</string>
-    <string name="sc_h">Swipe from the left edge to reveal the drawer</string>
-    <string name="sc_a">Actions</string>
-    <string name="sc_o">Options</string>
-    <string name="sc_w">Word wrap</string>
-    <string name="wrapx_t">Seamless mode X</string>
-    <string name="wrapy_t">Seamless mode Y</string>
-    <string name="h_w">"The seamless mode is automatically disabled in edit mode, otherwise empty pages wouldn't be reachable. Be aware that some items may then suddenly disappear when entering edit mode: they are just displayed at their original position in the desktop instead of being wrapped.
-Seamless mode is enabled again when exiting edit mode."</string>
-    <string name="ad_bc">Selected:</string>
-    <string name="an_wt">Wallpaper tap</string>
-    <string name="an_wst">Wallpaper secondary tap</string>
-    <string name="ds_sh">Start here</string>
-    <string name="ds_uc">User community</string>
-    <string name="ds_tt">Tips &amp; tricks</string>
-    <string name="ds_br">Backup &amp; Restore</string>
+    <string name="h_pi">ページの位置表示は、デスクトップの中で今いるページの位置を示します。初めは固定されていて、タップできません。スタイルや色などを変えるには、先にレイアウトの編集モードに入ってください。</string>
+    <string name="h_sp">スクロールストッパーは、スクロールの止まる場所を自分で決めるためのものです。デスクトップのスクロールはここで止まります。長押しすると設定を編集できます。見えるのは編集モードの間だけです。</string>
+    <string name="h_b">しおりは、デスクトップの今の位置と拡大率を記憶します。作ったあとはどこへでも移動でき、タップすると記憶した位置に戻ります。パネルやフォルダの中でも使えます。</string>
+    <string name="sc_h">左端からスワイプすると引き出しが開きます</string>
+    <string name="sc_a">操作</string>
+    <string name="sc_o">オプション</string>
+    <string name="sc_w">折り返し</string>
+    <string name="wrapx_t">横方向のシームレスモード</string>
+    <string name="wrapy_t">縦方向のシームレスモード</string>
+    <string name="h_w">シームレスモードは編集モードでは自動的に無効になります。そうしないと、空のページに移れないためです。編集モードに入ると一部のアイテムが急に消えることがありますが、つながって見える位置ではなく、デスクトップの本来の位置に表示されているだけです。\n編集モードを終えると、シームレスモードは再び有効になります。</string>
+    <string name="ad_bc">選択中:</string>
+    <string name="an_wt">壁紙をタップ</string>
+    <string name="an_wst">壁紙の副タップ</string>
+    <string name="ds_sh">はじめに</string>
+    <string name="ds_uc">利用者の集まり</string>
+    <string name="ds_tt">使い方のヒント</string>
+    <string name="ds_br">バックアップと復元</string>
     <string name="ds_hn">"ヒント:アイテムを追加するかドラッグすることで新しいページを作成できます。 
 ページは左右だけでなく上下方向にも作成できます。お試しください！ 
  
 （このヒントは削除しても問題ありません） 
 "</string>
-    <string name="ds_z">Zoom</string>
-    <string name="sc_import">Import…</string>
+    <string name="ds_z">ズーム</string>
+    <string name="sc_import">インポート…</string>
     <string name="sc_si_t">スクリプト読み込みツール（Script Importer）がインストールされていません</string>
     <string name="sc_si_m">PlayStoreからインストールしますか？</string>
     <string name="ds_um">"ヒント:ホーム画面において、1本指または2本指で上にスワイプするとユーザーメニューが表示されます。このユーザーメニューはカスタマイズ可能です。また、ホーム画面でロングタップするとコンテクストメニューが表示されます。コンテクストメニューからはAndroidの設定や白い熊 雷起動盤の設定などにアクセスできます。 
  
 （このヒントは削除しても問題ありません） 
 "</string>
-    <string name="adm_t">Categories</string>
-    <string name="adm_s">Select visible app drawer categories</string>
-    <string name="adm_z">At least one category need to be selected…</string>
+    <string name="adm_t">カテゴリー</string>
+    <string name="adm_s">表示するドロワーのカテゴリーを選択</string>
+    <string name="adm_z">カテゴリーを少なくとも一つ選択してください…</string>
     <string name="tmpl_warn_m">テンプレート適用の準備が出来ましたが、いくつかの問題があります</string>
-    <string name="tr_fl_t">Please unlock 白い熊 雷起動盤 to use this feature</string>
+    <string name="tr_fl_t">この機能を使うには、白い熊 雷起動盤のロックを解除してください</string>
     <string name="tr_fl_m">"白い熊 雷起動盤の完全版にアップグレードすることで以下の機能が利用可能になります。 
  
 -拡張されたドロワー（フォルダ、アクションバー、カテゴリなどが利用できます） 
@@ -947,7 +946,7 @@ Seamless mode is enabled again when exiting edit mode."</string>
     <string name="tr_pw">お待ちください</string>
     <string name="tr_ty">白い熊 雷起動盤の開発にご協力いただきまして誠にありがとうございます！</string>
     <string name="tr_eu">申し訳ありません。エラーが発生しました。</string>
-    <string name="tr_c">Canceled</string>
+    <string name="tr_c">キャンセルしました</string>
     <string name="tr_rm">"白い熊 雷起動盤はユーザからのレビューをお待ちしております。 
  
 PlayStoreで評価をいただけますでしょうか？"</string>
@@ -956,20 +955,20 @@ PlayStoreで評価をいただけますでしょうか？"</string>
     <string name="ic">画像のトリミング</string>
     <string name="bg_st">位置</string>
     <string name="rect">矩形にトリミングする</string>
-    <string name="ip_solid">Solid color</string>
+    <string name="ip_solid">単色</string>
     <string name="ip_search">検索</string>
     <string name="sst">スクリプトを選択</string>
-    <string name="ips_t">Image pool size</string>
+    <string name="ips_t">画像プールの大きさ</string>
     <string name="ips_s">この値を変更する前にドキュメントをお読みください</string>
     <string name="v_m">表示するアイテム</string>
     <string name="v_a">すべて</string>
     <string name="v_ov">表示にしたアイテムのみ</string>
     <string name="v_oh">非表示にしたアイテムのみ</string>
     <string name="ad_ab_tc">テキストの色</string>
-    <string name="cv">Custom view</string>
-    <string name="h_cv">Custom views are designed for advanced use cases. It enables Android view creation through scripting and as a consequence it requires advanced scripting and Android knowledge.</string>
-    <string name="cv_c">Create script</string>
-    <string name="cv_d">Destroy script</string>
+    <string name="cv">カスタムビュー</string>
+    <string name="h_cv">カスタムビューは高度な用途のためのものです。スクリプトでAndroidのビューを作れますが、スクリプトとAndroidの高度な知識が必要です。</string>
+    <string name="cv_c">作成スクリプト</string>
+    <string name="cv_d">破棄スクリプト</string>
     <string name="tranlator_name">池田 朋矢 / Ryo Aramaki</string>
     <string name="description">"add new translations at 8 October 2013 (by Ryo Aramaki) 
  
@@ -1145,8 +1144,8 @@ Mar. 23, 2015 : add translations"</string>
     </string-array>
     <string-array name="m_sel_e_e">
         <item>通常</item>
-        <item>Holo</item>
-        <item>Material</item>
+        <item>ホロ</item>
+        <item>マテリアル</item>
     </string-array>
     <string-array name="ip_s">
         <item>アイコンパック</item>
@@ -1155,20 +1154,20 @@ Mar. 23, 2015 : add translations"</string>
         <item>ランチャーの画像</item>
     </string-array>
     <string-array name="gc_as_e">
-        <item>Light</item>
-        <item>Dark</item>
+        <item>明るい</item>
+        <item>暗い</item>
     </string-array>
     <string-array name="pi_style_e">
-        <item>Dots</item>
-        <item>Horizontal line</item>
-        <item>Vertical line</item>
-        <item>Mini map</item>
-        <item>Textual</item>
+        <item>点</item>
+        <item>横線</item>
+        <item>縦線</item>
+        <item>小さな地図</item>
+        <item>文字</item>
     </string-array>
     <string-array name="pi_lg_e">
-        <item>Center</item>
-        <item>Right or Bottom</item>
-        <item>Left or Top</item>
+        <item>中央</item>
+        <item>右または下</item>
+        <item>左または上</item>
     </string-array>
     <string-array name="bg_st_e">
         <item>中央（拡大縮小しない）</item>

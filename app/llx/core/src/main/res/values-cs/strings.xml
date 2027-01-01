@@ -495,7 +495,7 @@ Klepnutím můžeš vybrat jiný"</string>
     <string name="br_prune_none">Žádné staré zálohy ke smazání.</string>
     <string name="br_prune_p">Mažou se staré zálohy…</string>
     <string name="br_prune_done">Smazané zálohy: %1$d / %2$d</string>
-    <string name="br_a">Zvol akci</string>
+    <string name="br_a">Vybrat akci</string>
     <string name="br_s">Odeslat</string>
     <string name="dt_gml_t">Gmail štítek</string>
     <string name="mi_copy_to_screen">Kopírovat na jinou plochu</string>
@@ -981,7 +981,7 @@ Klepnutím to zkus znovu."</string>
     <string name="sd">"Prosím vyber plochu, která 
 bude sloužit jako živá tapeta"</string>
     <string name="ad_b">Zabudované</string>
-    <string name="ad_p">Ze zásuvných modulů</string>
+    <string name="ad_p">Zásuvné moduly</string>
     <string name="ev_m">Okno nabídky</string>
     <string name="an_i_as">Zobrazit zástupce aplikace</string>
     <string name="as_no_s">No app shortcut for this item - přeložit</string>
@@ -1218,11 +1218,11 @@ Oprávnění:
         <item>Žádná animace</item>
         <item>Animace do ztracena</item>
         <item>Systémová animace</item>
-        <item>Slide up</item>
-        <item>Slide down</item>
-        <item>Slide left</item>
-        <item>Slide right</item>
-        <item>Scale from center</item>
+        <item>Vysunout nahoru</item>
+        <item>Vysunout dolů</item>
+        <item>Vysunout doleva</item>
+        <item>Vysunout doprava</item>
+        <item>Zvětšit ze středu</item>
     </string-array>
     <string-array name="ism_e">
         <item>Standardní velikost</item>

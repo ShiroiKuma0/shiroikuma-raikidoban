@@ -1512,7 +1512,7 @@
     <string name="acd_n">Navigation</string>
     <string name="acd_m">Menu and status bar</string>
     <string name="acd_f">Folders</string>
-    <string name="acd_ed">Edition</string>
+    <string name="acd_ed">Editing</string>
     <string name="acd_ex">External</string>
     <string name="acd_a">Advanced</string>
     <string name="eas_ttl">List of actions</string>
