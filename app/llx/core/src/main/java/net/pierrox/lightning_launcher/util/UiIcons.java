@@ -10,6 +10,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
+import net.pierrox.lightning_launcher.R;
 import net.pierrox.lightning_launcher.configuration.UiSlot;
 import net.pierrox.lightning_launcher.configuration.UiTheme;
 
@@ -32,7 +33,9 @@ public final class UiIcons {
         BOOK, BLOCK, TOGGLE, MOVE, CODE, DIRECTORY, HISTORY, STAR, PRIVACY, SPARK, POINTER, GAUGE,
         // the launcher's own
         GRID, WIDGET, IMAGE, SEARCH, HOME, PIN, ARCHIVE, SHARE, STORE, SORT, SELECT, APP, GEAR, HELP,
-        FRAME, STOP, DESKTOP, LINK, CHEVRON
+        FRAME, STOP, DESKTOP, LINK, CHEVRON, BELL, SIDEBAR, PANEL, BADGE, BOOKMARK, BOLT, BLANK, PLUG, PAGES,
+        /** 白い熊 自由作業盤's own sign, for everything that is about one of its tasks; always in the accent. */
+        JIYU
     }
 
     /** What a row does — the role its icon is coloured by. */
@@ -78,7 +81,16 @@ public final class UiIcons {
 
     public static Drawable drawable(Context context, Icon icon, int color, float sizeDp) {
         int size = Math.round(sizeDp * context.getResources().getDisplayMetrics().density);
-        IconDrawable d = new IconDrawable(icon, color, size);
+        IconDrawable d;
+        if (icon == Icon.JIYU) {
+            d = new IconDrawable(icon, UiTheme.color(UiSlot.ACCENT), size);
+            if (sJiyu == null) {
+                sJiyu = android.graphics.BitmapFactory.decodeResource(context.getResources(), R.drawable.jiyu_sign);
+            }
+            d.sign = sJiyu;
+        } else {
+            d = new IconDrawable(icon, color, size);
+        }
         d.setBounds(0, 0, size, size);
         return d;
     }
@@ -93,7 +105,11 @@ public final class UiIcons {
         row.setCompoundDrawablePadding(Math.round(12 * context.getResources().getDisplayMetrics().density));
     }
 
+    private static android.graphics.Bitmap sJiyu;
+
     private static final class IconDrawable extends Drawable {
+        /** Only for {@link Icon#JIYU}: too fine for the grid, so it is a picture, painted in the colour. */
+        private android.graphics.Bitmap sign;
         private final Icon icon;
         private final int size;
         private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -503,6 +519,72 @@ public final class UiIcons {
                     break;
                 case CHEVRON:
                     poly(9f, 6f, 15f, 12f, 9f, 18f);
+                    break;
+                case BELL:
+                    path.reset();
+                    path.moveTo(6f, 16.5f);
+                    path.lineTo(6f, 11f);
+                    path.cubicTo(6f, 3f, 18f, 3f, 18f, 11f);
+                    path.lineTo(18f, 16.5f);
+                    path.lineTo(19.5f, 18f);
+                    path.lineTo(4.5f, 18f);
+                    path.close();
+                    c.drawPath(path, line);
+                    l(10f, 20.8f, 14f, 20.8f);
+                    break;
+                case SIDEBAR:
+                    r(3.5f, 4.5f, 20.5f, 19.5f);
+                    l(9.5f, 4.5f, 9.5f, 19.5f);
+                    l(5.9f, 8.5f, 7.1f, 8.5f);
+                    l(5.9f, 12f, 7.1f, 12f);
+                    break;
+                case PANEL:
+                    r(3.5f, 4.5f, 20.5f, 19.5f);
+                    r(11.5f, 8f, 17.5f, 12.5f, 1f);
+                    break;
+                case BADGE:
+                    r(4f, 4f, 20f, 20f, 4f);
+                    poly(10f, 9.3f, 12.5f, 7.8f, 12.5f, 16.3f);
+                    break;
+                case BOOKMARK:
+                    closed(6.5f, 4f, 17.5f, 4f, 17.5f, 20f, 12f, 16f, 6.5f, 20f);
+                    break;
+                case BOLT:
+                    closed(13.5f, 3f, 5.5f, 13.5f, 11f, 13.5f, 10f, 21f, 18.5f, 10f, 13f, 10f);
+                    break;
+                case BLANK:
+                    line.setPathEffect(new android.graphics.DashPathEffect(new float[]{3f, 3f}, 0));
+                    r(4f, 4f, 20f, 20f, 3f);
+                    line.setPathEffect(null);
+                    break;
+                case PLUG:
+                    l(9f, 3.5f, 9f, 8f);
+                    l(15f, 3.5f, 15f, 8f);
+                    path.reset();
+                    path.moveTo(6.5f, 8f);
+                    path.lineTo(17.5f, 8f);
+                    path.lineTo(17.5f, 11.5f);
+                    path.cubicTo(17.5f, 19f, 6.5f, 19f, 6.5f, 11.5f);
+                    path.close();
+                    c.drawPath(path, line);
+                    l(12f, 17.2f, 12f, 20.5f);
+                    break;
+                case PAGES:
+                    r(4f, 4.5f, 20f, 15f);
+                    dot(7.5f, 19f, 1.2f);
+                    dot(12f, 19f, 1.9f);
+                    dot(16.5f, 19f, 1.2f);
+                    break;
+                case JIYU:
+                    if (sign != null) {
+                        box.set(0f, 0f, 24f, 24f);
+                        solid.setFilterBitmap(true);
+                        if (solid.getColorFilter() == null) {
+                            solid.setColorFilter(new android.graphics.PorterDuffColorFilter(solid.getColor(),
+                                    android.graphics.PorterDuff.Mode.SRC_IN));
+                        }
+                        c.drawBitmap(sign, null, box, solid);
+                    }
                     break;
                 case LINK:
                     arc(3.5f, 8f, 12.5f, 16f, 60f, 240f);

@@ -1,34 +1,26 @@
 package net.pierrox.lightning_launcher.util;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
 import net.pierrox.lightning_launcher.configuration.GlobalConfig;
-import net.pierrox.lightning_launcher.configuration.UiSlot;
-import net.pierrox.lightning_launcher.configuration.UiTheme;
 import net.pierrox.lightning_launcher.data.Action;
+import net.pierrox.lightning_launcher_extreme.R;
 
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
- * 白い熊: the body of the "Select an action" dialog — a chip index on top (one chip per group, a tap
- * unfolds the group and scrolls to it), the ungrouped actions, then every group as a folding section
- * (heading with its icon, › folded / ⌄ open) whose rows are plain and indented one step — a row's
- * icon stands under the heading's label, so a group reads as heading + sub-items — each action with
- * its own icon coloured by what it does. Fold state is remembered in "llui"
- * ({@link UiPageState}, keys {@code act_cat_<n>}); every group starts folded.
+ * 白い熊: the body of the "Select an action" dialog, a {@link PickPanel}: which short name, description and
+ * icon each action has. The names elsewhere stay the long ones of {@code ActionsDescription}.
  */
 public final class ActionChooser {
+
+    // Fork-only entries. They are NOT persisted action codes: EventActionSetup resolves each to a normal
+    // LAUNCH_SHORTCUT. Negative to never collide with a real GlobalConfig.* code.
+    public static final int JIYU_SHORTCUT = -1001;
+    public static final int BACKUP_RESTORE = -1002;
+    public static final int JIYU_PASTE = -1003;
 
     public interface Listener {
         void onChosen(Action action);
@@ -40,182 +32,137 @@ public final class ActionChooser {
     /**
      * @param actions the offered actions in display order, {@link GlobalConfig#CATEGORY} rows marking
      *                where a group starts
-     * @param extra   icons of the caller's synthetic (negative) action codes; may be null
      */
-    public static View build(final Context context, List<Action> actions, Map<Integer, Object[]> extra,
-                             final Listener listener) {
-        final int accent = UiTheme.color(UiSlot.ACCENT);
-
-        LinearLayout root = new LinearLayout(context);
-        root.setOrientation(LinearLayout.VERTICAL);
-
-        final UiSectionIndex.Flow chips = new UiSectionIndex.Flow(context, dp(context, 6));
-        chips.setPadding(dp(context, 18), dp(context, 4), dp(context, 18), dp(context, 10));
-        root.addView(chips);
-        root.addView(line(context, 0));
-
-        final ScrollView scroll = new ScrollView(context);
-        final LinearLayout body = new LinearLayout(context);
-        body.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(body);
-        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        final Map<String, View> wrappers = new HashMap<>();
-        final Map<String, View> bodies = new HashMap<>();
-        final Map<String, TextView> chevrons = new HashMap<>();
-
-        // a group's rows start where its heading's label starts: heading padding + icon + icon gap
-        final int edge = dp(context, 18);
-        final int indent = edge + dp(context, 20) + dp(context, 10);
-
-        LinearLayout into = body;
-        boolean first = true;
-        for (final Action action : actions) {
+    public static View build(Context context, List<Action> actions, Listener listener) {
+        PickPanel panel = new PickPanel(context, context.getString(R.string.br_a));
+        List<PickPanel.Entry> loose = new ArrayList<>();
+        List<PickPanel.Entry> into = loose;
+        List<Action> groups = new ArrayList<>();
+        List<List<PickPanel.Entry>> contents = new ArrayList<>();
+        for (Action action : actions) {
             if (action.action == GlobalConfig.CATEGORY) {
-                final String key = "act_cat_" + action.category;
-                UiIcons.Icon icon = categoryIcon(action.category);
-                int color = UiIcons.color(categoryDoes(action.category));
-                String label = context.getString(action.label);
-
-                TextView chip = UiPills.chip(context, label, accent);
-                Drawable chipIcon = UiIcons.drawable(context, icon, color, 14f);
-                chip.setCompoundDrawablesRelative(chipIcon, null, null, null);
-                chip.setCompoundDrawablePadding(dp(context, 5));
-                chip.setPadding(dp(context, 10), dp(context, 5), dp(context, 12), dp(context, 5));
-                chips.addView(chip);
-
-                LinearLayout wrapper = new LinearLayout(context);
-                wrapper.setOrientation(LinearLayout.VERTICAL);
-                wrapper.addView(line(context, 0));
-
-                LinearLayout header = new LinearLayout(context);
-                header.setOrientation(LinearLayout.HORIZONTAL);
-                header.setGravity(Gravity.CENTER_VERTICAL);
-                header.setPadding(dp(context, 18), dp(context, 12), dp(context, 14), dp(context, 10));
-                header.setBackgroundResource(selectable(context));
-
-                View iconView = new View(context);
-                iconView.setBackground(UiIcons.drawable(context, icon, color, 20f));
-                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(context, 20), dp(context, 20));
-                ilp.setMarginEnd(dp(context, 10));
-                header.addView(iconView, ilp);
-
-                LinearLayout labelCol = new LinearLayout(context);
-                labelCol.setOrientation(LinearLayout.VERTICAL);
-                TextView title = new TextView(context);
-                title.setText(label);
-                title.setTextColor(accent);
-                title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-                title.setTypeface(UiTheme.typeface(UiSlot.DIALOG_TEXT, Typeface.BOLD), Typeface.BOLD);
-                title.setMaxLines(1);
-                labelCol.addView(title, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                View underline = new View(context);
-                underline.setBackgroundColor(accent);
-                labelCol.addView(underline, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(context, 2))));
-                header.addView(labelCol, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-                View spacer = new View(context);
-                header.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
-
-                final TextView chevron = new TextView(context);
-                chevron.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-                chevron.setTextColor(accent);
-                chevron.setIncludeFontPadding(false);
-                header.addView(chevron);
-                wrapper.addView(header);
-
-                final LinearLayout inner = new LinearLayout(context);
-                inner.setOrientation(LinearLayout.VERTICAL);
-                wrapper.addView(inner);
-
-                boolean open = UiPageState.isOpen(key);
-                inner.setVisibility(open ? View.VISIBLE : View.GONE);
-                chevron.setText(open ? "⌄" : "›");
-
-                wrappers.put(key, wrapper);
-                bodies.put(key, inner);
-                chevrons.put(key, chevron);
-
-                header.setOnClickListener(v -> setOpen(key, !UiPageState.isOpen(key), bodies, chevrons));
-                chip.setOnClickListener(v -> {
-                    setOpen(key, true, bodies, chevrons);
-                    final View w = wrappers.get(key);
-                    body.post(() -> scroll.smoothScrollTo(0, w.getTop()));
-                });
-
-                body.addView(wrapper);
-                into = inner;
-                first = true;
+                into = new ArrayList<>();
+                groups.add(action);
+                contents.add(into);
                 continue;
             }
-
-            final int start = into == body ? edge : indent;
-            if (!first) {
-                into.addView(line(context, start, edge));
-            }
-            first = false;
-
-            Object[] look = extra == null ? null : extra.get(action.action);
-            UiIcons.Icon icon = look != null ? (UiIcons.Icon) look[0] : actionIcon(action.action);
-            UiIcons.Does does = look != null ? (UiIcons.Does) look[1] : actionDoes(action.action);
-
-            TextView row = new TextView(context);
-            row.setText(action.label);
-            UiTheme.applyTo(row, UiSlot.DIALOG_TEXT);
-            if (UiTheme.size(UiSlot.DIALOG_TEXT) <= 0) {
-                row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            }
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPaddingRelative(start, dp(context, 10), edge, dp(context, 10));
-            row.setBackgroundResource(selectable(context));
-            UiIcons.onRow(row, icon, does);
-            row.setOnClickListener(v -> listener.onChosen(action));
-            into.addView(row);
+            int[] words = words(action.action);
+            String full = context.getString(action.label);
+            into.add(new PickPanel.Entry(context, words == null ? full : context.getString(words[0]),
+                    words == null ? "" : context.getString(words[1]), full,
+                    actionIcon(action.action), actionDoes(action.action), () -> listener.onChosen(action)));
         }
-        body.addView(line(context, 0));
-        return root;
-    }
-
-    private static void setOpen(String key, boolean open, Map<String, View> bodies, Map<String, TextView> chevrons) {
-        UiPageState.setOpen(key, open);
-        View inner = bodies.get(key);
-        TextView chevron = chevrons.get(key);
-        if (inner != null) {
-            inner.setVisibility(open ? View.VISIBLE : View.GONE);
+        if (!loose.isEmpty()) {
+            panel.addLoose(loose);
         }
-        if (chevron != null) {
-            chevron.setText(open ? "⌄" : "›");
+        for (int i = 0; i < groups.size(); i++) {
+            int category = groups.get(i).category;
+            panel.addGroup("act_" + category, context.getString(groups.get(i).label), categoryIcon(category),
+                    categoryDoes(category), contents.get(i));
         }
+        return panel;
     }
 
-    private static View line(Context context, int inset) {
-        return line(context, inset, inset);
-    }
-
-    private static View line(Context context, int start, int end) {
-        View v = new View(context);
-        boolean full = start == 0 && end == 0;
-        v.setBackgroundColor(full ? UiPills.divider()
-                : UiPills.blend(UiTheme.color(UiSlot.DIALOG_BG), UiTheme.color(UiSlot.ACCENT), 0.3f));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                Math.max(1, dp(context, full ? 1 : 0.5f)));
-        lp.setMarginStart(start);
-        lp.setMarginEnd(end);
-        v.setLayoutParams(lp);
-        return v;
-    }
-
-    private static int selectable(Context context) {
-        TypedValue tv = new TypedValue();
-        context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true);
-        return tv.resourceId;
-    }
-
-    private static int dp(Context context, float v) {
-        return UiPills.dp(context, v);
+    /** The short name and the description; null for an action nobody has named here. */
+    private static int[] words(int action) {
+        switch (action) {
+            case GlobalConfig.NOTHING:
+                return new int[]{R.string.pick_nothing, R.string.pick_nothing_d};
+            case GlobalConfig.LAUNCH_APP:
+                return new int[]{R.string.pick_launch_app, R.string.pick_launch_app_d};
+            case GlobalConfig.LAUNCH_SHORTCUT:
+                return new int[]{R.string.pick_launch_shortcut, R.string.pick_launch_shortcut_d};
+            case GlobalConfig.LAUNCH_ITEM:
+                return new int[]{R.string.pick_launch_item, R.string.pick_launch_item_d};
+            case GlobalConfig.SHOW_APP_SHORTCUTS:
+                return new int[]{R.string.pick_app_shortcuts, R.string.pick_app_shortcuts_d};
+            case GlobalConfig.APP_DRAWER:
+                return new int[]{R.string.pick_app_drawer, R.string.pick_app_drawer_d};
+            case GlobalConfig.SEARCH_APP:
+                return new int[]{R.string.pick_search_app, R.string.pick_search_app_d};
+            case GlobalConfig.RESTART:
+                return new int[]{R.string.pick_restart, R.string.pick_restart_d};
+            case GlobalConfig.GO_HOME:
+                return new int[]{R.string.pick_go_home, R.string.pick_go_home_d};
+            case GlobalConfig.GO_HOME_ZOOM_TO_ORIGIN:
+                return new int[]{R.string.pick_go_home_zoom, R.string.pick_go_home_zoom_d};
+            case GlobalConfig.GO_DESKTOP_POSITION:
+                return new int[]{R.string.pick_go_position, R.string.pick_go_position_d};
+            case GlobalConfig.PREVIOUS_DESKTOP:
+                return new int[]{R.string.pick_prev_desktop, R.string.pick_prev_desktop_d};
+            case GlobalConfig.NEXT_DESKTOP:
+                return new int[]{R.string.pick_next_desktop, R.string.pick_next_desktop_d};
+            case GlobalConfig.SELECT_DESKTOP_TO_GO_TO:
+                return new int[]{R.string.pick_ask_desktop, R.string.pick_ask_desktop_d};
+            case GlobalConfig.ZOOM_TO_ORIGIN:
+                return new int[]{R.string.pick_zoom_origin, R.string.pick_zoom_origin_d};
+            case GlobalConfig.ZOOM_FULL_SCALE:
+                return new int[]{R.string.pick_zoom_full, R.string.pick_zoom_full_d};
+            case GlobalConfig.SWITCH_FULL_SCALE_OR_ORIGIN:
+                return new int[]{R.string.pick_zoom_toggle, R.string.pick_zoom_toggle_d};
+            case GlobalConfig.BACK:
+                return new int[]{R.string.pick_back, R.string.pick_back_d};
+            case GlobalConfig.LAUNCHER_MENU:
+                return new int[]{R.string.pick_launcher_menu, R.string.pick_launcher_menu_d};
+            case GlobalConfig.ITEM_MENU:
+                return new int[]{R.string.pick_item_menu, R.string.pick_item_menu_d};
+            case GlobalConfig.CUSTOM_MENU:
+                return new int[]{R.string.pick_custom_menu, R.string.pick_custom_menu_d};
+            case GlobalConfig.USER_MENU:
+                return new int[]{R.string.pick_user_menu, R.string.pick_user_menu_d};
+            case GlobalConfig.SHOW_HIDE_STATUS_BAR:
+                return new int[]{R.string.pick_status_bar, R.string.pick_status_bar_d};
+            case GlobalConfig.SHOW_HIDE_APP_MENU_STATUS_BAR:
+                return new int[]{R.string.pick_menu_status_bar, R.string.pick_menu_status_bar_d};
+            case GlobalConfig.SHOW_NOTIFICATIONS:
+                return new int[]{R.string.pick_notifications, R.string.pick_notifications_d};
+            case GlobalConfig.OPEN_FOLDER:
+                return new int[]{R.string.pick_open_folder, R.string.pick_open_folder_d};
+            case GlobalConfig.CLOSE_TOPMOST_FOLDER:
+                return new int[]{R.string.pick_close_folder, R.string.pick_close_folder_d};
+            case GlobalConfig.CLOSE_ALL_FOLDERS:
+                return new int[]{R.string.pick_close_folders, R.string.pick_close_folders_d};
+            case GlobalConfig.EDIT_LAYOUT:
+                return new int[]{R.string.pick_edit_layout, R.string.pick_edit_layout_d};
+            case GlobalConfig.ADD_ITEM:
+                return new int[]{R.string.pick_add_item, R.string.pick_add_item_d};
+            case GlobalConfig.MOVE_ITEM:
+                return new int[]{R.string.pick_move_item, R.string.pick_move_item_d};
+            case GlobalConfig.CUSTOMIZE_ITEM:
+                return new int[]{R.string.pick_customize_item, R.string.pick_customize_item_d};
+            case GlobalConfig.CUSTOMIZE_DESKTOP:
+                return new int[]{R.string.pick_customize_desktop, R.string.pick_customize_desktop_d};
+            case GlobalConfig.CUSTOMIZE_LAUNCHER:
+                return new int[]{R.string.pick_customize_launcher, R.string.pick_customize_launcher_d};
+            case GlobalConfig.OPEN_HIERARCHY_SCREEN:
+                return new int[]{R.string.pick_hierarchy, R.string.pick_hierarchy_d};
+            case GlobalConfig.SELECT_WALLPAPER:
+                return new int[]{R.string.pick_wallpaper, R.string.pick_wallpaper_d};
+            case GlobalConfig.WALLPAPER_TAP:
+                return new int[]{R.string.pick_wallpaper_tap, R.string.pick_wallpaper_tap_d};
+            case GlobalConfig.WALLPAPER_SECONDARY_TAP:
+                return new int[]{R.string.pick_wallpaper_tap2, R.string.pick_wallpaper_tap2_d};
+            case GlobalConfig.SEARCH:
+                return new int[]{R.string.pick_search, R.string.pick_search_d};
+            case GlobalConfig.UNLOCK_SCREEN:
+                return new int[]{R.string.pick_unlock, R.string.pick_unlock_d};
+            case GlobalConfig.SHOW_FLOATING_DESKTOP:
+                return new int[]{R.string.pick_float_show, R.string.pick_float_show_d};
+            case GlobalConfig.HIDE_FLOATING_DESKTOP:
+                return new int[]{R.string.pick_float_hide, R.string.pick_float_hide_d};
+            case GlobalConfig.RUN_SCRIPT:
+                return new int[]{R.string.pick_run_script, R.string.pick_run_script_d};
+            case GlobalConfig.SET_VARIABLE:
+                return new int[]{R.string.pick_set_variable, R.string.pick_set_variable_d};
+            case JIYU_SHORTCUT:
+                return new int[]{R.string.pick_jiyu, R.string.pick_jiyu_d};
+            case JIYU_PASTE:
+                return new int[]{R.string.pick_paste_a, R.string.pick_paste_a_d};
+            case BACKUP_RESTORE:
+                return new int[]{R.string.pick_backup, R.string.pick_backup_d};
+            default:
+                return null;
+        }
     }
 
     // --- which icon, coloured by which role ---
@@ -261,6 +208,11 @@ public final class ActionChooser {
 
     private static UiIcons.Icon actionIcon(int action) {
         switch (action) {
+            case JIYU_SHORTCUT:
+            case JIYU_PASTE:
+                return UiIcons.Icon.JIYU;
+            case BACKUP_RESTORE:
+                return UiIcons.Icon.ARCHIVE;
             case GlobalConfig.LAUNCH_APP:
                 return UiIcons.Icon.APP;
             case GlobalConfig.LAUNCH_SHORTCUT:
@@ -305,7 +257,7 @@ public final class ActionChooser {
             case GlobalConfig.USER_MENU:
                 return UiIcons.Icon.STAR;
             case GlobalConfig.SHOW_NOTIFICATIONS:
-                return UiIcons.Icon.INFO;
+                return UiIcons.Icon.BELL;
             case GlobalConfig.OPEN_FOLDER:
                 return UiIcons.Icon.DIRECTORY;
             case GlobalConfig.CLOSE_TOPMOST_FOLDER:
@@ -372,6 +324,7 @@ public final class ActionChooser {
             case GlobalConfig.OPEN_FOLDER:
             case GlobalConfig.CUSTOMIZE_ITEM:
                 return UiIcons.Does.CONTACT;
+            case BACKUP_RESTORE:
             case GlobalConfig.MOVE_ITEM:
                 return UiIcons.Does.SHARE;
             // hides, closes, locks

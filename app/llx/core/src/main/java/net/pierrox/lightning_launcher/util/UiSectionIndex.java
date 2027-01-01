@@ -128,6 +128,7 @@ public final class UiSectionIndex {
             int x = 0, y = getPaddingTop(), rowH = 0;
             for (int i = 0; i < getChildCount(); i++) {
                 View ch = getChildAt(i);
+                if (ch.getVisibility() == GONE) continue;
                 ch.measure(MeasureSpec.makeMeasureSpec(Math.max(0, inner), MeasureSpec.AT_MOST),
                         MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
                 int cw = ch.getMeasuredWidth(), chh = ch.getMeasuredHeight();
@@ -148,6 +149,7 @@ public final class UiSectionIndex {
             int x = getPaddingLeft(), y = getPaddingTop(), rowH = 0;
             for (int i = 0; i < getChildCount(); i++) {
                 View ch = getChildAt(i);
+                if (ch.getVisibility() == GONE) continue;
                 int cw = ch.getMeasuredWidth(), chh = ch.getMeasuredHeight();
                 if (x > getPaddingLeft() && x + cw > getPaddingLeft() + inner) {
                     x = getPaddingLeft();

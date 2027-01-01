@@ -2826,8 +2826,8 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
                                 rowDoes = UiIcons.Does.CONTACT;
                                 break;
                             case 1:
-                                rowIcon = UiIcons.Icon.LINK;
-                                rowDoes = UiIcons.Does.CONNECT;
+                                rowIcon = UiIcons.Icon.JIYU;
+                                rowDoes = UiIcons.Does.VIEW;
                                 break;
                             case 3:
                                 rowIcon = UiIcons.Icon.PLAY;

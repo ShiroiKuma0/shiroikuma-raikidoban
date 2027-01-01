@@ -76,9 +76,9 @@ public final class MenuPills {
         put(R.id.mi_position, Icon.MOVE, Does.SHARE, true);
         put(R.id.mi_actions, Icon.PLAY, Does.CONNECT, true);
         put(R.id.mi_widget_options, Icon.SLIDERS, Does.VIEW, true);
-        put(R.id.mi_set_jiyu_widget_name, Icon.TEXT, Does.MESSAGE, true);
-        put(R.id.mi_reinit_jiyu_widgets, Icon.RESET, Does.CONNECT, true);
-        put(R.id.mi_capture_jiyu_binding, Icon.IMPORT, Does.SHARE, false);
+        put(R.id.mi_set_jiyu_widget_name, Icon.JIYU, Does.VIEW, true);
+        put(R.id.mi_reinit_jiyu_widgets, Icon.JIYU, Does.VIEW, true);
+        put(R.id.mi_capture_jiyu_binding, Icon.JIYU, Does.VIEW, false);
         put(R.id.mi_edit_icon, Icon.IMAGE, Does.MESSAGE, true);
         put(R.id.mi_save_icon, Icon.IMAGE, Does.SHARE, true);
         put(R.id.mi_edit_label, Icon.TEXT, Does.MESSAGE, true);

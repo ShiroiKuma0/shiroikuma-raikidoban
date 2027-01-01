@@ -32,30 +32,24 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.CheckedTextView;
-import android.widget.ImageView;
-import android.widget.ListView;
-import android.widget.TabHost;
-import android.widget.TextView;
 
-import net.pierrox.lightning_launcher.LLApp;
-import net.pierrox.lightning_launcher.LLAppPhone;
 import net.pierrox.lightning_launcher.activities.Dashboard;
 import net.pierrox.lightning_launcher.data.Utils;
-import net.pierrox.lightning_launcher.views.MyViewPager;
+import net.pierrox.lightning_launcher.util.UiIcons.Does;
+import net.pierrox.lightning_launcher.util.UiIcons.Icon;
 import net.pierrox.lightning_launcher_extreme.R;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-public class AddItemDialog extends AlertDialog implements View.OnClickListener, AdapterView.OnItemLongClickListener, AdapterView.OnItemClickListener {
+/**
+ * 白い熊: "Add an item", in the same {@link PickPanel} as "Select an action". The plugins are its last
+ * group; they used to be a tab of their own.
+ */
+public class AddItemDialog extends AlertDialog {
     public static final int AI_APP = 0;
     public static final int AI_SHORTCUT = 1;
     public static final int AI_TEXT = 3;
@@ -81,54 +75,51 @@ public class AddItemDialog extends AlertDialog implements View.OnClickListener, 
     // 通知履歴: the desktop icon that shows 白い熊 自由作業盤's notification count.
     public static final int AI_NOTIFICATION_COUNT = 21;
     private final AddItemDialogInterface mAddItemDialogInterface;
-    private final LayoutInflater mInflater;
+    private final PickPanel mPanel;
 
     public AddItemDialog(final Context context, boolean showPlugins, final AddItemDialogInterface addItemDialogInterface) {
         super(context);
 
         mAddItemDialogInterface = addItemDialogInterface;
+        final String[] labels = context.getResources().getStringArray(R.array.dialog_action_values);
 
-        String[] labels = context.getResources().getStringArray(R.array.dialog_action_values);
+        mPanel = new PickPanel(context, context.getString(R.string.pick_add_title));
+        mPanel.addLoose(Arrays.asList(
+                entry(AI_JIYU_PASTE, R.string.pick_paste_i, R.string.pick_paste_i_d, context.getString(R.string.ai_jiyu_paste), Icon.JIYU, Does.VIEW)));
 
-        mInflater = LayoutInflater.from(context);
-        final ViewGroup content = (ViewGroup) mInflater.inflate(R.layout.add_dialog, null);
-        final MyViewPager pager = content.findViewById(R.id.pager);
-        ViewGroup builtinsView = content.findViewById(R.id.builtins);
-        final ListView pluginsListView = content.findViewById(R.id.plugins);
-        final TabHost tabHost = content.findViewById(R.id.tab);
-        tabHost.setup();
-        tabHost.addTab(tabHost.newTabSpec("B").setIndicator(context.getString(R.string.ad_b)).setContent(R.id.empty));
-        tabHost.addTab(tabHost.newTabSpec("P").setIndicator(context.getString(R.string.ad_p)).setContent(R.id.empty));
-        tabHost.setOnTabChangedListener(new TabHost.OnTabChangeListener() {
-            @Override
-            public void onTabChanged(String tabId) {
-                pager.setCurrentItem("B".equals(tabId) ? 0 : 1);
-            }
-        });
-        pager.setOnPageChangeListener(new MyViewPager.OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-            }
+        mPanel.addGroup("add_s", context.getString(R.string.ac_s), Icon.APP, Does.CONNECT, Arrays.asList(
+                entry(AI_APP, R.string.pick_i_app, R.string.pick_i_app_d, labels[0], Icon.GRID, Does.CONNECT),
+                entry(AI_JIYU_SHORTCUT, R.string.pick_i_jiyu, R.string.pick_i_jiyu_d, context.getString(R.string.an_ls_jiyu), Icon.JIYU, Does.VIEW),
+                entry(AI_NOTIFICATION_COUNT, R.string.pick_i_count, R.string.pick_i_count_d, context.getString(R.string.ai_notification_count), Icon.JIYU, Does.VIEW),
+                entry(AI_SHORTCUT, R.string.pick_i_shortcut, R.string.pick_i_shortcut_d, labels[1], Icon.LINK, Does.CONNECT),
+                entry(AI_TEXT, R.string.pick_i_text, R.string.pick_i_text_d, context.getString(R.string.ai_t), Icon.TEXT, Does.MESSAGE),
+                entry(AI_ICON, R.string.pick_i_icon, R.string.pick_i_icon_d, context.getString(R.string.ai_i), Icon.IMAGE, Does.VIEW)));
 
-            @Override
-            public void onPageSelected(int position) {
-                tabHost.setCurrentTab(position);
-            }
+        mPanel.addGroup("add_c", context.getString(R.string.ac_c), Icon.DIRECTORY, Does.CONTACT, Arrays.asList(
+                entry(AI_FOLDER, R.string.pick_i_folder, R.string.pick_i_folder_d, labels[4], Icon.DIRECTORY, Does.CONTACT),
+                entry(AI_PANEL, R.string.pick_i_panel, R.string.pick_i_panel_d, context.getString(R.string.efolder), Icon.PANEL, Does.CONTACT),
+                entry(AI_SIDE_BAR, R.string.pick_i_sidebar, R.string.pick_i_sidebar_d, context.getString(R.string.ai_sb), Icon.SIDEBAR, Does.CONTACT)));
 
-            @Override
-            public void onPageScrollStateChanged(int state) {
-            }
-        });
+        mPanel.addGroup("add_d", context.getString(R.string.ac_d), Icon.WIDGET, Does.SHARE, Arrays.asList(
+                entry(AI_WIDGET, R.string.pick_i_widget, R.string.pick_i_widget_d, labels[2], Icon.WIDGET, Does.CONTACT),
+                entry(AI_BADGE, R.string.pick_i_badge, R.string.pick_i_badge_d, context.getString(R.string.ai_b), Icon.BADGE, Does.SHARE),
+                entry(AI_DYNAMIC_TEXT, R.string.pick_i_dynamic, R.string.pick_i_dynamic_d, context.getString(R.string.dtext), Icon.GAUGE, Does.MESSAGE)));
 
-        pluginsListView.setOnItemClickListener(this);
-        pluginsListView.setOnItemLongClickListener(this);
+        mPanel.addGroup("add_n", context.getString(R.string.ac_n), Icon.HOME, Does.MESSAGE, Arrays.asList(
+                entry(AI_BOOKMARK, R.string.pick_i_bookmark, R.string.pick_i_bookmark_d, context.getString(R.string.ai_bo), Icon.BOOKMARK, Does.MESSAGE),
+                entry(AI_STOP_POINT, R.string.pick_i_stop, R.string.pick_i_stop_d, labels[5], Icon.STOP, Does.BLOCK),
+                entry(AI_PAGE_INDICATOR, R.string.pick_i_pages, R.string.pick_i_pages_d, context.getString(R.string.pi), Icon.PAGES, Does.MESSAGE)));
 
-        setView(content);
+        mPanel.addGroup("add_m", context.getString(R.string.ac_m), Icon.STAR, Does.VIEW, Arrays.asList(
+                entry(AI_LIGHTNING_ACTION, R.string.pick_i_action, R.string.pick_i_action_d, context.getString(R.string.shortcut_actions), Icon.BOLT, Does.CONNECT),
+                entry(AI_DUMMY, R.string.pick_i_blank, R.string.pick_i_blank_d, context.getString(R.string.ai_d), Icon.BLANK, Does.VIEW),
+                entry(AI_UNLOCKER, R.string.pick_i_unlocker, R.string.pick_i_unlocker_d, context.getString(R.string.i_ul), Icon.UNLOCK, Does.BLOCK),
+                entry(AI_CUSTOM_VIEW, R.string.pick_i_custom, R.string.pick_i_custom_d, context.getString(R.string.cv), Icon.CODE, Does.VIEW)));
 
-        if (!showPlugins) {
-            tabHost.setVisibility(View.GONE);
-            pager.removeViewAt(1);
-        } else {
+        setView(mPanel);
+        setButton(BUTTON_NEGATIVE, context.getString(android.R.string.cancel), (OnClickListener) null);
+
+        if (showPlugins) {
             new AsyncTask<Void, Void, ArrayList<Plugin>>() {
                 @Override
                 protected ArrayList<Plugin> doInBackground(Void... params) {
@@ -147,51 +138,47 @@ public class AddItemDialog extends AlertDialog implements View.OnClickListener, 
                             return Utils.sItemNameCollator.compare(lhs.label, rhs.label);
                         }
                     });
-                    Intent intent = new Intent();
-                    intent.setComponent(new ComponentName(context, Dashboard.class));
-                    plugins.add(0, new Plugin(context.getString(R.string.ls_b), context.getResources().getDrawable(R.drawable.icon), intent));
                     return plugins;
                 }
 
                 @Override
                 protected void onPostExecute(ArrayList<Plugin> plugins) {
-                    pluginsListView.setAdapter(new PluginAdapter(context, plugins));
+                    addPlugins(context, plugins);
                 }
             }.execute((Void) null);
         }
+    }
 
-        ViewGroup cat;
+    // The last group: the installed plugins, held for their page in the store, and the way to more.
+    private void addPlugins(Context context, ArrayList<Plugin> plugins) {
+        ArrayList<PickPanel.Entry> entries = new ArrayList<>();
+        for (final Plugin plugin : plugins) {
+            entries.add(new PickPanel.Entry(plugin.label, plugin.intent.getComponent().getPackageName(), plugin.label, plugin.icon,
+                    () -> {
+                        mAddItemDialogInterface.onPluginClicked(plugin);
+                        dismiss();
+                    }).hold(() -> {
+                        mAddItemDialogInterface.onPluginLongClicked(plugin);
+                        dismiss();
+                    }));
+        }
+        Intent more = new Intent();
+        more.setComponent(new ComponentName(context, Dashboard.class));
+        final Plugin search = new Plugin(context.getString(R.string.ls_b), null, more);
+        entries.add(new PickPanel.Entry(context, context.getString(R.string.pick_p_more), context.getString(R.string.pick_p_more_d),
+                search.label, Icon.GLOBE, Does.CONTACT, () -> {
+                    mAddItemDialogInterface.onPluginClicked(search);
+                    dismiss();
+                }));
+        mPanel.addGroup("add_p", context.getString(R.string.ad_p), Icon.PLUG, Does.CONNECT, entries);
+    }
 
-        cat = addDialogAddCategory(builtinsView, R.string.ac_s);
-        addDialogAddItem(cat, context.getString(R.string.ai_jiyu_paste), "$", AI_JIYU_PASTE);
-        addDialogAddItem(cat, labels[0], "h", AI_APP);
-        addDialogAddItem(cat, context.getString(R.string.an_ls_jiyu), "e", AI_JIYU_SHORTCUT);
-        addDialogAddItem(cat, context.getString(R.string.ai_notification_count), "e", AI_NOTIFICATION_COUNT);
-        addDialogAddItem(cat, labels[1], "e", AI_SHORTCUT);
-        addDialogAddItem(cat, context.getString(R.string.ai_t), "k", AI_TEXT);
-        addDialogAddItem(cat, context.getString(R.string.ai_i), "X", AI_ICON);
-
-        cat = addDialogAddCategory(builtinsView, R.string.ac_c);
-        addDialogAddItem(cat, labels[4], "f", AI_FOLDER);
-        addDialogAddItem(cat, context.getString(R.string.efolder), "i", AI_PANEL);
-        addDialogAddItem(cat, context.getString(R.string.ai_sb), "j", AI_SIDE_BAR);
-
-        cat = addDialogAddCategory(builtinsView, R.string.ac_d);
-        addDialogAddItem(cat, labels[2], "N", AI_WIDGET);
-        addDialogAddItem(cat, context.getString(R.string.ai_b), "g", AI_BADGE);
-        addDialogAddItem(cat, context.getString(R.string.dtext), "l", AI_DYNAMIC_TEXT);
-
-        cat = addDialogAddCategory(builtinsView, R.string.ac_n);
-        addDialogAddItem(cat, context.getString(R.string.ai_bo), "m", AI_BOOKMARK);
-        addDialogAddItem(cat, labels[5], "c", AI_STOP_POINT);
-        addDialogAddItem(cat, context.getString(R.string.pi), "d", AI_PAGE_INDICATOR);
-
-        cat = addDialogAddCategory(builtinsView, R.string.ac_m);
-        addDialogAddItem(cat, context.getString(R.string.shortcut_actions), "o", AI_LIGHTNING_ACTION);
-        addDialogAddItem(cat, context.getString(R.string.ai_d), "n", AI_DUMMY);
-        addDialogAddItem(cat, context.getString(R.string.i_ul), "b", AI_UNLOCKER);
-        addDialogAddItem(cat, context.getString(R.string.cv), "1", AI_CUSTOM_VIEW);
-
+    private PickPanel.Entry entry(final int id, int name, int note, String fullName, Icon icon, Does does) {
+        Context c = getContext();
+        return new PickPanel.Entry(c, c.getString(name), c.getString(note), fullName, icon, does, () -> {
+            mAddItemDialogInterface.onBuiltinItemClicked(id);
+            dismiss();
+        }).enabled(mAddItemDialogInterface.isDialogAddItemEnabled(id));
     }
 
     @Override
@@ -199,46 +186,6 @@ public class AddItemDialog extends AlertDialog implements View.OnClickListener, 
         super.onStart();
         // 「白い熊 雷起動盤 UI」: give the picker the same yellow chrome border as the themed dialogs.
         UiDialogStyler.style(this);
-    }
-
-    @Override
-    public void onClick(View v) {
-        int id = (int) v.getTag();
-        mAddItemDialogInterface.onBuiltinItemClicked(id);
-        dismiss();
-    }
-
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        mAddItemDialogInterface.onPluginClicked((Plugin) parent.getItemAtPosition(position));
-        dismiss();
-    }
-
-    @Override
-    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-        mAddItemDialogInterface.onPluginLongClicked((Plugin) parent.getItemAtPosition(position));
-        dismiss();
-        return true;
-    }
-
-    private ViewGroup addDialogAddCategory(ViewGroup root, int title) {
-        View cat = mInflater.inflate(R.layout.add_dialog_cat, root, false);
-        ((TextView) cat.findViewById(R.id.title)).setText(title);
-        root.addView(cat);
-        return cat.findViewById(R.id.content);
-    }
-
-    private void addDialogAddItem(ViewGroup root, String label, String icon, int id) {
-        View item = mInflater.inflate(R.layout.add_dialog_item, root, false);
-        TextView i = item.findViewById(R.id.icon);
-        i.setText(icon);
-        LLAppPhone app = (LLAppPhone) LLApp.get();
-        i.setTypeface(app.getIconsTypeface());
-        ((TextView) item.findViewById(R.id.label)).setText(label);
-        item.setOnClickListener(this);
-        item.setTag(id);
-        Utils.setEnabledStateOnViews(item, mAddItemDialogInterface.isDialogAddItemEnabled(id));
-        root.addView(item);
     }
 
     public interface AddItemDialogInterface {
@@ -260,31 +207,6 @@ public class AddItemDialog extends AlertDialog implements View.OnClickListener, 
             this.label = label;
             this.icon = icon;
             this.intent = intent;
-        }
-    }
-
-    private static class PluginAdapter extends ArrayAdapter<Plugin> {
-        private final LayoutInflater mLayoutInflater;
-
-        public PluginAdapter(Context context, List<Plugin> objects) {
-            super(context, 0, objects);
-            mLayoutInflater = LayoutInflater.from(context);
-        }
-
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
-            if (convertView == null) {
-                convertView = mLayoutInflater.inflate(R.layout.two_lines_list_item, null);
-            }
-
-            Plugin plugin = getItem(position);
-
-            CheckedTextView line1 = convertView.findViewById(android.R.id.text1);
-            line1.setText(plugin.label);
-            convertView.findViewById(android.R.id.text2).setVisibility(View.GONE);
-            ((ImageView) convertView.findViewById(android.R.id.icon)).setImageDrawable(plugin.icon);
-
-            return convertView;
         }
     }
 }

@@ -70,7 +70,6 @@ import net.pierrox.lightning_launcher.util.JiyuPaste;
 import net.pierrox.lightning_launcher.util.ThemedShortcutPicker;
 import net.pierrox.lightning_launcher.util.ActionChooser;
 import net.pierrox.lightning_launcher.util.UiDialogStyler;
-import net.pierrox.lightning_launcher.util.UiIcons;
 import net.pierrox.lightning_launcher_extreme.R;
 
 import org.json.JSONException;
@@ -100,9 +99,9 @@ public class EventActionSetup extends ResourceWrapperActivity implements Adapter
     // each resolves to a normal LAUNCH_SHORTCUT (jiyusagyoban's creator directly / a fixed Backup-restore
     // intent), so execution and display reuse the existing shortcut path. Negative to never collide with
     // a real GlobalConfig.* code.
-    private static final int PSEUDO_JIYU_SHORTCUT = -1001;
-    private static final int PSEUDO_BACKUP_RESTORE = -1002;
-    private static final int PSEUDO_JIYU_PASTE = -1003;
+    private static final int PSEUDO_JIYU_SHORTCUT = ActionChooser.JIYU_SHORTCUT;
+    private static final int PSEUDO_BACKUP_RESTORE = ActionChooser.BACKUP_RESTORE;
+    private static final int PSEUDO_JIYU_PASTE = ActionChooser.JIYU_PASTE;
     private static final Action JIYU_PASTE_ACTION =
             new Action(PSEUDO_JIYU_PASTE, R.string.ai_jiyu_paste, Action.CAT_LAUNCH_AND_APPS, 0, 0);
     private static final Action JIYU_SHORTCUT_ACTION =
@@ -372,7 +371,6 @@ public class EventActionSetup extends ResourceWrapperActivity implements Adapter
 
     private void addAction() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle(R.string.br_a);
         ArrayList<Action> actions = new ArrayList<>();
         for (Action action : mActions.getActions()) {
             if (action.action != GlobalConfig.UNSET) {
@@ -390,14 +388,9 @@ public class EventActionSetup extends ResourceWrapperActivity implements Adapter
         }
         insertAction(actions, GlobalConfig.CUSTOMIZE_LAUNCHER, BACKUP_RESTORE_ACTION, 1);
 
-        java.util.HashMap<Integer, Object[]> extra = new java.util.HashMap<>();
-        extra.put(PSEUDO_JIYU_SHORTCUT, new Object[]{UiIcons.Icon.SPARK, UiIcons.Does.CONNECT});
-        extra.put(PSEUDO_JIYU_PASTE, new Object[]{UiIcons.Icon.COPY, UiIcons.Does.SHARE});
-        extra.put(PSEUDO_BACKUP_RESTORE, new Object[]{UiIcons.Icon.ARCHIVE, UiIcons.Does.SHARE});
-
         final AlertDialog[] dialog = new AlertDialog[1];
         // 白い熊: folding groups under a chip index (ActionChooser), not one long flat list
-        builder.setView(ActionChooser.build(this, actions, extra, new ActionChooser.Listener() {
+        builder.setView(ActionChooser.build(this, actions, new ActionChooser.Listener() {
             @Override
             public void onChosen(Action action) {
                 dialog[0].dismiss();
@@ -505,7 +498,7 @@ public class EventActionSetup extends ResourceWrapperActivity implements Adapter
         builder.setTitle(R.string.ai_jiyu_paste);
         ArrayList<UiDialogStyler.Action> pasteRows = new ArrayList<>();
         for (String name : names) {
-            pasteRows.add(new UiDialogStyler.Action(name, net.pierrox.lightning_launcher.util.UiIcons.Icon.LINK,
+            pasteRows.add(new UiDialogStyler.Action(name, net.pierrox.lightning_launcher.util.UiIcons.Icon.JIYU,
                     net.pierrox.lightning_launcher.util.UiIcons.Does.CONNECT, false));
         }
         builder.setAdapter(UiDialogStyler.actionAdapter(this, pasteRows), new DialogInterface.OnClickListener() {
