@@ -137,7 +137,7 @@
             android:theme="@style/AppLightNoActionBarWallpaper"
             android:excludeFromRecents="true"
             android:windowSoftInputMode="adjustNothing"
-            android:configChanges="keyboardHidden|orientation|screenSize|mcc|mnc"
+            android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|mcc|mnc"
             android:exported="true">
 
             <intent-filter>
@@ -299,7 +299,7 @@
             android:configChanges="keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
 
         <activity android:name="net.pierrox.lightning_launcher.activities.EventActionSetup"
-                  android:configChanges="keyboardHidden|orientation|screenSize"/>
+                  android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"/>
 
         <activity-alias
             android:exported="true"
