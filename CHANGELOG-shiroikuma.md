@@ -10,10 +10,24 @@ accumulated up to that point.
 
 ---
 
-## Unreleased
+## 14.6.0+001 — 2027-01-01
 
 ### 白い熊 雷起動盤
 
+- **“Select an action” and “Add an item” are one dialog now, in one new look.** Every group is a frame in
+  its own colour with the heading set into its edge; a tap on the heading folds it to one line, and that is
+  remembered. Every entry has a larger icon, a short name and one line that says what it does, in English,
+  Japanese and Czech. Thin lines in the frame's colour part the entries: two columns on the unfolded
+  phone, one on the folded. A chip for every group jumps to it, and the magnifier searches names, full names
+  and descriptions. The plugins are the last group of “Add an item” instead of a tab.
+- **白い熊 自由作業盤's own sign, in yellow,** stands at everything that concerns its tasks: in both
+  dialogs, in the item menus, at 「貼り付け」 and in the “app not installed” dialog.
+- **Folding or unfolding the phone closes nothing** in the app drawer and while an action is being
+  chosen: the dialog stays and lays itself out anew.
+- **The rest of the Japanese translation.** 14.5.1+001 called it complete, which was wrong: about 80 strings
+  and several lists of choices were still English, among them the page indicator, the custom view and the
+  side bar. In Czech the launch animations are translated.
+- Screen readers say “Colour 3” or “Icon 5” at the swatches and icon tiles, no longer a code.
 - **One file dialog of our own for saving, opening and choosing a directory.** It takes the place of
   Android's picker, of 白い熊 書類管理 and of the launcher's own file lists: exporting and importing, the
   backup directory, loading a backup or template, 「アイコンを保存…」, fonts for the interface and for

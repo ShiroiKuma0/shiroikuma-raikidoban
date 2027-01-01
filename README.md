@@ -10,7 +10,7 @@ A fork of [Lightning Launcher](https://github.com/pierrehebert/LightningLauncher
 
 Installs **side-by-side** with the original Lightning Launcher (package `shiroikuma.raikidoban`).
 
-**📥 Latest release: [`14.5.1+001`](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases) · [changelog »](CHANGELOG-shiroikuma.md)
+**📥 Latest release: [`14.6.0+001`](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-raikidoban/releases) · [changelog »](CHANGELOG-shiroikuma.md)
 
 *(雷起動盤 — “raikidōban”, the “lightning launch board”.)*
 
@@ -78,7 +78,9 @@ A second, **identified** door lets [応用管理](https://github.com/ShiroiKuma0
 
 ## 🧰 Themed pickers & dialogs
 
-Black-and-yellow replacements for the framework choosers: the shortcut-app picker, the “Select action” chooser, a redesigned **“app not installed”** dialog (re-point the icon, or jump to F-Droid / Aurora Store), a colour picker with recent-colour swatches, and a fully configurable geometry box with a live preview.
+**“Select an action” and “Add an item” share one dialog**: every group a folding frame in its own colour, every entry a large icon, a short name and a line that says what it does, a chip index and a search over it all — two columns unfolded, one folded.
+
+Around it, black-and-yellow replacements for the framework choosers: the shortcut-app picker, a redesigned **“app not installed”** dialog (re-point the icon, or jump to F-Droid / Aurora Store), a colour picker with recent-colour swatches, and a fully configurable geometry box with a live preview.
 
 ---
 
