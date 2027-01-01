@@ -87,8 +87,36 @@ public enum UiSlot {
     FILTER_BASE("llui_filter_base", UiGroup.FILTERS, R.string.llui_filter_base, false, false, "llui_accent", 0),
     FILTER_VISIBLE("llui_filter_visible", UiGroup.FILTERS, R.string.llui_filter_visible, false, false, null, 0xFF00C060),
     FILTER_HIDDEN("llui_filter_hidden", UiGroup.FILTERS, R.string.llui_filter_hidden, false, false, null, 0xFF2979FF),
+    FILTER_VIOLET("llui_filter_violet", UiGroup.FILTERS, R.string.llui_filter_violet, false, false, null, 0xFFB070FF),
     FILTER_BADGE("llui_filter_badge", UiGroup.FILTERS, R.string.llui_filter_badge, false, false, "llui_accent", 0),
     FILTER_PANEL_BORDER("llui_filter_panel_border", UiGroup.FILTERS, R.string.llui_filter_panel_border, false, false, "llui_accent", 0),
+
+    // --- The file dialog and the share dialog (package shiroikuma.raikidoban of the app). Each takes the
+    // colour of the role named last until it is set; STAND_BACK, ROW_LINE and TILE are mixed into the
+    // dialog ground (see UiTheme.defaultColor). ---
+    FD_SAVE("llui_fd_save", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_save, R.string.rkd_ui_n_fd_save, "llui_icon_share"),
+    FD_DIRECTORY("llui_fd_directory", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_directory, R.string.rkd_ui_n_fd_directory, "llui_icon_message"),
+    FD_OPEN("llui_fd_open", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_open, R.string.rkd_ui_n_fd_open, "llui_icon_contact"),
+    FD_NAME("llui_fd_name", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_name, R.string.rkd_ui_n_fd_name, "llui_icon_contact"),
+    FD_TOOL("llui_fd_tool", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_tool, R.string.rkd_ui_n_fd_tool, "llui_accent"),
+    FD_STAND_BACK("llui_fd_stand_back", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_stand_back, R.string.rkd_ui_n_fd_stand_back, "llui_dialog_text"),
+    FD_MARK("llui_fd_mark", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_mark, R.string.rkd_ui_n_fd_mark, "llui_accent"),
+    FD_ROW_LINE("llui_fd_row_line", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_row_line, R.string.rkd_ui_n_fd_row_line, "llui_accent"),
+    FD_GRIP("llui_fd_grip", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_grip, R.string.rkd_ui_n_fd_grip, "llui_accent"),
+    FD_TAGS("llui_fd_tags", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_tags, R.string.rkd_ui_n_fd_tags, "llui_icon_contact"),
+    FD_SIGN_NAME("llui_fd_sign_name", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_sign_name, R.string.rkd_ui_n_fd_sign_name, "llui_icon_block"),
+    FD_SIGN_REGEX("llui_fd_sign_regex", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_sign_regex, R.string.rkd_ui_n_fd_sign_regex, "llui_icon_share"),
+    FD_HELP("llui_fd_help", UiGroup.FILE_DIALOG, R.string.rkd_ui_c_fd_help, R.string.rkd_ui_n_fd_help, "llui_icon_message"),
+
+    SH_FRAME("llui_sh_frame", UiGroup.SHARE, R.string.rkd_ui_c_sh_frame, R.string.rkd_ui_n_sh_frame, "llui_menu_border"),
+    SH_NAME("llui_sh_name", UiGroup.SHARE, R.string.rkd_ui_c_sh_name, R.string.rkd_ui_n_sh_name, "llui_menu_text"),
+    SH_ADD("llui_sh_add", UiGroup.SHARE, R.string.rkd_ui_c_sh_add, R.string.rkd_ui_n_sh_add, "llui_icon_share"),
+    SH_COUNT("llui_sh_count", UiGroup.SHARE, R.string.rkd_ui_c_sh_count, R.string.rkd_ui_n_sh_count, "llui_note"),
+    SH_COUNT_GROUND("llui_sh_count_ground", UiGroup.SHARE, R.string.rkd_ui_c_sh_count_ground, R.string.rkd_ui_n_sh_count_ground, "llui_dialog_bg"),
+    SH_GRIP("llui_sh_grip", UiGroup.SHARE, R.string.rkd_ui_c_sh_grip, R.string.rkd_ui_n_sh_grip, "llui_accent"),
+    SH_TILE("llui_sh_tile", UiGroup.SHARE, R.string.rkd_ui_c_sh_tile, R.string.rkd_ui_n_sh_tile, "llui_accent"),
+    SH_CHOSEN("llui_sh_chosen", UiGroup.SHARE, R.string.rkd_ui_c_sh_chosen, R.string.rkd_ui_n_sh_chosen, "llui_accent"),
+    SH_CAUTION("llui_sh_caution", UiGroup.SHARE, R.string.rkd_ui_c_sh_caution, R.string.rkd_ui_n_sh_caution, "llui_icon_share"),
 
     // --- Geometry box (the in-editor resize / reposition / re-layer panel). Split per region:
     // the panel, the top value tiles, the +/- cross, and the bottom layer-ordering buttons. Each
@@ -109,6 +137,8 @@ public enum UiSlot {
     public final String key;
     public final UiGroup group;
     public final int labelRes;
+    /** What the colour is for, in a line under its name on the UI page; 0 for none. */
+    public final int noteRes;
     public final boolean isFoundation;
     /** True for concrete text elements: family / weight / size are configurable. */
     public final boolean hasFont;
@@ -117,8 +147,19 @@ public enum UiSlot {
     /** Literal default colour for foundation slots (ignored for group slots, which inherit). */
     public final int defaultColor;
 
+    /** A colour with a note, which takes another role's colour until it is set. */
+    UiSlot(String key, UiGroup group, int labelRes, int noteRes, String parentKey) {
+        this(key, group, labelRes, noteRes, false, false, parentKey, 0);
+    }
+
     UiSlot(String key, UiGroup group, int labelRes, boolean isFoundation, boolean hasFont,
            String parentKey, int defaultColor) {
+        this(key, group, labelRes, 0, isFoundation, hasFont, parentKey, defaultColor);
+    }
+
+    UiSlot(String key, UiGroup group, int labelRes, int noteRes, boolean isFoundation, boolean hasFont,
+           String parentKey, int defaultColor) {
+        this.noteRes = noteRes;
         this.key = key;
         this.group = group;
         this.labelRes = labelRes;

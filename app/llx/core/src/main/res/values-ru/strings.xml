@@ -1473,5 +1473,4 @@ Support the developer and help making 白い熊 雷起動盤 the best launcher e
     <string name="icon_save_done">Значок сохранён: %1$s</string>
     <string name="icon_save_failed">Не удалось сохранить значок.</string>
     <string name="icon_save_none">У этого элемента нет значка для сохранения.</string>
-    <string name="icon_save_no_picker">Приложение 白い熊 書類管理 не установлено.</string>
 </resources>

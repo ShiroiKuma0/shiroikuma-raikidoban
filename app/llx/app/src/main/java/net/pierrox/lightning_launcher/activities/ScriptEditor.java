@@ -912,7 +912,7 @@ public class ScriptEditor extends ResourceWrapperActivity implements View.OnClic
                 send.setAction(Intent.ACTION_SEND);
                 send.putExtra(Intent.EXTRA_TEXT, mScript.getSourceText());
                 send.setType("text/plain");
-                startActivity(Intent.createChooser(send, null));
+                shiroikuma.raikidoban.RkShare.start(this, send);
                 break;
 
             case R.id.sc_edit_name:

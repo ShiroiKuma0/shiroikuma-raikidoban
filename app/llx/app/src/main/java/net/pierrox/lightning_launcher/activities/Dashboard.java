@@ -24,6 +24,8 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.activities;
 
+import shiroikuma.raikidoban.RkFileDialog;
+import android.app.KeyguardManager;
 import net.pierrox.lightning_launcher.util.HomeScreen;
 import android.Manifest;
 import android.annotation.TargetApi;
@@ -282,7 +284,6 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
     private static final int REQUEST_REPAIR_EA_PICK_SHORTCUT = 9106;
     // 「貼り付け」 in the add dialog: one jiyusagyoban CREATE_SHORTCUT round-trip per pasted task name.
     private static final int REQUEST_JIYU_PASTE = 9107;
-    private static final int REQUEST_SAVE_ICON = 9108;
     private static final String BROADCAST_ACTION_DISPLAY_PAGE = LLApp.LL_PKG_NAME + ".ACTION_DISPLAY_PAGE";
     private static final String BROADCAST_ACTION_RELOAD = LLApp.LLX_PKG_NAME + ".ACTION_RELOAD";
     private static final int BUBBLE_MODE_NONE = 0;
@@ -733,6 +734,11 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
     public void onDestroy() {
         super.onDestroy();
 
+        mHandler.removeCallbacks(mAskFilesAccess);
+        if (mFilesAccessDialog != null) {
+            mFilesAccessDialog.dismiss();
+        }
+
         if (mEditMode) {
             leaveEditMode();
         }
@@ -1060,6 +1066,12 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         mScreen.setHasWindowFocus(hasFocus);
+
+        // the focus is here only when no dialog, permission request or lock screen is in front
+        mHandler.removeCallbacks(mAskFilesAccess);
+        if (hasFocus) {
+            maybeAskFilesAccess();
+        }
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -1116,10 +1128,6 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
                 mNotValidEventAction = null;
                 mNotValidEventActionItem = null;
             }
-            return;
-        }
-        if (requestCode == REQUEST_SAVE_ICON) {
-            net.pierrox.lightning_launcher.util.IconSaver.onPicked(this, resultCode, data);
             return;
         }
         if (requestCode == REQUEST_JIYU_PASTE) {
@@ -1895,7 +1903,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
                 break;
 
             case R.id.mi_save_icon:
-                net.pierrox.lightning_launcher.util.IconSaver.pick(this, (Shortcut) targetItem, REQUEST_SAVE_ICON);
+                net.pierrox.lightning_launcher.util.IconSaver.pick(this, (Shortcut) targetItem);
                 break;
 
             case R.id.mi_edit_label:
@@ -5147,6 +5155,51 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
         LLApp.get().getAppEngine().saveData();
     }
 
+    /** Whether the All files access was asked for since this process started. */
+    private static boolean sFilesAccessAsked;
+    private AlertDialog mFilesAccessDialog;
+    private final Runnable mAskFilesAccess = this::askFilesAccess;
+
+    /** Once per start of the process, where the home screen first shows; see {@link RkFileDialog}. */
+    private void maybeAskFilesAccess() {
+        if (getClass() == Dashboard.class && !sFilesAccessAsked) {
+            // a dialog opened at the same time takes the focus first, and this one comes after it
+            mHandler.removeCallbacks(mAskFilesAccess);
+            mHandler.postDelayed(mAskFilesAccess, 300);
+        }
+    }
+
+    private void askFilesAccess() {
+        if (sFilesAccessAsked || mSetupInProgress || isFinishing() || !hasWindowFocus()
+                || (mFilesAccessDialog != null && mFilesAccessDialog.isShowing())) {
+            return;
+        }
+        String action = getIntent().getAction();
+        if (LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT.equals(action) || LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET.equals(action)) {
+            return; // another app has asked for something; the next plain start of the home screen asks
+        }
+        KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        if (keyguard != null && keyguard.isKeyguardLocked()) {
+            return;
+        }
+        if (RkFileDialog.hasAccess(this)) {
+            sFilesAccessAsked = true;
+            return;
+        }
+        mFilesAccessDialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.rkd_access_ask)
+                .setMessage(R.string.rkd_access_why)
+                .setPositiveButton(R.string.rkd_access_grant, (d, which) -> {
+                    sFilesAccessAsked = true;
+                    RkFileDialog.requestAccess(this);
+                })
+                .setNegativeButton(R.string.rkd_access_later, (d, which) -> sFilesAccessAsked = true)
+                .setOnCancelListener(d -> sFilesAccessAsked = true)
+                .create();
+        UiDialogStyler.styleOnShow(mFilesAccessDialog);
+        mFilesAccessDialog.show();
+    }
+
     /** Once per launch, if any jiyusagyoban widget with a stored binding (name or pull-source template)
      * has a dead appWidgetId (the post-restore / post-crash state), offer a one-tap reinitialization. */
     private void maybeOfferJiyuReinit() {
@@ -7017,6 +7070,7 @@ public class Dashboard extends ResourceWrapperActivity implements OnLongClickLis
         Flash.show(Dashboard.this, success ? R.string.init_ok : R.string.init_ko, Toast.LENGTH_LONG);
         mScreen.getDesktopView().findViewById(R.id.setup_progress).setVisibility(View.GONE);
         setPagerPage(mGlobalConfig.homeScreen, Screen.PAGE_DIRECTION_HINT_AUTO);
+        maybeAskFilesAccess();
 
         if (!was_import) {
             mHandler.postDelayed(new Runnable() {

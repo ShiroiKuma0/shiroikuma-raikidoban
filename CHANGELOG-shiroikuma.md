@@ -10,6 +10,35 @@ accumulated up to that point.
 
 ---
 
+## Unreleased
+
+### 白い熊 雷起動盤
+
+- **One file dialog of our own for saving, opening and choosing a directory.** It takes the place of
+  Android's picker, of 白い熊 書類管理 and of the launcher's own file lists: exporting and importing, the
+  backup directory, loading a backup or template, 「アイコンを保存…」, fonts for the interface and for
+  labels, and pictures in the image picker. Five looks of the list, four orders, hidden files, a menu
+  of storages and of the directories used last, a path to type, and a search in the open directory and
+  everything below it: by name, by tags (“name -- tags”, with codes and years) or by regular
+  expression, with the house filters above the results.
+- **All files access.** The dialog needs it. When the launcher starts without it, the home screen asks for
+  it, once per start; a row on the 「白い熊 雷起動盤 UI」 page, section “File dialog”, grants it too. The
+  same section sets the tag list. Without the access Android's picker answers as
+  before. A directory chosen earlier keeps working either way.
+- **A share dialog of our own, never the system's sheet**, for backups and scripts. Every app is a
+  pill with its icon; held and moved it changes its place, held and let go it opens a menu. Direct
+  targets inside sister apps can be added as pills of their own. An editor changes a pill's name, icon
+  (a glyph, any app's icon, any picture) and colour. Order and edits travel in the export.
+- **The colour picker of the UI page has sliders** for red, green, blue and opacity, a preview and the
+  last colours; every movement shows on the row behind it, and Cancel puts the old colour back.
+- **New colour roles** on the UI page: sections “File dialog” and “Share dialog”, each colour with a
+  note saying what it is for.
+- The image picker no longer has the source “File”; the button for a picture file opens the file dialog.
+- An imported backup that already lies in the backup directory is loaded from there. It used to be
+  copied onto itself, which would have destroyed it.
+
+---
+
 ## 14.5.1+001 — 2026-12-30
 
 ### 白い熊 雷起動盤

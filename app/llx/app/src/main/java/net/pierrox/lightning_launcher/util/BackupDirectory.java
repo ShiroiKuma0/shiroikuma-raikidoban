@@ -99,7 +99,7 @@ public final class BackupDirectory {
         if (uri == null) {
             return null;
         }
-        DocumentFile dir = DocumentFile.fromTreeUri(context, uri);
+        DocumentFile dir = SafDirectory.open(context, uri);
         if (dir == null || !dir.isDirectory() || !dir.canWrite()) {
             return null;
         }
@@ -121,6 +121,6 @@ public final class BackupDirectory {
         if (existing != null && existing.isFile()) {
             existing.delete();
         }
-        return dir.createFile(MIME_TYPE, name);
+        return SafDirectory.createFile(dir, MIME_TYPE, name);
     }
 }

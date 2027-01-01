@@ -1485,7 +1485,6 @@ Oprávnění:
     <string name="icon_save_done">Ikona uložena: %1$s</string>
     <string name="icon_save_failed">Ikonu se nepodařilo uložit.</string>
     <string name="icon_save_none">Tato položka nemá ikonu, kterou by šlo uložit.</string>
-    <string name="icon_save_no_picker">Aplikace 白い熊 書類管理 není nainstalována.</string>
     <string name="jiyu_reinit_none">Nejsou zde žádné pojmenované widgety 自由作業盤 k opětovné inicializaci.</string>
     <string name="jiyu_reinit_result">Opětovná inicializace 自由作業盤: v pořádku %1$d / selhalo %2$d</string>
     <string name="jiyu_reinit_offer_title">Znovu inicializovat widgety 自由作業盤?</string>

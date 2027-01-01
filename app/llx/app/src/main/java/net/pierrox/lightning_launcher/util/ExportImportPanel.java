@@ -342,7 +342,7 @@ public class ExportImportPanel {
             String path;
             long bytes;
             try {
-                DocumentFile doc = dir.createFile("application/zip", name);
+                DocumentFile doc = SafDirectory.createFile(dir, "application/zip", name);
                 if (doc == null) {
                     throw new Exception("cannot create " + name);
                 }

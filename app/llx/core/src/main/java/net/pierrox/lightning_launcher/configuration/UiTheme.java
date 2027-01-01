@@ -10,6 +10,8 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.TextView;
 
+import net.pierrox.lightning_launcher.util.UiPills;
+
 /**
  * Resolves a {@link UiSlot} to its effective colour / typeface / size and applies it at render time.
  *
@@ -48,6 +50,12 @@ public final class UiTheme {
         int base = parent != null ? color(parent) : slot.defaultColor;
         if (slot == UiSlot.PREF_SUMMARY) {
             base = adjustAlpha(base, 0.6f);
+        } else if (slot == UiSlot.FD_STAND_BACK) {
+            base = UiPills.blend(color(UiSlot.DIALOG_BG), base, 0.5f);
+        } else if (slot == UiSlot.FD_ROW_LINE) {
+            base = UiPills.blend(color(UiSlot.DIALOG_BG), base, 0.3f);
+        } else if (slot == UiSlot.SH_TILE) {
+            base = UiPills.blend(color(UiSlot.DIALOG_BG), base, 0.7f);
         }
         return base;
     }

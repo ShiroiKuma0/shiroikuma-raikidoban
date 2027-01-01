@@ -44,7 +44,6 @@ import android.util.TypedValue;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -73,6 +72,8 @@ import net.pierrox.lightning_launcher.data.Item;
 import net.pierrox.lightning_launcher.data.Page;
 import net.pierrox.lightning_launcher.data.RkbExport;
 import net.pierrox.lightning_launcher.util.BackupDirectory;
+import shiroikuma.raikidoban.RkFileDialog;
+import shiroikuma.raikidoban.RkShare;
 import net.pierrox.lightning_launcher.util.Flash;
 import net.pierrox.lightning_launcher.util.ThemedProgressDialog;
 import net.pierrox.lightning_launcher.util.UiDialogStyler;
@@ -80,6 +81,7 @@ import net.pierrox.lightning_launcher_extreme.R;
 
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -99,9 +101,6 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
     private static final int DIALOG_CONFIRM_DELETE = 6;
 
     private static final int REQUEST_SELECT_PAGES_FOR_EXPORT = 1;
-    private static final int REQUEST_SELECT_FILE_TO_IMPORT = 2;
-    private static final int REQUEST_SELECT_FILE_TO_LOAD = 3;
-    private static final int REQUEST_PICK_DIRECTORY = 4;
 
     private static final int MENU_PICK_DIRECTORY = 100;
 
@@ -110,7 +109,7 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
     private static final int MODE_TEMPLATE = 1;
     private static final int MODE_RENAME = 2;
 
-    // value of mPendingExport when no export is waiting for a directory to be picked
+    // what pickDirectory is told when no export is waiting for a directory to be picked
     private static final int PENDING_NONE = -1;
 
     private ListView mListView;
@@ -121,7 +120,6 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
     private final ArrayList<DocumentFile> mArchives = new ArrayList<>();
 
     private int mNameDialogMode = MODE_BACKUP;
-    private int mPendingExport = PENDING_NONE;
     private String mPendingExportName;
 
     // currently selected archive in the directory (long press / tap / rename / delete target)
@@ -619,18 +617,16 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
     }
 
     private void pickDirectory(int pendingExport) {
-        mPendingExport = pendingExport;
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        // Open at the directory we remember, so re-granting a restored one is a single tap rather than
-        // a walk back down the tree.
+        // Open at the directory we remember, so that taking up a restored one again is a single tap.
         Uri remembered = BackupDirectory.getRememberedUri(this);
-        if (remembered != null) {
-            intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, remembered);
-        }
-        startActivityForResult(intent, REQUEST_PICK_DIRECTORY);
+        String path = RkbExport.absolutePathOf(remembered, null);
+        RkFileDialog.directory(this, R.string.rkd_fd_for_backups, path == null ? null : new File(path), remembered, uri -> {
+            BackupDirectory.setTreeUri(this, uri);
+            loadArchivesList();
+            if (pendingExport != PENDING_NONE) {
+                exportArchive(pendingExport);
+            }
+        });
     }
 
     // 「白い熊 雷起動盤 UI」: give these framework dialogs the themed bordered panel (the yellow
@@ -771,7 +767,7 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
                                     shareIntent.putExtra(Intent.EXTRA_STREAM, mSelected.getUri());
                                     shareIntent.setType("application/zip");
                                     shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(shareIntent, getResources().getText(R.string.br_s)));
+                                    RkShare.start(BackupRestore.this, shareIntent);
                                     break;
 
                                 case 4:
@@ -847,24 +843,6 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
                 }
             } else {
                 mPendingExportName = null;
-            }
-        } else if (requestCode == REQUEST_SELECT_FILE_TO_IMPORT) {
-            if (resultCode == RESULT_OK) {
-                importFile(data.getData());
-            }
-        } else if (requestCode == REQUEST_SELECT_FILE_TO_LOAD) {
-            if (resultCode == RESULT_OK) {
-                confirmRestore(data.getData(), null);
-            }
-        } else if (requestCode == REQUEST_PICK_DIRECTORY) {
-            int pending = mPendingExport;
-            mPendingExport = PENDING_NONE;
-            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
-                BackupDirectory.setTreeUri(this, data.getData());
-                loadArchivesList();
-                if (pending != PENDING_NONE) {
-                    exportArchive(pending);
-                }
             }
         } else {
             super.onActivityResult(requestCode, resultCode, data);
@@ -965,10 +943,16 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
      *                  configured backup directory (so it is kept alongside the other archives).
      */
     private void selectFileToLoadOrImport(boolean only_load) {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        intent.setType("*/*");
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        startActivityForResult(Intent.createChooser(intent, getString(R.string.import_t)), only_load ? REQUEST_SELECT_FILE_TO_LOAD : REQUEST_SELECT_FILE_TO_IMPORT);
+        RkFileDialog.open(this, R.string.rkd_fd_for_archive, null, new String[]{"lla", "zip"}, file -> {
+            Uri uri = Uri.fromFile(file);
+            String kept = RkbExport.absolutePathOf(BackupDirectory.getTreeUri(this), null);
+            // One that lies in the backup directory already is not copied: the copy would replace itself.
+            if (only_load || (kept != null && new File(kept).equals(file.getParentFile()))) {
+                confirmRestore(uri, null);
+            } else {
+                importFile(uri);
+            }
+        });
     }
 
     @SuppressLint("StaticFieldLeak")
@@ -1101,12 +1085,11 @@ public class BackupRestore extends ResourceWrapperActivity implements View.OnCli
                 result.printStackTrace(printWriter);
 
                 Intent email_intent = new Intent(android.content.Intent.ACTION_SEND, Uri.parse("mailto:"));
-                email_intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 email_intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"pierrox@pierrox.net"});
                 email_intent.putExtra(Intent.EXTRA_SUBJECT, "Backup error");
                 email_intent.putExtra(Intent.EXTRA_TEXT, out.toString());
                 email_intent.setType("message/rfc822");
-                startActivity(Intent.createChooser(email_intent, "Backup error, please send a bug report by email"));
+                RkShare.start(BackupRestore.this, email_intent);
             }
             String msg = (result == null ? getString(R.string.backup_done, name) : getString(R.string.backup_error));
             Flash.show(BackupRestore.this, msg, Toast.LENGTH_LONG);

@@ -12,6 +12,9 @@
 
     <!-- backup & restore -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <!-- Our own file dialog reads directories and writes to paths. Granted by hand (the row on the UI
+         page, section "File dialog"); without it Android's picker answers instead. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
 
     <!-- direct dial shortcuts -->
     <uses-permission android:name="android.permission.CALL_PHONE"/>
@@ -59,6 +62,25 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- the share dialog: who takes what is shared, and the direct targets of the sister apps -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND_MULTIPLE" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.PICK_SHARE_DESTINATION" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.SEND_TO_DESTINATION" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
         </intent>
         <!-- 保存復元: BOTH automation callers, always. Without the package being visible here, the
              setPackage() on our reply broadcast fails SILENTLY on Android 11+ — the export runs,
@@ -154,6 +176,18 @@
                 android:resource="@xml/provider_paths" />
         </provider>
 
+        <!-- no look of their own: they pass a question to another app and hand the answer back -->
+        <activity
+            android:name="shiroikuma.raikidoban.files.SystemPicker"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden" />
+        <activity
+            android:name="shiroikuma.raikidoban.share.PickDestination"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden" />
+
     	<activity
             android:name="net.pierrox.lightning_launcher.feature.settings.RootSettings"
             android:excludeFromRecents="true"
@@ -163,7 +197,7 @@
             android:name="net.pierrox.lightning_launcher.activities.BackupRestore"
             android:excludeFromRecents="true"
             android:theme="@style/AppPanel"
-            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true">
 
             <!--requires com.google.android.gm.permission.READ_GMAIL-->
@@ -220,7 +254,7 @@
             android:name="net.pierrox.lightning_launcher.activities.ScriptEditor"
             android:label="@string/sc_editor"
             android:icon="@drawable/script_editor"
-            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:screenOrientation="user"
             android:finishOnCloseSystemDialogs="true"
             android:windowSoftInputMode="adjustResize|stateHidden"
@@ -333,7 +367,7 @@
         <activity
             android:name="net.pierrox.lightning_launcher.activities.ImagePicker"
             android:label="@string/ip"
-            android:configChanges="keyboardHidden|screenSize"/>
+            android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"/>
 
         <activity
             android:name="net.pierrox.lightning_launcher.activities.ImageCropper"

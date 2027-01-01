@@ -1273,7 +1273,6 @@ Mar. 23, 2015 : add translations"</string>
     <string name="icon_save_done">アイコンを保存しました: %1$s</string>
     <string name="icon_save_failed">アイコンを保存できませんでした。</string>
     <string name="icon_save_none">この項目には保存できるアイコンがありません。</string>
-    <string name="icon_save_no_picker">白い熊 書類管理 がインストールされていません。</string>
     <string name="import_e">インポートに失敗しました。</string>
     <string name="importing">インポート中</string>
     <string name="otc_t">外側をタップして閉じる</string>

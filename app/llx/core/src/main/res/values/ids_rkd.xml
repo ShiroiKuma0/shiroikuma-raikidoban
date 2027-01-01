@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- View-tag keys of the filter head (shiroikuma.raikidoban.filter). -->
+<resources>
+    <item name="rkd_fl_tag_pin" type="id" />
+    <item name="rkd_fl_tag_chip" type="id" />
+    <item name="rkd_fl_tag_group" type="id" />
+</resources>

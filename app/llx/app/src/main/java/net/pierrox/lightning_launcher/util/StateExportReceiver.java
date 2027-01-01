@@ -262,7 +262,7 @@ public class StateExportReceiver extends BroadcastReceiver {
                         reply.send("ERROR:no-directory");
                         return;
                     }
-                    DocumentFile doc = safDir.createFile("application/zip", fileName);
+                    DocumentFile doc = SafDirectory.createFile(safDir, "application/zip", fileName);
                     if (doc == null) {
                         throw new IOException("cannot create " + fileName + " in the export directory");
                     }

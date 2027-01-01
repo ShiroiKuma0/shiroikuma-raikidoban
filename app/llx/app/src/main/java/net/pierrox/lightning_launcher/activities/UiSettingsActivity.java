@@ -49,12 +49,12 @@ import android.widget.SeekBar;
 import android.widget.CheckBox;
 import android.widget.TextView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 
-import net.margaritov.preference.colorpicker.ColorPickerDialog;
+import shiroikuma.raikidoban.RkColorPicker;
+import shiroikuma.raikidoban.RkFileDialog;
+import shiroikuma.raikidoban.files.TagStore;
 import net.pierrox.lightning_launcher.configuration.UiConfig;
 import net.pierrox.lightning_launcher.configuration.UiFonts;
 import net.pierrox.lightning_launcher.configuration.UiGroup;
@@ -73,6 +73,7 @@ import net.pierrox.lightning_launcher.util.UiSectionIndex;
 import net.pierrox.lightning_launcher.views.DrawerFilterHead;
 import net.pierrox.lightning_launcher_extreme.R;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -115,17 +116,8 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
 
     private final List<GeomPreview> mGeometryPreviews = new ArrayList<>();
 
-    private UiSlot mPendingFontSlot;
-    private final ActivityResultLauncher<String[]> mFontImport =
-            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onFontImported);
-
-    /** The Export / Import window (see {@link ExportImportPanel}) and its two SAF pickers. */
+    /** The Export / Import window (see {@link ExportImportPanel}). */
     private ExportImportPanel mExportImport;
-    private final ActivityResultLauncher<Uri> mPickExportDir =
-            registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(), this::onExportDirPicked);
-    private final ActivityResultLauncher<String[]> mPickImportFile =
-            registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onImportFilePicked);
-
     /** A missing backup destination is shown in the delete / warning red — a settable role like every other colour. */
     private static int warnColor() {
         return UiTheme.color(UiSlot.DELETE);
@@ -287,6 +279,9 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
             addGeometrySection();
             return;
         }
+        if (group == UiGroup.FILE_DIALOG) {
+            addFileDialogRows();
+        }
         for (UiSlot slot : UiSlot.forGroup(group)) {
             if (slot.isBorder()) {
                 // Border slots = colour + width slider + corner-roundness slider.
@@ -305,6 +300,18 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
             addSizeRow(getString(R.string.llui_filter_bar_height), DrawerFilterHead.SIZE_BAR, DrawerFilterHead.DEFAULT_BAR, 12, mStepPx, false);
             addSizeRow(getString(R.string.llui_filter_bar_dim), DrawerFilterHead.SIZE_DIM, DrawerFilterHead.DEFAULT_DIM, 100, mStepPx, false);
         }
+    }
+
+    /** What the file dialog needs from outside: the access to all files, and the list of the tags. */
+    private void addFileDialogRows() {
+        boolean granted = RkFileDialog.hasAccess(this);
+        addTwoLineRow(getString(R.string.rkd_access), getString(granted ? R.string.rkd_access_on : R.string.rkd_access_off),
+                granted ? UiTheme.color(UiSlot.NOTE) : warnColor(), mStepPx, UiIcons.Icon.DIRECTORY,
+                v -> RkFileDialog.requestAccess(this));
+        String tags = TagStore.path(this);
+        addTwoLineRow(getString(R.string.rkd_tag_list), tags != null ? tags : getString(R.string.rkd_tags_none),
+                UiTheme.color(UiSlot.NOTE), mStepPx, UiIcons.Icon.DIRECTORY,
+                v -> RkFileDialog.pickTagList(this, this::buildRows));
     }
 
     /** Maintenance: put the sections back in their original order; how to reset a single value. */
@@ -720,19 +727,21 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
                 : getString(R.string.rkb_eim_dir_unset);
         addTwoLineRow(getString(R.string.rkb_eim_dir), value,
                 label != null ? UiTheme.color(UiSlot.NOTE) : warnColor(),
-                mStepPx, UiIcons.Icon.DIRECTORY, v -> mPickExportDir.launch(RkbExport.exportDirUri(this)));
+                mStepPx, UiIcons.Icon.DIRECTORY, v -> askExportDir());
     }
 
     private void openExportImport() {
         mExportImport = new ExportImportPanel(this, new ExportImportPanel.Host() {
             @Override
             public void pickExportDir(Uri initial) {
-                mPickExportDir.launch(initial);
+                askExportDir();
             }
 
             @Override
             public void pickImportFile() {
-                mPickImportFile.launch(new String[]{"application/zip", "application/octet-stream", "*/*"});
+                String at = RkbExport.absolutePathOf(RkbExport.exportDirUri(UiSettingsActivity.this), null);
+                RkFileDialog.open(UiSettingsActivity.this, R.string.rkd_fd_for_import, at == null ? null : new File(at),
+                        new String[]{"zip"}, file -> onImportFilePicked(Uri.fromFile(file)));
             }
 
             @Override
@@ -742,6 +751,12 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
             }
         });
         mExportImport.show();
+    }
+
+    private void askExportDir() {
+        Uri now = RkbExport.exportDirUri(this);
+        String path = RkbExport.absolutePathOf(now, null);
+        RkFileDialog.directory(this, R.string.rkd_fd_for_export, path == null ? null : new File(path), now, this::onExportDirPicked);
     }
 
     private void onExportDirPicked(Uri uri) {
@@ -1021,6 +1036,10 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
             return true;
         });
         mBody.addView(row);
+        if (slot.noteRes != 0) {
+            TextView note = addNote(getString(slot.noteRes), indent);
+            note.setPadding(indent + dp(8), 0, dp(14), dp(2));
+        }
     }
 
     // A border slot = a colour row (the line/stroke colour) plus a width SeekBar (0 = no border).
@@ -1254,30 +1273,36 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
 
     // --- pickers ---
 
+    /** Every movement shows on the row at once; the page is only built anew when the picker is closed. */
     private void openColorPicker(final UiSlot slot) {
-        ColorPickerDialog dialog = new ColorPickerDialog(this, UiTheme.color(slot));
-        dialog.setAlphaSliderVisible(true);
-        dialog.setOnColorChangedListener(new ColorPickerDialog.OnColorChangedListener() {
-            @Override
-            public void onColorChanged(int color) {
-                applyColor(slot, color);
-            }
-
-            @Override
-            public void onColorDialogSelected(int color) {
-                applyColor(slot, color);
-            }
-
-            @Override
-            public void onColorDialogCanceled() {
+        final boolean wasSet = UiConfig.get().hasOverride(slot.key);
+        final int before = UiTheme.color(slot);
+        RkColorPicker.show(this, getString(slot.labelRes), before, color -> {
+            UiConfig.get().setOverride(slot.key, color);
+            refreshColor(slot);
+        }, kept -> {
+            if (!kept) {
+                if (wasSet) {
+                    UiConfig.get().setOverride(slot.key, before);
+                } else {
+                    UiConfig.get().clearOverride(slot.key);
+                }
+                refreshColor(slot);
+            } else {
+                afterColorChange(slot);
             }
         });
-        dialog.show();
     }
 
-    private void applyColor(UiSlot slot, int color) {
-        UiConfig.get().setOverride(slot.key, color);
-        afterColorChange(slot);
+    private void refreshColor(UiSlot slot) {
+        View swatch = mSwatches.get(slot);
+        if (swatch != null) {
+            refreshSwatch(slot, swatch);
+        }
+        if (mTextSlots.containsKey(slot)) {
+            refreshTextSlot(slot);
+        }
+        restyleGeometryPreview();
     }
 
     private void resetColor(UiSlot slot) {
@@ -1297,14 +1322,7 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
             buildRows();
             return;
         }
-        View swatch = mSwatches.get(slot);
-        if (swatch != null) {
-            refreshSwatch(slot, swatch);
-        }
-        if (mTextSlots.containsKey(slot)) {
-            refreshTextSlot(slot);
-        }
-        restyleGeometryPreview();
+        refreshColor(slot);
     }
 
     private void openFontPicker(final UiSlot slot) {
@@ -1317,8 +1335,8 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
 
             @Override
             public void onAddFont() {
-                mPendingFontSlot = slot;
-                mFontImport.launch(new String[]{"*/*"});
+                RkFileDialog.open(UiSettingsActivity.this, R.string.rkd_fd_for_font, null, new String[]{"ttf", "otf"},
+                        file -> onFontImported(slot, Uri.fromFile(file)));
             }
         });
     }
@@ -1360,12 +1378,7 @@ public class UiSettingsActivity extends ResourceWrapperActivity {
         }
     }
 
-    private void onFontImported(Uri uri) {
-        UiSlot slot = mPendingFontSlot;
-        mPendingFontSlot = null;
-        if (uri == null || slot == null) {
-            return;
-        }
+    private void onFontImported(UiSlot slot, Uri uri) {
         String fileName = UiFonts.importFont(this, uri);
         if (fileName == null) {
             Flash.show(this, R.string.font_invalid);

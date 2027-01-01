@@ -24,10 +24,16 @@ SOFTWARE.
 
 package net.pierrox.lightning_launcher.util;
 
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.UriPermission;
 import android.net.Uri;
+
+import androidx.documentfile.provider.DocumentFile;
+
+import java.io.File;
+import java.io.IOException;
 
 /**
  * The two halves of a directory picked through the Storage Access Framework, and the one rule that
@@ -55,6 +61,11 @@ public final class SafDirectory {
         if (uri == null) {
             return false;
         }
+        if (isPath(uri)) {
+            // a real path, chosen in our own dialog: usable while the All files access lasts
+            File dir = new File(uri.getPath());
+            return dir.isDirectory() && dir.canWrite();
+        }
         for (UriPermission p : context.getContentResolver().getPersistedUriPermissions()) {
             if (p.getUri().equals(uri) && p.isReadPermission() && p.isWritePermission()) {
                 return true;
@@ -78,6 +89,9 @@ public final class SafDirectory {
         if (hasGrant(context, uri)) {
             return true;
         }
+        if (isPath(uri)) {
+            return false;
+        }
         try {
             context.getContentResolver().takePersistableUriPermission(uri,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
@@ -87,6 +101,32 @@ public final class SafDirectory {
             // reinstalled. Some providers also refuse a persistable grant, in which case the
             // session grant the picker gave us still works for this run.
             return false;
+        }
+    }
+
+    /** True for a directory chosen in our own file dialog: a file Uri, not a tree of the system's picker. */
+    public static boolean isPath(Uri uri) {
+        return uri != null && ContentResolver.SCHEME_FILE.equals(uri.getScheme()) && uri.getPath() != null;
+    }
+
+    /** The directory behind either kind of Uri; it may be out of reach. */
+    public static DocumentFile open(Context context, Uri uri) {
+        return isPath(uri) ? DocumentFile.fromFile(new File(uri.getPath())) : DocumentFile.fromTreeUri(context, uri);
+    }
+
+    /**
+     * A new, empty file named exactly {@code name}, or null. (On a real path {@code DocumentFile} would
+     * add the ending of the MIME type to a name that has it already.)
+     */
+    public static DocumentFile createFile(DocumentFile dir, String mime, String name) {
+        if (!isPath(dir.getUri())) {
+            return dir.createFile(mime, name);
+        }
+        File file = new File(dir.getUri().getPath(), name);
+        try {
+            return file.createNewFile() ? DocumentFile.fromFile(file) : null;
+        } catch (IOException e) {
+            return null;
         }
     }
 

@@ -243,7 +243,10 @@ public final class RkbExport {
             return null;
         }
         try {
-            DocumentFile dir = DocumentFile.fromTreeUri(context, uri);
+            if (SafDirectory.isPath(uri) && !SafDirectory.hasGrant(context, uri)) {
+                return null;
+            }
+            DocumentFile dir = SafDirectory.open(context, uri);
             return (dir != null && dir.isDirectory()) ? dir : null;
         } catch (Exception e) {
             return null;
@@ -267,6 +270,9 @@ public final class RkbExport {
     public static String absolutePathOf(Uri treeUri, String fileName) {
         if (treeUri == null) {
             return null;
+        }
+        if (SafDirectory.isPath(treeUri)) {
+            return fileName == null ? treeUri.getPath() : new File(treeUri.getPath(), fileName).getPath();
         }
         if (!EXTERNAL_STORAGE_AUTHORITY.equals(treeUri.getAuthority())) {
             return null;

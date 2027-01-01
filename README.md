@@ -58,7 +58,7 @@ When you shut 自由作業盤 down from its own menu, the launcher **notices and
 
 ## 🖼️ Save any icon to disk
 
-Long-press a shortcut or folder, choose **「アイコンを保存…」** (“Save icon…”), and its icon becomes a file — written unchanged, named after the item. The directory is picked in 白い熊's own file manager, **書類管理**, not in the system's document picker, and the next save starts where the last one ended.
+Long-press a shortcut or folder, choose **「アイコンを保存…」** (“Save icon…”), and its icon becomes a file — written unchanged, named after the item. It is saved through the launcher's own file dialog, not the system's document picker, and the next save starts where the last one ended.
 
 ## 🌐 Self-contained, in-app languages
 

@@ -53,6 +53,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import shiroikuma.raikidoban.RkFileDialog;
 import net.pierrox.lightning_launcher.API;
 import net.pierrox.lightning_launcher.LLApp;
 import net.pierrox.lightning_launcher.activities.AppDrawerX;
@@ -100,7 +101,6 @@ import net.pierrox.lightning_launcher.prefs.LLPreferenceSlider;
 import net.pierrox.lightning_launcher.prefs.LLPreferenceText;
 import net.pierrox.lightning_launcher.script.Script;
 import net.pierrox.lightning_launcher.util.BindingEditDialog;
-import net.pierrox.lightning_launcher.util.FileAndDirectoryPickerDialog;
 import net.pierrox.lightning_launcher.util.FilesHolder;
 import net.pierrox.lightning_launcher.util.Flash;
 import net.pierrox.lightning_launcher.util.PhoneUtils;
@@ -384,7 +384,6 @@ public class CustomizeItemView extends MyViewPager implements LLPreferenceListVi
     private Item mItem;
     private boolean mForPage;
     private int mPickEventActionPreferenceId;
-    private File mPreviouslyUsedDir;
     private String[] mFonts;
     private ItemConfig ic_def;
     private ShortcutConfig sc_def;
@@ -2203,67 +2202,58 @@ public class CustomizeItemView extends MyViewPager implements LLPreferenceListVi
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 if (position == 0) {
-                    boolean ok = mDashboard.checkPermissions(
-                            new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
-                            new int[]{R.string.pr_r3},
-                            ResourceWrapperActivity.REQUEST_PERMISSION_FONT_PICKER);
-                    if (ok) {
-                        FileAndDirectoryPickerDialog.showForFont(mDashboard, mPreviouslyUsedDir, new FileAndDirectoryPickerDialog.FileAndDirectoryPickerDialogListener() {
-                            @Override
-                            public void onFileSelected(File file, File newDirectory) {
-                                mPreviouslyUsedDir = newDirectory;
-                                FileOutputStream fos = null;
-                                FileInputStream fis = null;
-                                try {
-                                    File dst_dir = FileUtils.getFontsDir(getPageBaseDir());
-                                    dst_dir.mkdirs();
-                                    File dst = new File(dst_dir, file.getName());
-                                    fos = new FileOutputStream(dst);
-                                    fis = new FileInputStream(file);
-                                    byte[] buffer = new byte[4096];
-                                    int n;
-                                    while ((n = fis.read(buffer)) > 0) {
-                                        fos.write(buffer, 0, n);
-                                    }
-                                    file = dst;
-                                    buildFontsList();
-                                } catch (Exception e) {
-                                    file = null;
-                                } finally {
-                                    if (fos != null) try {
-                                        fos.close();
-                                    } catch (Exception e) {
-                                    }
-                                    if (fis != null) try {
-                                        fis.close();
-                                    } catch (Exception e) {
-                                    }
-                                }
-                                if (file != null) {
-                                    if (mForPage) {
-                                        mUndoStack.storePageState(mPage);
-
-                                        mPage.modifyShortcutConfig().labelFontTypeFace = file.getAbsolutePath();
-
-                                        mPage.saveConfig();
-                                        mPage.reload();
-                                    } else {
-                                        ArrayList<Item> items = mDashboard.getSelectedItems();
-                                        mUndoStack.storeGroupStart();
-                                        for (Item item : items) {
-                                            if (item instanceof ShortcutConfigStylable) {
-                                                mUndoStack.storeItemState(item);
-                                                ((ShortcutConfigStylable) item).modifyShortcutConfig().labelFontTypeFace = file.getAbsolutePath();
-                                                item.notifyChanged();
-                                            }
-                                        }
-                                        mUndoStack.storeGroupEnd();
-                                    }
-                                    mItemPrefsLabel.refresh();
-                                }
+                    RkFileDialog.open(mDashboard, R.string.rkd_fd_for_label_font, null, new String[]{"ttf", "otf"}, picked -> {
+                        File file = picked;
+                        FileOutputStream fos = null;
+                        FileInputStream fis = null;
+                        try {
+                            File dst_dir = FileUtils.getFontsDir(getPageBaseDir());
+                            dst_dir.mkdirs();
+                            File dst = new File(dst_dir, file.getName());
+                            fos = new FileOutputStream(dst);
+                            fis = new FileInputStream(file);
+                            byte[] buffer = new byte[4096];
+                            int n;
+                            while ((n = fis.read(buffer)) > 0) {
+                                fos.write(buffer, 0, n);
                             }
-                        });
-                    }
+                            file = dst;
+                            buildFontsList();
+                        } catch (Exception e) {
+                            file = null;
+                        } finally {
+                            if (fos != null) try {
+                                fos.close();
+                            } catch (Exception e) {
+                            }
+                            if (fis != null) try {
+                                fis.close();
+                            } catch (Exception e) {
+                            }
+                        }
+                        if (file != null) {
+                            if (mForPage) {
+                                mUndoStack.storePageState(mPage);
+
+                                mPage.modifyShortcutConfig().labelFontTypeFace = file.getAbsolutePath();
+
+                                mPage.saveConfig();
+                                mPage.reload();
+                            } else {
+                                ArrayList<Item> items = mDashboard.getSelectedItems();
+                                mUndoStack.storeGroupStart();
+                                for (Item item : items) {
+                                    if (item instanceof ShortcutConfigStylable) {
+                                        mUndoStack.storeItemState(item);
+                                        ((ShortcutConfigStylable) item).modifyShortcutConfig().labelFontTypeFace = file.getAbsolutePath();
+                                        item.notifyChanged();
+                                    }
+                                }
+                                mUndoStack.storeGroupEnd();
+                            }
+                            mItemPrefsLabel.refresh();
+                        }
+                    });
                 } else {
                     String labelFontTypeFace;
                     if (position == 1) {

@@ -1624,5 +1624,4 @@
     <string name="icon_save_done">Icon saved: %1$s</string>
     <string name="icon_save_failed">The icon could not be saved.</string>
     <string name="icon_save_none">This item has no icon to save.</string>
-    <string name="icon_save_no_picker">白い熊 書類管理 is not installed.</string>
 </resources>

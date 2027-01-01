@@ -26,7 +26,6 @@ package net.pierrox.lightning_launcher.activities;
 
 import static android.content.ClipData.newPlainText;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.ClipData;
@@ -49,9 +48,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.AsyncTask;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -71,11 +68,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.FileProvider;
 
 import net.margaritov.preference.colorpicker.ColorPickerDialog;
+import shiroikuma.raikidoban.RkFileDialog;
 import net.pierrox.lightning_launcher.LLApp;
 import net.pierrox.lightning_launcher.data.Page;
 import net.pierrox.lightning_launcher.data.Utils;
@@ -104,20 +101,22 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
     private FilesHolder filesHolder = KoinJavaComponent.get(FilesHolder.class);
     private static final int MODE_NONE = -1;
     private static final int MODE_ICON_PACK = 0;
-    private static final int MODE_PATH = 1;
+    // 1 was a list of files of its own; pictures are now chosen in the file dialog
     private static final int MODE_PKG = 2;
     private static final int MODE_LAUNCHER_PAGE = 3;
+
+    /** The sources of the spinner, in the order of its words. */
+    private static final int[] SOURCES = {MODE_ICON_PACK, MODE_PKG, MODE_LAUNCHER_PAGE};
+    private static final String[] PICTURES = {"png", "jpg", "jpeg", "webp", "gif", "bmp", "heic", "heif", "avif", "svg"};
 
     private static final String ANDROID = "Android";
 
     private static final String INTENT_EXTRA_CROP = "c";
 
     private static final String PREF_CURRENT_MODE = "ip_m";
-    private static final String PREF_CURRENT_PATH = "ip_pa";
     private static final String PREF_CURRENT_PKG = "ip_pk";
     private static final String PREF_CURRENT_ICON_PACK = "ip_ip";
     private static final String PREF_CURRENT_LAUNCHER_PAGE = "ip_lp";
-    private static final String PREF_CURRENT_SCROLL_PATH = "ip_spa";
     private static final String PREF_CURRENT_SCROLL_PKG = "ip_spk";
     private static final String PREF_CURRENT_SCROLL_ICON_PACK = "ip_sip";
     private static final String PREF_CURRENT_SCROLL_LAUNCHER_PAGE = "ip_slp";
@@ -125,11 +124,9 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
 
     private int mCurrentMode;
     private int mGridMode = MODE_NONE;
-    private File mCurrentPath;
     private String mCurrentPkg;
     private String mCurrentIconPack;
     private String mCurrentLauncherPage;
-    private int mCurrentScrollPath;
     private int mCurrentScrollPkg;
     private int mCurrentScrollIconPack;
     private int mCurrentScrollLauncherPage;
@@ -140,8 +137,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
     private Spinner mIconPackSpinner;
     private Spinner mPkgSpinner;
     private Spinner mLauncherPageSpinner;
-    private View mPathTextGrp;
-    private TextView mPathTextView;
     private GridView mGridView;
     private TextView mNoIconTextView;
     private EditTextIme mSearchText;
@@ -157,16 +152,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
 
     private View mClickedView;
     private LruCache<String, BitmapInfo> mThumbnailCache;
-
-    private final ActivityResultLauncher<PickVisualMediaRequest> imageRequest = registerForActivityResult(
-            new ActivityResultContracts.PickVisualMedia(),
-            uri -> {
-                if (uri != null) {
-                    copyToTempFile(uri);
-                    imagePicked(true);
-                }
-            }
-    );
 
     private final ActivityResultLauncher<Uri> cameraRequest = registerForActivityResult(
             new ActivityResultContracts.TakePicture(),
@@ -254,12 +239,10 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         mCurrentMode = prefs.getInt(PREF_CURRENT_MODE, MODE_ICON_PACK);
-        mCurrentPath = new File(prefs.getString(PREF_CURRENT_PATH, Environment.getExternalStorageDirectory().getAbsolutePath()));
         mCurrentPkg = prefs.getString(PREF_CURRENT_PKG, null);
         mCurrentIconPack = prefs.getString(PREF_CURRENT_ICON_PACK, null);
         mCurrentLauncherPage = prefs.getString(PREF_CURRENT_LAUNCHER_PAGE, String.valueOf(Page.FIRST_DASHBOARD_PAGE));
         mCurrentScrollPkg = prefs.getInt(PREF_CURRENT_SCROLL_PKG, 0);
-        mCurrentScrollPath = prefs.getInt(PREF_CURRENT_SCROLL_PATH, 0);
         mCurrentScrollIconPack = prefs.getInt(PREF_CURRENT_SCROLL_ICON_PACK, 0);
         mCurrentScrollLauncherPage = prefs.getInt(PREF_CURRENT_SCROLL_LAUNCHER_PAGE, 0);
 
@@ -267,7 +250,12 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
         setContentView(R.layout.image_picker);
 
         mSourceSpinner = findViewById(R.id.source);
-        mSourceSpinner.setAdapter(new UiSpinnerAdapter<>(this, getResources().getStringArray(R.array.ip_s)));
+        String[] words = getResources().getStringArray(R.array.ip_s);
+        String[] sources = new String[SOURCES.length];
+        for (int i = 0; i < sources.length; i++) {
+            sources[i] = words[SOURCES[i]];
+        }
+        mSourceSpinner.setAdapter(new UiSpinnerAdapter<>(this, sources));
         mSourceSpinner.setOnItemSelectedListener(this);
 
         mIconPackSpinner = findViewById(R.id.icon_pack);
@@ -278,13 +266,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
 
         mLauncherPageSpinner = findViewById(R.id.launcher_page);
         mLauncherPageSpinner.setOnItemSelectedListener(this);
-
-        mPathTextGrp = findViewById(R.id.path_grp);
-        mPathTextView = findViewById(R.id.path);
-        Button up = findViewById(R.id.path_up);
-        up.setText(R.string.file_picker_activity_up);
-        up.setOnClickListener(this);
-        net.pierrox.lightning_launcher.util.UiChrome.applyButton(up);
 
         mNoIconTextView = findViewById(R.id.no_icon);
         mNoIconTextView.setText(R.string.ip_e);
@@ -335,7 +316,8 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
             ((Button) v).setTypeface(typeface);
         }
 
-        if (mCurrentMode == MODE_ICON_PACK) {
+        if (mCurrentMode != MODE_PKG && mCurrentMode != MODE_LAUNCHER_PAGE) {
+            mCurrentMode = MODE_ICON_PACK;
             mIconPackAdapter = new PkgLabelAdapter(this, true);
             mIconPackSpinner.setAdapter(mIconPackAdapter);
             if (mIconPackAdapter.getCount() == 0) {
@@ -343,30 +325,10 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
             }
         }
 
-        mSourceSpinner.setSelection(mCurrentMode);
+        mSourceSpinner.setSelection(mCurrentMode == MODE_LAUNCHER_PAGE ? 2 : mCurrentMode == MODE_PKG ? 1 : 0);
 
         setSearchMode(false);
 
-        String[] permissions;
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
-        } else {
-            permissions = new String[]{Manifest.permission.READ_MEDIA_IMAGES};
-        }
-        checkPermissions(
-                permissions,
-                new int[]{R.string.pr_r4, R.string.pr_r5},
-                REQUEST_PERMISSION_BASE);
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (areAllPermissionsGranted(grantResults, R.string.pr_f3)) {
-            if (mCurrentMode == MODE_PATH) {
-                setMode(MODE_PATH);
-            }
-        }
     }
 
     @Override
@@ -380,10 +342,8 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
         ed.putInt(PREF_CURRENT_MODE, mCurrentMode);
         ed.putString(PREF_CURRENT_PKG, mCurrentPkg);
         ed.putString(PREF_CURRENT_ICON_PACK, mCurrentIconPack);
-        ed.putString(PREF_CURRENT_PATH, mCurrentPath.getAbsolutePath());
         ed.putString(PREF_CURRENT_LAUNCHER_PAGE, mCurrentLauncherPage);
         ed.putInt(PREF_CURRENT_SCROLL_PKG, mCurrentScrollPkg);
-        ed.putInt(PREF_CURRENT_SCROLL_PATH, mCurrentScrollPath);
         ed.putInt(PREF_CURRENT_SCROLL_ICON_PACK, mCurrentScrollIconPack);
         ed.putInt(PREF_CURRENT_SCROLL_LAUNCHER_PAGE, mCurrentScrollLauncherPage);
         ed.putInt(PREF_BACKGROUND_COLOR, mBackgroundColor);
@@ -397,7 +357,7 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
 //            adapterView.setTag(true);
 //        } else {
         if (adapterView == mSourceSpinner) {
-            setMode(i);
+            setMode(SOURCES[i]);
         } else if (adapterView == mIconPackSpinner) {
             String pkg = mIconPackAdapter.getItem(i).pkg;
             loadIconPack(pkg);
@@ -422,15 +382,7 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
             byte[] buffer = new byte[4096];
             Object item = mGridView.getItemAtPosition(position);
             File tmp_image_file = filesHolder.getTempImageFile();
-            if (mCurrentMode == MODE_PATH) {
-                ImageFile imf = (ImageFile) item;
-                if (imf.file.isDirectory()) {
-                    loadPath(imf.file);
-                } else {
-                    Utils.copyFileSafe(buffer, imf.file, tmp_image_file);
-                    imagePicked(true);
-                }
-            } else if (mCurrentMode == MODE_PKG || mCurrentMode == MODE_ICON_PACK) {
+            if (mCurrentMode == MODE_PKG || mCurrentMode == MODE_ICON_PACK) {
                 ImageResource ir = (ImageResource) item;
                 FileOutputStream fos = null;
                 InputStream is = null;
@@ -499,7 +451,7 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
         String label;
         String clip_text;
         Object item = adapterView.getItemAtPosition(i);
-        if (mCurrentMode == MODE_PATH || mCurrentMode == MODE_LAUNCHER_PAGE) {
+        if (mCurrentMode == MODE_LAUNCHER_PAGE) {
             ImageFile f = (ImageFile) item;
             label = f.file.getAbsolutePath();
             clip_text = label;
@@ -530,10 +482,10 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
                 break;
 
             case R.id.ext_file:
-                final var builder = new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                        .build();
-                imageRequest.launch(builder);
+                RkFileDialog.open(this, R.string.rkd_fd_for_picture, null, PICTURES, file -> {
+                    Utils.copyFileSafe(new byte[8192], file, filesHolder.getTempImageFile());
+                    imagePicked(true);
+                });
                 break;
 
             case R.id.camera:
@@ -553,12 +505,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
                 setSearchMode(true);
                 break;
 
-            case R.id.path_up:
-                File parent = mCurrentPath.getParentFile();
-                if (parent != null) {
-                    loadPath(parent);
-                }
-                break;
         }
     }
 
@@ -571,7 +517,7 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
                 label_res = R.string.ip_none;
                 break;
             case R.id.ext_file:
-                label_res = R.string.ip_ext_file;
+                label_res = R.string.rkd_fd_title_open;
                 break;
             case R.id.camera:
                 label_res = R.string.ip_camera;
@@ -598,7 +544,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
     private void setMode(int mode) {
         boolean icon_pack = false;
         boolean pkg = false;
-        boolean path = false;
         boolean launcher_page = false;
         int pos = 0;
         int count;
@@ -625,11 +570,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
                 } else {
                     loadIconPack(mCurrentIconPack);
                 }
-                break;
-
-            case MODE_PATH:
-                path = true;
-                loadPath(mCurrentPath);
                 break;
 
             case MODE_LAUNCHER_PAGE:
@@ -694,23 +634,17 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
         mIconPackSpinner.setVisibility(icon_pack ? View.VISIBLE : View.GONE);
         mPkgSpinner.setVisibility(pkg ? View.VISIBLE : View.GONE);
         mLauncherPageSpinner.setVisibility(launcher_page ? View.VISIBLE : View.GONE);
-        mPathTextGrp.setVisibility(path ? View.VISIBLE : View.GONE);
 
         mCurrentMode = mode;
     }
 
     private void loadLauncherPage(String p) {
-        loadDirectory(Page.getIconDir(LLApp.get().getAppEngine().getBaseDir(), Integer.parseInt(p)), false);
+        loadDirectory(Page.getIconDir(LLApp.get().getAppEngine().getBaseDir(), Integer.parseInt(p)));
         mCurrentLauncherPage = p;
 
     }
 
-    private void loadPath(File path) {
-        loadDirectory(path, true);
-        mCurrentPath = path;
-    }
-
-    private void loadDirectory(File path, boolean for_path) {
+    private void loadDirectory(File path) {
         mSearchText.setText("");
 
         ArrayList<ImageFile> images = new ArrayList<ImageFile>();
@@ -757,8 +691,7 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
         storeGridViewScroll();
         ImageFileAdapter adapter = new ImageFileAdapter(this, 0, images, true/*for_path*/);
         setGridViewAdapter(adapter);
-        setGridViewScroll(for_path ? mCurrentScrollPath : mCurrentScrollLauncherPage);
-        mPathTextView.setText(path.getAbsolutePath());
+        setGridViewScroll(mCurrentScrollLauncherPage);
     }
 
     private void loadIconPack(String icon_pack) {
@@ -836,9 +769,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
             switch (mGridMode) {
                 case MODE_PKG:
                     mCurrentScrollPkg = y;
-                    break;
-                case MODE_PATH:
-                    mCurrentScrollPath = y;
                     break;
                 case MODE_ICON_PACK:
                     mCurrentScrollIconPack = y;
@@ -959,31 +889,6 @@ public class ImagePicker extends ResourceWrapperActivity implements AdapterView.
     @Override
     public void afterTextChanged(Editable s) {
 
-    }
-
-    private void copyToTempFile(Uri contentUri) {
-        InputStream is = null;
-        FileOutputStream fos = null;
-        try {
-            is = getContentResolver().openInputStream(contentUri);
-            fos = new FileOutputStream(filesHolder.getTempImageFile());
-            byte[] buffer = new byte[8192];
-            int n;
-            while ((n = is.read(buffer)) > 0) {
-                fos.write(buffer, 0, n);
-            }
-        } catch (IOException ignored) {
-            // pass
-        } finally {
-            if (fos != null) try {
-                fos.close();
-            } catch (IOException ignored) {
-            }
-            if (is != null) try {
-                is.close();
-            } catch (IOException ignored) {
-            }
-        }
     }
 
     private static class BitmapInfo {
